@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ChartFrame, DistBar, DotCI, Scatter, SentimentLegend } from "../components/charts";
 import { Evidence, PageHead, SignalCard, Status } from "../components/ui";
-import { fmtInt, mean, pct, raceName, VIDEO_TYPES, type AllData, type ControversyRow } from "../data";
+import { padDomain, fmtInt, mean, pct, raceName, VIDEO_TYPES, type AllData, type ControversyRow } from "../data";
 
 const tier = (r: ControversyRow) =>
   r.p_top3_disagreement >= 0.2 ? "Most divided" : r.p_top3_disagreement <= 0.01 ? "Least divided" : "Cannot be ranked reliably";
@@ -33,7 +33,7 @@ export default function Controversy({ data }: { data: AllData }) {
 
   return (
     <>
-      <PageHead kicker="RQ3 · Controversy" title="Controversy Radar" tagline="Not every negative reaction is a divided opinion.">
+      <PageHead kicker="RQ1c · Division" title="Controversy Radar" tagline="Not every negative reaction is a divided opinion.">
         <p className="lede">Which race weekends split the comment sections? GRID SIGNAL keeps attention, negativity and disagreement apart, and never merges
           them into one arbitrary score.</p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
@@ -60,7 +60,7 @@ export default function Controversy({ data }: { data: AllData }) {
           <ChartFrame title="Disagreement by race" sub="Marker = estimate; line = 95% interval. Grouped by stability of rank across 1,000 resamples."
             legend={<div className="legend">{ORDER.map((t) => <span key={t}><span className="sw" style={{ background: TIER_COLOR[t] }} />{t}
               {t === "Most divided" ? " (top 3 in ≥ 20%)" : t === "Least divided" ? " (≤ 1%)" : ""}</span>)}</div>}>
-            <DotCI ariaLabel="disagreement by race" domain={[0.5, 1]} fmt={(x) => x.toFixed(1)} labelWidth={150}
+            <DotCI ariaLabel="disagreement by race" domain={[Math.min(0.5, Math.floor(Math.min(...rows.map((r) => r.disagreement_ci[0])) * 10) / 10), 1]} fmt={(x) => x.toFixed(1)} labelWidth={150}
               rows={rows.map((r) => ({ key: r.gp_key, label: raceName(r.gp_key), value: r.disagreement, lo: r.disagreement_ci[0], hi: r.disagreement_ci[1],
                 group: tier(r), color: TIER_COLOR[tier(r)],
                 tip: `${raceName(r.gp_key)} · ${tier(r)}\ndisagreement ${r.disagreement.toFixed(2)} [${r.disagreement_ci[0].toFixed(2)}–${r.disagreement_ci[1].toFixed(2)}]\ntop 3 in ${pct(r.p_top3_disagreement)} of resamples\nnegativity ${pct(r.negativity)} · ${fmtInt(r.attention)} comments` }))} />
@@ -121,7 +121,7 @@ export default function Controversy({ data }: { data: AllData }) {
 
         <section className="section grid-2" style={{ alignItems: "start" }}>
           <ChartFrame title="Negativity is not disagreement" sub="Each marker is a race. Coral: top 3 for disagreement in at least half of resamples.">
-            <Scatter ariaLabel="disagreement against negativity" xd={[0.2, 0.65]} yd={[0.7, 1]} xlab="negativity" ylab="disagreement" fmt={(v) => v.toFixed(2)}
+            <Scatter ariaLabel="disagreement against negativity" xd={padDomain(rows.map((r) => r.negativity))} yd={padDomain(rows.map((r) => r.disagreement))} xlab="negativity" ylab="disagreement" fmt={(v) => v.toFixed(2)}
               points={rows.map((r) => ({ key: r.gp_key, x: r.negativity, y: r.disagreement, label: raceName(r.gp_key), highlight: r.p_top3_disagreement >= 0.5,
                 tip: `${raceName(r.gp_key)}\nnegativity ${pct(r.negativity)}\ndisagreement ${r.disagreement.toFixed(2)}` }))} />
           </ChartFrame>

@@ -1,12 +1,13 @@
 import { REPO } from "../App";
 import { Status } from "../components/ui";
-import { fmtInt, totalComments, type AllData } from "../data";
+import { Link } from "react-router-dom";
+import { fmtInt, RQS, totalComments, type AllData } from "../data";
 
 const SECTIONS = [
   ["q", "Research questions"], ["source", "Source & access terms"], ["sample", "Sampling"], ["pre", "Preprocessing"],
   ["missing", "Missing data"], ["labels", "Labels"], ["models", "Model architectures"], ["eval", "Evaluation"],
   ["correct", "Corrected shares"], ["contro", "Controversy measures"], ["topics", "Topics"], ["targets", "Driver-level sentiment"], ["events", "Event studies"],
-  ["privacy", "Privacy"], ["limits", "Limitations"], ["status", "Completed & pending"], ["refs", "References"],
+  ["privacy", "Privacy"], ["limits", "Limitations"], ["status", "Project status"], ["refs", "References"],
 ] as const;
 
 function H({ id }: { id: (typeof SECTIONS)[number][0] }) {
@@ -29,14 +30,13 @@ export default function Methods({ data }: { data: AllData }) {
         </nav>
         <article className="prose">
           <H id="q" />
+          <p>The project asks three questions. Each has its own page.</p>
           <ol>
-            <li><strong>Sentiment dynamics:</strong> how does expressed sentiment change across race weekends and video formats?</li>
-            <li><strong>Narratives:</strong> which themes dominate discussion?</li>
-            <li><strong>Controversy:</strong> which weekends split opinion, as distinct from simply attracting criticism?</li>
-            <li><strong>Deep learning vs traditional NLP:</strong> do transformers beat lexicon and classical models on F1 language?</li>
-            <li><strong>Media framing:</strong> out of scope for this release. Comparing fan and media framing needs article text, and most outlets' terms do not allow
-              collecting and analysing it. Using only F1's own video titles would measure the league's framing, not the media's.</li>
+            {RQS.map((r) => <li key={r.id}><strong>{r.id}. {r.q}</strong>
+              <ul>{r.parts.map(([k, t, to, label]) => <li key={to}>{k && <>{r.id}{k}. </>}{t} <Link to={to}>{label} →</Link></li>)}</ul></li>)}
           </ol>
+          <p className="small muted"><strong>Not covered:</strong> how the media frames F1 compared with fans. That needs article text, and most outlets' terms do not
+            allow collecting and analysing it. Using only F1's own video titles would measure the league's framing, not the media's.</p>
 
           <H id="source" />
           <p>Public top-level comments from the official Formula 1 YouTube channel, collected with the YouTube Data API v3 under the YouTube API Services Terms and

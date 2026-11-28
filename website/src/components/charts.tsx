@@ -218,6 +218,20 @@ export function Scatter({ points, xd, yd, xlab, ylab, fmt, ariaLabel }: {
   const H = Math.min(420, Math.max(300, w * 0.62)), l = 52, r = 18, tp = 14, b = 46;
   const x = (v: number) => l + ((v - xd[0]) / (xd[1] - xd[0])) * (w - l - r);
   const y = (v: number) => H - b - ((v - yd[0]) / (yd[1] - yd[0])) * (H - tp - b);
+  // Labels go right of the point; flip left when another labelled point sits close to the right,
+  // and nudge down when two labels would share a line.
+  const hl = points.filter((p) => p.highlight);
+  const place: Record<string, { left: boolean; dy: number }> = {};
+  hl.forEach((p) => {
+    const crowd = hl.some((o) => o !== p && x(o.x) > x(p.x) && x(o.x) - x(p.x) < 95 && Math.abs(y(o.y) - y(p.y)) < 16);
+    const roomLeft = x(p.x) - l > 90;
+    place[p.key] = { left: crowd && roomLeft, dy: 0 };
+  });
+  hl.forEach((p) => {
+    const clash = hl.find((o) => o !== p && place[o.key].left === place[p.key].left && Math.abs(x(o.x) - x(p.x)) < 95
+      && Math.abs(y(o.y) - y(p.y)) < 14 && o.key < p.key);
+    if (clash) place[p.key].dy = 14;
+  });
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <svg width={w} height={H} role="img" aria-label={ariaLabel}>
@@ -230,7 +244,8 @@ export function Scatter({ points, xd, yd, xlab, ylab, fmt, ariaLabel }: {
         {points.map((p) => <g key={p.key} {...hover(t, p.tip)}>
           <circle cx={x(p.x)} cy={y(p.y)} r={13} fill="transparent" />
           <circle cx={x(p.x)} cy={y(p.y)} r={p.highlight ? 6.5 : 5} fill={p.highlight ? "var(--coral)" : "var(--series)"} stroke="var(--white)" strokeWidth={2} />
-          {p.highlight && <text className="ax" x={x(p.x) + 10} y={y(p.y) + 4} style={{ fill: "var(--text)" }}>{p.label}</text>}
+          {p.highlight && <text className="ax" x={x(p.x) + (place[p.key].left ? -10 : 10)} y={y(p.y) + 4 + place[p.key].dy}
+            textAnchor={place[p.key].left ? "end" : "start"} style={{ fill: "var(--text)" }}>{p.label}</text>}
         </g>)}
       </svg>
       {t.node}

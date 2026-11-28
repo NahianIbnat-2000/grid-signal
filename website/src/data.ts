@@ -198,3 +198,19 @@ export const EVENT_LABEL: Record<string, string> = {
   dnf: "Did not finish", win: "Race win", podium: "Podium (incl. wins)", gained5: "+5 places gained",
   next_dnf: "Placebo: next DNF", next_win: "Placebo: next win",
 };
+
+/* ---------- the three research questions, used on Home, Research and FAQ ---------- */
+export const RQS = [
+  { id: "RQ1", short: "Season", q: "How do fans react across the 2025 season?",
+    parts: [["a", "Tone: how positive or negative are comments, race by race?", "/observatory", "Sentiment"],
+            ["b", "Topics: what do fans talk about, and when?", "/narratives", "Narratives"],
+            ["c", "Division: which races split fans, not just upset them?", "/controversy", "Controversy"]] as [string, string, string, string][] },
+  { id: "RQ2", short: "Drivers", q: "How are individual drivers discussed, and do race results change it?",
+    parts: [["", "Sentiment toward each driver and team, and an event study of DNFs, wins and places gained.", "/drivers", "Drivers"]] as [string, string, string, string][] },
+  { id: "RQ3", short: "Models", q: "Can sentiment models read F1 comments reliably?",
+    parts: [["", "Six models, from a word list to transformers, scored on the same labelled comments.", "/models", "Models"]] as [string, string, string, string][] },
+] as const;
+
+/* data range padded outward to the nearest 0.05 (scatter axes follow the data, never clip it) */
+export const padDomain = (v: number[]): [number, number] =>
+  [Math.floor((Math.min(...v) - 0.02) * 20) / 20, Math.ceil((Math.max(...v) + 0.02) * 20) / 20];

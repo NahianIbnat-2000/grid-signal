@@ -11,12 +11,14 @@ import Drivers from "./pages/Drivers";
 import Models from "./pages/Models";
 import Methods from "./pages/Methods";
 import About from "./pages/About";
+import FAQ from "./pages/FAQ";
 
 export const REPO = "https://github.com/NahianIbnat-2000/grid-signal";
 
+// Order follows the research questions: overview, RQ1a-c, RQ2, RQ3, then method and help.
 const NAV = [
-  ["/monitor", "Signal Monitor"], ["/observatory", "Sentiment"], ["/controversy", "Controversy Radar"],
-  ["/narratives", "Narratives"], ["/drivers", "Drivers"], ["/models", "Model Arena"], ["/methods", "Research"],
+  ["/monitor", "Signal Monitor"], ["/observatory", "Sentiment"], ["/narratives", "Narratives"], ["/controversy", "Controversy"],
+  ["/drivers", "Drivers"], ["/models", "Models"], ["/methods", "Research"], ["/faq", "FAQ"],
 ] as const;
 
 export default function App() {
@@ -50,6 +52,7 @@ export default function App() {
             <Route path="/models" element={<Models data={data} />} />
             <Route path="/methods" element={<Methods data={data} />} />
             <Route path="/about" element={<About />} />
+            <Route path="/faq" element={<FAQ data={data} />} />
             <Route path="*" element={<div className="wrap page"><h1>Not found</h1><Link to="/">Back to GRID SIGNAL</Link></div>} />
           </Routes>
         )}

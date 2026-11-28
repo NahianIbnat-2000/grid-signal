@@ -19,7 +19,7 @@ export default function Models({ data }: { data: AllData }) {
 
   return (
     <div className="wrap page">
-      <div className="kicker">RQ4 · The research lab</div>
+      <div className="kicker">RQ3 · The research lab</div>
       <h1>Model Arena</h1>
       <p className="lede">Six sentiment models scored on the same labelled F1 comments, split by race so no event appears in both development and test.
         Deep learning is not assumed to win.</p>

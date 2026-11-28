@@ -19,7 +19,7 @@ export default function Observatory({ data }: { data: AllData }) {
 
   return (
     <div className="wrap page">
-      <div className="kicker">RQ1 · Sentiment dynamics</div>
+      <div className="kicker">RQ1a · Tone across the season</div>
       <h1>Sentiment Observatory</h1>
       <p className="lede">How positive, neutral and negative are the comments under each official race-weekend video? Shares are <strong>corrected</strong> for
         the model's measured errors, and every estimate carries a 95% interval.</p>

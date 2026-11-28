@@ -34,7 +34,7 @@ export default function Narratives({ data }: { data: AllData }) {
 
   return (
     <div className="wrap page">
-      <div className="kicker">RQ2 · Narrative evolution</div>
+      <div className="kicker">RQ1b · Topics across the season</div>
       <h1>Narrative Explorer</h1>
       <p className="lede">An archive of what commenters talk about. Topics come from word patterns (TF-IDF + NMF) after removing driver and team names, so they
         describe <em>what</em> is discussed rather than <em>who</em>.</p>

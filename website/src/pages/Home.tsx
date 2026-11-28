@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { DotCI, HeroWave, Scatter } from "../components/charts";
 import { buildMonitor, SignalMonitor } from "../components/SignalMonitor";
 import { SignalCard, Status } from "../components/ui";
-import { fmtInt, lastUpdated, MODEL_LABEL, mean, pct, raceName, totalComments, VIDEO_LABEL, VIDEO_TYPES, type AllData } from "../data";
+import { fmtInt, lastUpdated, MODEL_LABEL, mean, padDomain, pct, raceName, RQS, totalComments, useOptionalData, VIDEO_LABEL, VIDEO_TYPES, type AllData, type DriversFile, type EventStudyFile } from "../data";
 
 export default function Home({ data }: { data: AllData }) {
+  const opt = useOptionalData();
   const themes = data.topics.topics.filter((t) => t.show && t.kind === "theme");
   const reactions = data.topics.topics.filter((t) => t.show && t.kind === "reaction");
   const races = buildMonitor(data, themes[0]?.id ?? 0);
@@ -34,8 +35,8 @@ export default function Home({ data }: { data: AllData }) {
           <div className="kicker">The Signal Room · Formula 1 narrative intelligence</div>
           <h1>GRID <span className="sig">SIGNAL</span></h1>
           <div className="headline">Beyond the Race. Decode the Reaction.</div>
-          <p className="desc">An independent Formula 1 narrative intelligence observatory exploring how fans, media, and online communities interpret the sport
-            through natural language processing and deep learning.</p>
+          <p className="desc">An independent research project on how Formula 1 fans react online: {fmtInt(totalComments(data))} YouTube comments from every race of
+            the 2025 season, read with natural language processing and deep learning.</p>
           <div className="actions">
             <Link className="btn btn-primary" to="/monitor">Explore the Signals →</Link>
             <Link className="btn btn-ghost" to="/methods">Read the Research</Link>
@@ -62,11 +63,26 @@ export default function Home({ data }: { data: AllData }) {
         </div>
       </section>
 
+      {/* ---------------- START HERE ---------------- */}
+      <section className="wrap section-sm">
+        <div className="kicker">Start here</div>
+        <h2>Three questions</h2>
+        <div className="rq-grid">
+          {RQS.map((r) => <div key={r.id} className="card rq-card">
+            <div className="label">{r.id} · {r.short}</div>
+            <h3>{r.q}</h3>
+            <ul>{r.parts.map(([k, t, to, label]) => <li key={to}><Link to={to}>{label} →</Link><span className="small muted">{k ? ` ${t.split(":")[0]}` : ""}</span></li>)}</ul>
+          </div>)}
+        </div>
+        <p className="small muted" style={{ marginTop: 12 }}>New here? The <Link to="/faq">FAQ</Link> explains the data, the methods and how to read every chart in plain words.
+          The <Link to="/monitor">Signal Monitor</Link> shows the whole season on one screen.</p>
+      </section>
+
       {/* ---------------- 01 THE CONVERSATION ---------------- */}
       <section className="wrap section">
         <div className="split">
           <div>
-            <div className="kicker">01 · The Conversation</div>
+            <div className="kicker">01 · The Conversation · RQ1a</div>
             <h2>Every race weekend starts a conversation</h2>
             <p className="lede">GRID SIGNAL follows the same four official videos for every Grand Prix, from qualifying highlights to the drivers' post-race
               reactions, and reads every public comment under them.</p>
@@ -81,11 +97,27 @@ export default function Home({ data }: { data: AllData }) {
               context={`comments · ${raceName(races[vols.indexOf(Math.min(...vols))].gp)}`} />
           </div>
         </div>
+        <div style={{ marginTop: 28 }}>
+        <div className="card" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", alignItems: "center" }}>
+          <div>
+            <div className="label" style={{ marginBottom: 8 }}>Format effect</div>
+            <h3 style={{ marginBottom: 6 }}>{formatHead}</h3>
+            <p className="small muted" style={{ margin: 0 }}>Average corrected negative share across 24 races.</p>
+          </div>
+          {VIDEO_TYPES.map((vt) => <div key={vt}>
+            <div className="label">{VIDEO_LABEL[vt]}</div>
+            <div className="num" style={{ fontSize: "1.6rem", marginTop: 4 }}><span style={{ color: "var(--neg)", fontSize: "1rem" }}>▼ </span>{pct(negBy(vt))}</div>
+          </div>)}
+        </div>
+        <p className="small muted" style={{ marginTop: 10 }}>Driver-reaction videos average {pct(rx)} negative, highlights videos {pct(hl)} after correction
+          (raw model labels: {pct(rxRaw)} vs {pct(hlRaw)}).{!sameOrder && " The correction changes or erases the gap, and intervals for reaction videos are wide, so video format does not reliably predict negativity."}
+          {" "}<Link to="/observatory">See by race in the Sentiment Observatory →</Link></p>
+        </div>
       </section>
 
       {/* ---------------- 02 THE NARRATIVE ---------------- */}
       <section className="wrap section">
-        <div className="kicker">02 · The Narrative</div>
+        <div className="kicker">02 · The Narrative · RQ1b</div>
         <div className="split" style={{ gridTemplateColumns: "minmax(0,7fr) minmax(0,5fr)" }}>
           <div className="card">
             <p className="chart-title">What people discuss, after removing driver names</p>
@@ -114,7 +146,7 @@ export default function Home({ data }: { data: AllData }) {
         <div className="panel-dark grid-bg">
           <div className="split">
             <div>
-              <div className="kicker">03 · The Divide</div>
+              <div className="kicker">03 · The Divide · RQ1c</div>
               <h2>Not every negative reaction is a divided opinion.</h2>
               <p>GRID SIGNAL measures negativity and disagreement separately. Comment sections split strongly almost everywhere (disagreement
                 {" "}{Math.min(...dis).toFixed(2)}–{Math.max(...dis).toFixed(2)} on a 0–1 scale), so only a few rankings hold up:
@@ -123,7 +155,7 @@ export default function Home({ data }: { data: AllData }) {
             </div>
             <div className="chart" style={{ background: "var(--white)" }}>
               <p className="chart-title" style={{ color: "var(--text)" }}>Negativity vs disagreement, by race</p>
-              <Scatter ariaLabel="Disagreement against negativity for each race" xd={[0.2, 0.65]} yd={[0.7, 1]} xlab="negativity" ylab="disagreement"
+              <Scatter ariaLabel="Disagreement against negativity for each race" xd={padDomain(data.controversy.rows.map((r) => r.negativity))} yd={padDomain(dis)} xlab="negativity" ylab="disagreement"
                 fmt={(v) => v.toFixed(2)} points={data.controversy.rows.map((r) => ({
                   key: r.gp_key, x: r.negativity, y: r.disagreement, label: raceName(r.gp_key), highlight: r.p_top3_disagreement >= 0.5,
                   tip: `${raceName(r.gp_key)}\nnegativity ${pct(r.negativity)}\ndisagreement ${r.disagreement.toFixed(2)}` }))} />
@@ -132,11 +164,14 @@ export default function Home({ data }: { data: AllData }) {
         </div>
       </section>
 
+      {/* ---------------- 04 THE DRIVERS ---------------- */}
+      {opt?.drivers && <DriversTeaser drivers={opt.drivers} events={opt.events} />}
+
       {/* ---------------- 04 THE INTELLIGENCE ---------------- */}
       <section className="wrap section">
         <div className="split">
           <div>
-            <div className="kicker">04 · The Intelligence</div>
+            <div className="kicker">05 · The Intelligence · RQ3</div>
             <h2>Can a model read F1 sarcasm?</h2>
             <p className="lede">Six sentiment models were scored on the same labelled comments from {data.test.races} held-out races.</p>
             <div className="insight" style={{ marginTop: 20 }}>
@@ -162,23 +197,34 @@ export default function Home({ data }: { data: AllData }) {
         </div>
       </section>
 
-      {/* ---------------- format finding + method ---------------- */}
-      <section className="wrap section">
-        <div className="card" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", alignItems: "center" }}>
-          <div>
-            <div className="label" style={{ marginBottom: 8 }}>Format effect</div>
-            <h3 style={{ marginBottom: 6 }}>{formatHead}</h3>
-            <p className="small muted" style={{ margin: 0 }}>Average corrected negative share across 24 races.</p>
-          </div>
-          {VIDEO_TYPES.map((vt) => <div key={vt}>
-            <div className="label">{VIDEO_LABEL[vt]}</div>
-            <div className="num" style={{ fontSize: "1.6rem", marginTop: 4 }}><span style={{ color: "var(--neg)", fontSize: "1rem" }}>▼ </span>{pct(negBy(vt))}</div>
-          </div>)}
-        </div>
-        <p className="small muted" style={{ marginTop: 10 }}>Driver-reaction videos average {pct(rx)} negative, highlights videos {pct(hl)} after correction
-          (raw model labels: {pct(rxRaw)} vs {pct(hlRaw)}).{!sameOrder && " The correction changes or erases the gap, and intervals for reaction videos are wide, so video format does not reliably predict negativity."}
-          {" "}<Link to="/observatory">See by race in the Sentiment Observatory →</Link></p>
-      </section>
     </>
+  );
+}
+
+function DriversTeaser({ drivers, events }: { drivers: DriversFile; events: EventStudyFile | null }) {
+  const ds = drivers.season.filter((s) => s.kind === "driver" && s.n >= 1000).sort((a, b) => b.net - a.net);
+  const top = ds.slice(0, 3), bottom = ds.slice(-3).reverse();
+  const most = [...ds].sort((a, b) => b.n - a.n)[0];
+  const dnf = events?.within_weekend["net|dnf"];
+  const placeboFails = events ? Object.values(events.within_weekend).some((r) => r.placebo && (r.ci95[0] > 0 || r.ci95[1] < 0)) : false;
+  const sgn = (x: number) => `${x >= 0 ? "+" : ""}${(x * 100).toFixed(0)}`;
+  const Row = ({ name, net }: { name: string; net: number }) => <li style={{ display: "flex", justifyContent: "space-between" }}><span>{name}</span><span className="num">{sgn(net)}</span></li>;
+  return (
+    <section className="wrap section">
+      <div className="kicker">04 · The Drivers · RQ2</div>
+      <div className="split">
+        <div>
+          <h2>Underdogs are liked. Institutions are blamed.</h2>
+          <p>{most.target} draws the most attention ({fmtInt(most.n)} mentions). The warmest tone goes to midfield drivers; the stewards and the top teams take
+            the criticism. Scores are net sentiment (−100 to +100) from the model's labels, so compare drivers, not levels.</p>
+          {dnf && <p className="small muted">After a retirement, tone toward the driver {dnf.estimate < 0 ? "drops" : "rises"} by {Math.abs(dnf.estimate * 100).toFixed(0)} points{placeboFails ? ", but a placebo test shows this tracks runs of bad form, so it is an association, not a clean causal effect" : ""}.</p>}
+          <Link to="/drivers">Open Driver Storylines →</Link>
+        </div>
+        <div className="grid-2" style={{ gap: 16 }}>
+          <div className="card"><div className="label" style={{ marginBottom: 8 }}>▲ Warmest</div><ul className="plain">{top.map((d) => <Row key={d.target} name={d.target} net={d.net} />)}</ul></div>
+          <div className="card"><div className="label" style={{ marginBottom: 8 }}>▼ Coolest</div><ul className="plain">{bottom.map((d) => <Row key={d.target} name={d.target} net={d.net} />)}</ul></div>
+        </div>
+      </div>
+    </section>
   );
 }

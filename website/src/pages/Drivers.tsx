@@ -55,7 +55,7 @@ function Live({ data, drivers, events, targets }: {
 
   return (
     <>
-      <PageHead kicker="Driver storylines" title="Drivers" tagline="The story behind the signal.">
+      <PageHead kicker="RQ2 · Driver storylines" title="Drivers" tagline="The story behind the signal.">
         <p className="lede">How comments under official F1 videos talk about each driver and team across the 2025 season: how often they are named, how the
           comments feel <em>about them</em>, and what changes after a win or a retirement.</p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
@@ -254,7 +254,7 @@ function EventStudy({ ev }: { ev: EventStudyFile }) {
 function Pending() {
   return (
     <>
-      <PageHead kicker="Driver storylines" title="Drivers" tagline="The story behind the signal.">
+      <PageHead kicker="RQ2 · Driver storylines" title="Drivers" tagline="The story behind the signal.">
         <p className="lede">Profiles of how each driver and team is discussed across the season.</p>
         <div style={{ marginTop: 18 }}><Status kind="incomplete">Method built · results not published yet</Status></div>
       </PageHead>

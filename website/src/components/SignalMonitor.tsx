@@ -118,11 +118,11 @@ export function SignalMonitor({ races, selected, compare, onSelect, metric, topi
           {!compact && <>
             {/* lane 2: disagreement dots + intervals */}
             {races.map((d, i) => <g key={d.gp}>
-              <line x1={x(i)} x2={x(i)} y1={ly(2, d.disCI[0], 0.5, 1)} y2={ly(2, d.disCI[1], 0.5, 1)} stroke="var(--cyan)" strokeWidth={2} opacity={0.45} />
-              <circle cx={x(i)} cy={ly(2, d.dis, 0.5, 1)} r={i === idxSel ? 5 : 3.5} fill="var(--cyan)" stroke="var(--ink-2)" strokeWidth={1.5} />
+              <line x1={x(i)} x2={x(i)} y1={ly(2, d.disCI[0], 0.4, 1)} y2={ly(2, d.disCI[1], 0.4, 1)} stroke="var(--cyan)" strokeWidth={2} opacity={0.45} />
+              <circle cx={x(i)} cy={ly(2, d.dis, 0.4, 1)} r={i === idxSel ? 5 : 3.5} fill="var(--cyan)" stroke="var(--ink-2)" strokeWidth={1.5} />
             </g>)}
             {!narrow && <><text className="ax" x={lw - 8} y={laneY[2].y0 + 10} textAnchor="end">1.0</text>
-              <text className="ax" x={lw - 8} y={laneY[2].y0 + laneY[2].h} textAnchor="end">0.5</text></>}
+              <text className="ax" x={lw - 8} y={laneY[2].y0 + laneY[2].h} textAnchor="end">0.4</text></>}
             {/* lane 3: topic activity */}
             {races.map((d, i) => {
               const h = (d.topic / tMax) * (laneY[3].h - 4);
