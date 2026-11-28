@@ -14,16 +14,18 @@ Design 1, within-weekend difference-in-differences (main result).
   Every weekend has a BEFORE stage (qualifying videos, published before the
   race) and an AFTER stage (race videos). For each driver-weekend:
       Delta_{dw} = y_{dw,after} - y_{dw,before}
-      Delta_{dw} = a_w + b * Event_{dw} + e_{dw}
+      Delta_{dw} = a_w + g_d + b * Event_{dw} + e_{dw}
   a_w (weekend fixed effects) absorbs the shift every driver gets from
-  qualifying to race videos. b compares the change for drivers who had the
-  event with the change for other drivers in the SAME weekend. This equals a
-  DiD with driver-weekend and weekend-stage fixed effects.
+  qualifying to race videos; g_d (driver fixed effects) absorbs each driver's
+  usual qualifying-to-race change. b compares a driver's change on event
+  weekends with the same driver's change on other weekends, net of what
+  other drivers experienced that weekend.
   Events: DNF, win, podium, positions gained (per 5 places).
   Identifying assumption: without the event, the treated driver's sentiment
   would have changed from qualifying to race like the other drivers'.
-  Placebo: the NEXT weekend's DNF/win assigned to this weekend should have
-  no effect (it has not happened yet).
+  Placebo: the NEXT weekend's DNF/win assigned to this weekend (controlling
+  for this weekend's) should have no effect: it has not happened yet.
+  Robustness: the same model without driver fixed effects.
 
 Design 2, event time across rounds (DNF only, descriptive persistence).
   Stacked design (Cengiz et al. 2019): for each DNF at round r0, a stack of
@@ -120,8 +122,19 @@ def add_events(panel: pd.DataFrame, results: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ design 1
-def within_weekend(panel: pd.DataFrame, outcome: str, event: str, reps: int = 999, seed: int = 0) -> dict | None:
-    d = panel.dropna(subset=[f"{outcome}_before", f"{outcome}_after", event]).copy()
+PLACEBO_CONTROL = {"next_dnf": "dnf", "next_win": "win"}
+
+
+def within_weekend(panel: pd.DataFrame, outcome: str, event: str, reps: int = 999, seed: int = 0,
+                   driver_fe: bool = True) -> dict | None:
+    """Delta_{dw} = a_w + g_d + b*Event_{dw} (+ this weekend's event, for placebos).
+
+    Driver fixed effects g_d remove each driver's usual qualifying-to-race
+    change: some drivers are routinely discussed less kindly after races than
+    after qualifying, and DNF-prone drivers are such drivers. Without g_d the
+    placebo (next race's DNF) picked this up, so the main spec includes it."""
+    ctrl = PLACEBO_CONTROL.get(event)
+    d = panel.dropna(subset=[f"{outcome}_before", f"{outcome}_after", event] + ([ctrl] if ctrl else [])).copy()
     d = d[(d["n_before"] >= MIN_STAGE) & (d["n_after"] >= MIN_STAGE)]
     if event == "gained5":
         d = d[d["dnf"] == False]  # noqa: E712  (positions only defined for classified finishers)
@@ -131,15 +144,19 @@ def within_weekend(panel: pd.DataFrame, outcome: str, event: str, reps: int = 99
     x = d[event].astype(float).to_numpy()
     w = (2 / (1 / d["n_before"] + 1 / d["n_after"])).to_numpy(float)
     wk = d["gp_key"].to_numpy()
+    drv = d["target"].to_numpy()
+    c = d[ctrl].astype(float).to_numpy() if ctrl else None
 
     def fit(ix):
-        X = np.column_stack([x[ix], dummies(wk[ix], drop_first=False)])
-        return wls(X, y[ix], w[ix])[0]
+        cols = [x[ix]] + ([c[ix]] if c is not None else []) + [dummies(wk[ix], drop_first=False)]
+        if driver_fe:
+            cols.append(dummies(drv[ix]))
+        return wls(np.column_stack(cols), y[ix], w[ix])[0]
 
     point = fit(np.arange(len(d)))
     out = summarise(point, cluster_boot(fit, wk, reps, seed))
     out.update({"n_driver_weekends": int(len(d)), "n_treated": int((x != 0).sum()) if event != "gained5" else None,
-                "weekends": int(len(np.unique(wk)))})
+                "weekends": int(len(np.unique(wk))), "driver_fe": driver_fe, "controls": [ctrl] if ctrl else []})
     if event in ("dnf", "win", "podium"):
         tr = d[d[event].astype(bool)]
         out["mean_change_treated"] = float(np.average(y[d[event].astype(bool).to_numpy()],
@@ -208,8 +225,13 @@ def run(pairs: pd.DataFrame, comments: pd.DataFrame, results: pd.DataFrame, reps
             r = within_weekend(panel, outcome, ev, reps, seed=100 + i)
             if r:
                 d1[f"{outcome}|{ev}"] = {"outcome": outcome, "event": ev, "placebo": True, **r}
+    robust = {}
+    for i, ev in enumerate(["dnf", "next_dnf"]):
+        r = within_weekend(panel, "net", ev, reps, seed=200 + i, driver_fe=False)
+        if r:
+            robust[f"net|{ev}|no_driver_fe"] = {"outcome": "net", "event": ev, "placebo": ev.startswith("next"), **r}
     d2 = stacked_event_time(race_panel(pairs, results), reps=reps)
-    return {"within_weekend": d1, "event_time_dnf": d2}
+    return {"within_weekend": d1, "robustness_no_driver_fe": robust, "event_time_dnf": d2}
 
 
 def main() -> None:
@@ -242,6 +264,9 @@ def main() -> None:
         lo, hi = r["ci95"]
         tag = "  (placebo)" if r.get("placebo") else ""
         print(f"  {k:18s} {r['estimate']:+.3f}  [{lo:+.3f}, {hi:+.3f}]  n={r['n_driver_weekends']}{tag}")
+    print("Robustness, without driver fixed effects:")
+    for k, r in est["robustness_no_driver_fe"].items():
+        print(f"  {k:28s} {r['estimate']:+.3f}  [{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}]")
     if est["event_time_dnf"]:
         print(f"Event time around a DNF ({est['event_time_dnf']['stacks']} clean DNFs):")
         for c in est["event_time_dnf"]["coefficients"]:

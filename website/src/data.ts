@@ -144,17 +144,18 @@ export interface RaceResult {
 }
 export interface DriversFile {
   generated_at: string; unit: string; method: string; correction: string; calibration_macro_f1: number;
-  min_cell_size: number; total_pairs: number; note: string; results_source: string | null;
+  min_cell_size: number; total_pairs: number; note: string; results_source: string | null; why_no_correction?: string;
   season: SeasonCell[]; by_race: DriverRaceCell[]; results: RaceResult[];
 }
 export interface Estimate { estimate: number; ci95: CI; share_draws_positive?: number; draws?: number }
 export interface WithinWeekend extends Estimate {
   outcome: "net" | "share"; event: string; placebo?: boolean; n_driver_weekends: number;
-  n_treated: number | null; weekends: number; mean_change_treated?: number | null; mean_change_others?: number;
+  n_treated: number | null; weekends: number; driver_fe?: boolean; controls?: string[]; mean_change_treated?: number | null; mean_change_others?: number;
 }
 export interface EventStudyFile {
   generated_at: string; method: string; min_mentions_per_stage: number; results_source: string; note: string;
   within_weekend: Record<string, WithinWeekend>;
+  robustness_no_driver_fe?: Record<string, WithinWeekend>;
   event_time_dnf: null | { window: number; stacks: number; rows: number; coefficients: (Estimate & { k: number; reference?: boolean })[] };
 }
 export interface TargetMethod {

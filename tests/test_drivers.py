@@ -181,3 +181,33 @@ def test_stacked_event_time_reference_is_zero():
     ks = {c["k"]: c for c in out["coefficients"]}
     assert ks[-1]["estimate"] == 0.0 and set(ks) == {-2, -1, 0, 1, 2}
     assert out["stacks"] >= 5
+
+
+def test_driver_fixed_effects_remove_spurious_dnf_effect():
+    """DNF-prone drivers who are ALWAYS discussed worse after races than after qualifying:
+    no true DNF effect. Without driver FE the DNF 'effect' and its placebo are both negative;
+    with driver FE both intervals cover zero."""
+    rng = np.random.default_rng(11)
+    names = [f"D{i}" for i in range(20)]
+    prone = set(names[:4])                       # these retire often and have a negative race-day drift
+    rows_r, rows_p, rows_c = [], [], []
+    for r in range(1, 25):
+        gp = f"gp{r:02d}"
+        dnf_set = {d for d in names if rng.random() < (0.35 if d in prone else 0.03)}
+        for i, d in enumerate(names):
+            rows_r.append({"round": r, "gp_key": gp, "driver": d, "dnf": d in dnf_set, "win": i == 0 and d not in dnf_set,
+                           "podium": i < 3, "positions_gained": None if d in dnf_set else 0})
+            base = rng.normal(0, 0.2)
+            for vt, stage in (("qualifying_reactions", 0), ("race_reactions", 1)):
+                mu = base + stage * (-0.3 if d in prone else 0.0)
+                for _ in range(20):
+                    net = np.clip(mu + rng.normal(0, 0.3), -1, 1)
+                    rows_p.append({"target": d, "gp_key": gp, "video_type": vt, "p_pos": (1 + net) / 2, "p_neg": (1 - net) / 2})
+                rows_c += [{"gp_key": gp, "video_type": vt}] * 25
+    panel = add_events(stage_panel(pd.DataFrame(rows_p), pd.DataFrame(rows_c)), pd.DataFrame(rows_r))
+    naive = within_weekend(panel, "net", "dnf", reps=199, driver_fe=False)
+    assert naive["ci95"][1] < 0                  # the bias the placebo caught on real data
+    fe = within_weekend(panel, "net", "dnf", reps=199)
+    plac = within_weekend(panel, "net", "next_dnf", reps=199)
+    assert fe["ci95"][0] < 0 < fe["ci95"][1]
+    assert plac["ci95"][0] < 0 < plac["ci95"][1] and plac["controls"] == ["dnf"]

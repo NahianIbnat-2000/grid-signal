@@ -104,16 +104,19 @@ export default function Methods({ data }: { data: AllData }) {
             the whole-comment label copied to every name (baseline), RoBERTa-Twitter on only the sentences or contrast clauses ("…but…") that name the target,
             and an aspect-based DeBERTa model that reads the comment together with the name. The method was chosen on development races and scored once on
             test races.</p>
-          <p><strong>Shares per driver and race</strong> use the same corrected classify-and-count as the race-level shares, with error rates estimated on the
-            labelled targets. Cells with fewer than 10 mentions are not published. Race results (positions, DNFs, wins) come from Jolpica-F1.</p>
+          <p><strong>Shares per driver and race</strong> are the model's own labels, not corrected. The labelled targets only cover comments that judge a driver
+            (91% positive or negative), while most mentions are neutral asides. Using their error rates pushed every neutral mention into positive or negative
+            and gave impossible results (one team at 100% positive), so the correction was dropped for drivers. Intervals show sampling uncertainty only.
+            Cells with fewer than 10 mentions are not published. Race results (positions, DNFs, wins) come from Jolpica-F1.</p>
 
           <H id="events" />
           <p>Within one video there is no "before", but a race weekend has two stages: qualifying videos are published before the race, race videos after it.
             For driver <em>d</em> in weekend <em>w</em>, Δy is the change in net sentiment (or mentions per 1,000 comments) from the qualifying stage to the race stage:</p>
-          <div className="eq">Δy<sub>d,w</sub> = α<sub>w</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub></div>
-          <p>The weekend effect α<sub>w</sub> absorbs the shift every driver gets between qualifying and race videos, so β compares drivers with the event (DNF,
-            win, podium, places gained) to other drivers in the same weekend. This equals a difference-in-differences with driver-weekend and weekend-stage fixed
-            effects. Placebo: next race's events assigned to this weekend should show no effect. A second, descriptive design stacks each DNF with clean control
+          <div className="eq">Δy<sub>d,w</sub> = α<sub>w</sub> + γ<sub>d</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub></div>
+          <p>The weekend effect α<sub>w</sub> absorbs the shift every driver gets between qualifying and race videos; the driver effect γ<sub>d</sub> absorbs each
+            driver's usual shift. β compares a driver's change on event weekends (DNF, win, podium, places gained) with the same driver's other weekends. Placebo:
+            next race's event, assigned to this weekend and controlling for this weekend's, should show no effect. The first version had no driver effects and
+            failed this placebo (the next race's DNF "predicted" a drop as large as the DNF itself), so driver effects were added. A second, descriptive design stacks each DNF with clean control
             drivers over the two races before and after (Cengiz et al. 2019).<a className="fn" href="#fn3" id="r3">3</a> Intervals come from cluster bootstraps
             (weekends; drivers for the stacked design).</p>
           <p>Limits: the identifying assumption (parallel change without the event) cannot be tested directly; the outcome is model-estimated, so errors add noise

@@ -59,16 +59,16 @@ function Live({ data, drivers, events, targets }: {
         <p className="lede">How comments under official F1 videos talk about each driver and team across the 2025 season: how often they are named, how the
           comments feel <em>about them</em>, and what changes after a win or a retirement.</p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
-          <Status kind="available">Target-aware sentiment</Status>
+          <Status kind="available">{drivers.method === "comment" ? "Whole-comment sentiment per driver" : "Target-aware sentiment"}</Status>
           <Status kind={events ? "available" : "unavailable"}>{events ? "Event study" : "Event study: not run yet"}</Status>
-          <Status kind="experimental">Model estimates with 95% intervals</Status>
+          <Status kind="experimental">Uncorrected model shares</Status>
         </div>
       </PageHead>
 
       <div className="wrap page" style={{ paddingTop: 40 }}>
         <div className="grid-4">
           <SignalCard title="Driver/team mentions" value={fmtInt(drivers.total_pairs)} context="Comment–target pairs. A comment naming two drivers counts once for each." />
-          <SignalCard title="Method" value={SHORT_METHOD[drivers.method] ?? drivers.method} context={`Chosen on development races${targets ? `; test macro-F1 ${targets.methods[drivers.method]?.macro_f1.toFixed(2) ?? "–"}` : ""}.`} />
+          <SignalCard title="Method" value={SHORT_METHOD[drivers.method] ?? drivers.method} context={`Best of three on development races${targets ? `; test macro-F1 ${targets.methods[drivers.method]?.macro_f1.toFixed(2) ?? "–"}` : ""}.`} />
           <SignalCard title="Published cells" value={fmtInt(drivers.by_race.length)} context={`Driver-race cells with at least ${drivers.min_cell_size} mentions.`} />
           <SignalCard title="Race results" value="Jolpica-F1" context="Finishing positions, DNFs and wins (CC BY-NC-SA 4.0)." />
         </div>
@@ -76,7 +76,7 @@ function Live({ data, drivers, events, targets }: {
         {/* ---------------- season overview */}
         <section className="section-sm">
           <ChartFrame title={`Season sentiment toward each ${kind}`}
-            sub="Net = corrected positive share minus negative share of the comments that name them. Marker = estimate, line = 95% interval."
+            sub="Net = the model's positive share minus its negative share, over comments that name them. Line = 95% interval for sampling only; model error is not included."
             action={<div className="chips" role="group" aria-label="Drivers or teams">
               {(["driver", "team"] as const).map((k) => <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
                 {k === "driver" ? "Drivers" : "Teams & FIA"}</button>)}
@@ -102,7 +102,8 @@ function Live({ data, drivers, events, targets }: {
                 <td className="n">{pts(s.net)}</td><td className="n">{pts(s.net_lo)} to {pts(s.net_hi)}</td></tr>)}</tbody></table></div></details>
           </ChartFrame>
           <p className="small muted" style={{ marginTop: 10 }}>Popularity is not measured here: a driver many people criticise can still have many fans. Mentions measure attention,
-            net sentiment measures the tone of comments that name them.</p>
+            net sentiment measures the tone of comments that name them. The model labels about 4 in 10 mentions neutral, so read the ranking between drivers rather
+            than the levels. Unlike the race-level shares, these are not corrected for model error: {drivers.why_no_correction ?? "see Methods"}.</p>
         </section>
 
         {/* ---------------- storyline */}
@@ -128,7 +129,7 @@ function Live({ data, drivers, events, targets }: {
           </ChartFrame>
           <Evidence items={[
             ["Unit", drivers.unit], ["Method", `${method}: ${drivers.method === "context" ? "RoBERTa-Twitter scores only the sentences that name the driver" : drivers.method === "absa" ? "the model reads the comment together with the driver's name" : "whole-comment label"}`],
-            ["Correction", drivers.correction], ["Video types", "All formats of a weekend pooled (qualifying, sprint and race)"],
+            ["Correction", drivers.correction], ...(drivers.why_no_correction ? [["Why no correction", drivers.why_no_correction] as [string, string]] : []), ["Video types", "All formats of a weekend pooled (qualifying, sprint and race)"],
             ["Race results", drivers.results_source ?? "not loaded"], ["Generated", new Date(drivers.generated_at).toUTCString()]]} />
         </section>
 
@@ -144,8 +145,11 @@ function Live({ data, drivers, events, targets }: {
         {targets && <section className="section">
           <div className="kicker">Measurement check</div>
           <h2>Does target-aware sentiment beat the naive approach?</h2>
-          <p>The naive way copies a comment's overall sentiment to every driver it names. That fails on comments such as "Oscar was solid but Lando was a mess". Three
+          <p>The naive way copies a comment's overall sentiment to every driver it names. That should fail on comments such as "Oscar was solid but Lando was a mess". Three
             methods were scored against the labelled targets ({fmtInt(targets.pairs)} driver/team judgements in {targets.races} {targets.split === "test" ? "test" : "development"} races).</p>
+          <p className="note"><strong>Result: </strong>{Object.entries(targets.comparisons).some(([, c]) => c.ci95[0] > 0)
+            ? "at least one target-aware method beats the whole-comment baseline."
+            : `neither target-aware method reliably beats the whole-comment baseline${Object.entries(targets.comparisons).some(([, c]) => c.ci95[1] < 0) ? ", and scoring only the target's sentences is slightly worse" : ""}. All three reach a macro-F1 of only about ${Math.min(...Object.values(targets.methods).map((m) => m.macro_f1)).toFixed(2)}–${Math.max(...Object.values(targets.methods).map((m) => m.macro_f1)).toFixed(2)}, so driver-level sentiment is a rough signal. The page uses the method that was best on development races: ${TARGET_METHOD_LABEL[drivers.method] ?? drivers.method}.`}</p>
           <ChartFrame title="Macro-F1 on labelled targets" sub={`95% intervals: ${targets.bootstrap}. Labels: AI-assisted annotation.`}>
             <DotCI ariaLabel="target sentiment methods" domain={[0, 1]} fmt={(x) => x.toFixed(1)} labelWidth={190}
               rows={Object.entries(targets.methods).map(([k, m]) => ({
@@ -190,15 +194,24 @@ function EventStudy({ ev }: { ev: EventStudyFile }) {
       ? <li><strong>{what}:</strong> net sentiment toward the driver moves by <strong>{pts(r.estimate)} pts</strong> (95% CI {pts(r.ci95[0])} to {pts(r.ci95[1])}) from qualifying to race videos, relative to other drivers that weekend.</li>
       : <li><strong>{what}:</strong> no reliable change ({pts(r.estimate)} pts, 95% CI {pts(r.ci95[0])} to {pts(r.ci95[1])}).</li>;
   const et = ev.event_time_dnf;
+  const placeboFails = ww.filter((r) => r.placebo && excludesZero(r.ci95));
+  const rb = ev.robustness_no_driver_fe ?? {};
+  const robust = rb["net|dnf|no_driver_fe"] && rb["net|next_dnf|no_driver_fe"]
+    ? { dnf: rb["net|dnf|no_driver_fe"], plac: rb["net|next_dnf|no_driver_fe"] } : null;
 
   return (
     <>
       <p>Every weekend has a <strong>before</strong> stage (qualifying videos, published before the race) and an <strong>after</strong> stage (race videos). For each
         driver we take the change in how comments talk about them from before to after, and compare drivers who had an event with the other drivers in the
-        same weekend: a difference-in-differences with weekend fixed effects.</p>
-      <div className="eq" aria-label="estimating equation">Δy<sub>d,w</sub> = α<sub>w</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub>
-        <span className="muted" style={{ marginLeft: 16 }}>Δy = after − before; α<sub>w</sub> = weekend effect</span></div>
+        same weekend. Driver fixed effects remove each driver's usual before-to-after change, so β compares a driver's event weekends with the same driver's other weekends.</p>
+      <div className="eq" aria-label="estimating equation">Δy<sub>d,w</sub> = α<sub>w</sub> + γ<sub>d</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub>
+        <span className="muted" style={{ marginLeft: 16 }}>Δy = after − before; α<sub>w</sub> = weekend, γ<sub>d</sub> = driver effect</span></div>
       <ul>{say(dnf, "After a DNF")}{say(win, "After a win")}</ul>
+      {placeboFails.length > 0 && <p className="note"><strong>Warning:</strong> a placebo test is not zero ({placeboFails.map((r) => EVENT_LABEL[r.event]).join(", ")}).
+        Drivers who have the event may differ in ways the model does not capture, so treat the effects above as associations, not causal estimates.</p>}
+      {robust && <p className="small muted">Why driver fixed effects: without them, the DNF estimate was {pts(robust.dnf.estimate)} pts but the placebo (next race's DNF) was
+        almost as large, {pts(robust.plac.estimate)} pts (95% CI {pts(robust.plac.ci95[0])} to {pts(robust.plac.ci95[1])}). Drivers who retire often are discussed less kindly after
+        races in general; the fixed effects remove that.</p>}
       <div className="grid-2" style={{ marginTop: 18 }}>
         <ChartFrame title="Effect on net sentiment" sub="Points on the −100 to +100 net scale; dashed line = no effect. Grey = placebo tests, which should sit on zero.">
           <DotCI ariaLabel="event effects on net sentiment" domain={symDomain(netRows.flatMap((r) => [r.lo, r.hi]), 5)} nTicks={4}
@@ -226,8 +239,8 @@ function EventStudy({ ev }: { ev: EventStudyFile }) {
       </div>}
 
       <Evidence title="Assumptions and limits" items={[
-        ["Identifying assumption", "Without the event, the driver's tone would have changed from qualifying to race videos like other drivers' that weekend"],
-        ["Placebo", "The next race's DNF or win, assigned to this weekend, should show no effect"],
+        ["Identifying assumption", "Without the event, the driver's before-to-after change would equal their usual change plus that weekend's common shift"],
+        ["Placebo", "The next race's DNF or win, assigned to this weekend (controlling for this weekend's), should show no effect"],
         ["Weights", `Harmonic mean of before/after mentions; driver-weekends with fewer than ${ev.min_mentions_per_stage} mentions in a stage are dropped`],
         ["Inference", "Cluster bootstrap over weekends (999 draws); event-time chart clusters over drivers"],
         ["Measurement", "Outcome is model-estimated sentiment; classifier errors add noise and pull estimates toward zero"],
