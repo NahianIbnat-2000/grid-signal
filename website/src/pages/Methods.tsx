@@ -34,7 +34,8 @@ export default function Methods({ data }: { data: AllData }) {
             <li><strong>Narratives:</strong> which themes dominate discussion?</li>
             <li><strong>Controversy:</strong> which weekends split opinion, as distinct from simply attracting criticism?</li>
             <li><strong>Deep learning vs traditional NLP:</strong> do transformers beat lexicon and classical models on F1 language?</li>
-            <li><strong>Media framing:</strong> pending (no licensed media corpus).</li>
+            <li><strong>Media framing:</strong> out of scope for this release. Comparing fan and media framing needs article text, and most outlets' terms do not allow
+              collecting and analysing it. Using only F1's own video titles would measure the league's framing, not the media's.</li>
           </ol>
 
           <H id="source" />
@@ -143,8 +144,8 @@ export default function Methods({ data }: { data: AllData }) {
                 ["Corrected sentiment by race and format", "available"], ["Controversy measures with uncertainty", "available"],
                 ["Topic model with stability check", "available"], ["Signal Monitor", "available"],
                 ["Driver-level (target-aware) sentiment", "available"], ["Event studies (DNF, win, podium)", "available"],
-                ["Media framing (RQ5)", "unavailable"]].map(([c, s]) =>
-                <tr key={c}><td>{c}</td><td><Status kind={s as "available" | "unavailable"}>{s === "available" ? "Built" : "Pending"}</Status></td></tr>)}
+                ["Media framing (RQ5): out of scope, no licensed media text", "unavailable"]].map(([c, s]) =>
+                <tr key={c}><td>{c}</td><td><Status kind={s as "available" | "unavailable"}>{s === "available" ? "Built" : "Not done"}</Status></td></tr>)}
             </tbody>
           </table></div>
 

@@ -22,7 +22,7 @@ by Formula 1, the FIA, any team, or YouTube.
 | Website: The Signal Room redesign (React + Vite, GitHub Pages) | Done: `website/`, see `docs/design_audit.md` |
 | Driver-level (target-aware) sentiment: entity linker, 3 methods compared | Built, tested offline |
 | Event study: within-weekend DiD + stacked event time (DNF, win, podium) | Built, tested offline |
-| Media framing (RQ5) | Pending |
+| Media framing (RQ5) | Out of scope: no licensed media text (see Methods) |
 
 Author: Nahian Ibnat. Results are model estimates on one channel and one season; see the Methods page for limits.
 

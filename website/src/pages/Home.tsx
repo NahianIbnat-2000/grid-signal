@@ -15,6 +15,12 @@ export default function Home({ data }: { data: AllData }) {
   const negBy = (vt: string) => mean(data.sentiment.rows.filter((r) => r.video_type === vt).map((r) => r.adj_negative));
   const hl = mean([negBy("qualifying_highlights"), negBy("race_highlights")]);
   const rx = mean([negBy("qualifying_reactions"), negBy("race_reactions")]);
+  const rawBy = (vt: string) => mean(data.sentiment.rows.filter((r) => r.video_type === vt).map((r) => r.raw_negative));
+  const hlRaw = mean([rawBy("qualifying_highlights"), rawBy("race_highlights")]);
+  const rxRaw = mean([rawBy("qualifying_reactions"), rawBy("race_reactions")]);
+  const sameOrder = Math.sign(rx - hl) === Math.sign(rxRaw - hlRaw) && Math.abs(rx - hl) >= 0.03;
+  const formatHead = !sameOrder ? "No reliable format effect"
+    : rx > hl ? "Reaction videos draw harsher comments" : "Highlights videos draw harsher comments";
   const dis = data.controversy.rows.map((r) => r.disagreement);
   const top = [...data.controversy.rows].sort((a, b) => b.p_top3_disagreement - a.p_top3_disagreement)[0];
   const vols = races.map((r) => r.volume);
@@ -161,7 +167,7 @@ export default function Home({ data }: { data: AllData }) {
         <div className="card" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", alignItems: "center" }}>
           <div>
             <div className="label" style={{ marginBottom: 8 }}>Format effect</div>
-            <h3 style={{ marginBottom: 6 }}>Reaction videos draw harsher comments</h3>
+            <h3 style={{ marginBottom: 6 }}>{formatHead}</h3>
             <p className="small muted" style={{ margin: 0 }}>Average corrected negative share across 24 races.</p>
           </div>
           {VIDEO_TYPES.map((vt) => <div key={vt}>
@@ -169,7 +175,8 @@ export default function Home({ data }: { data: AllData }) {
             <div className="num" style={{ fontSize: "1.6rem", marginTop: 4 }}><span style={{ color: "var(--neg)", fontSize: "1rem" }}>▼ </span>{pct(negBy(vt))}</div>
           </div>)}
         </div>
-        <p className="small muted" style={{ marginTop: 10 }}>Driver-reaction videos average {pct(rx)} negative, highlights videos {pct(hl)}.
+        <p className="small muted" style={{ marginTop: 10 }}>Driver-reaction videos average {pct(rx)} negative, highlights videos {pct(hl)} after correction
+          (raw model labels: {pct(rxRaw)} vs {pct(hlRaw)}).{!sameOrder && " The correction changes or erases the gap, and intervals for reaction videos are wide, so video format does not reliably predict negativity."}
           {" "}<Link to="/observatory">See by race in the Sentiment Observatory →</Link></p>
       </section>
     </>
