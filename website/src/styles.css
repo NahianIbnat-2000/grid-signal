@@ -342,3 +342,14 @@ details.faq > div p { margin: 0 0 10px; }
 .story > section { position: relative; }
 .story-num { font: 600 .8rem/1 var(--mono); color: var(--coral); letter-spacing: .14em; margin-bottom: 8px; }
 .story h2 { margin-top: 0; }
+.story { grid-template-columns: minmax(0, 1fr); }
+.story > section { min-width: 0; }
+details.evidence dl { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+details.evidence dd, details.evidence dt { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .eq { white-space: normal; }
+  .eq .muted { display: block; margin: 6px 0 0 !important; }
+  details.evidence dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  details.evidence dd { margin-bottom: 8px; }
+}
+@media (max-width: 900px) { .eq { white-space: normal; } .eq .muted { display: block; margin: 6px 0 0 !important; } }

@@ -130,7 +130,7 @@ export default function Controversy({ data }: { data: AllData }) {
                 </ol>
               </div>); })}
           </div>
-          <div className="card" style={{ marginTop: 20 }}>
+          <div className="card table-scroll" style={{ marginTop: 20 }}>
             <table>
               <thead><tr><th>Measure</th><th className="n">{raceName(a)}</th><th className="n">{raceName(b)}</th><th className="n">Difference</th><th>Verdict</th></tr></thead>
               <tbody>{metrics.map(([name, show, ci]) => {
