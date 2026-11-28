@@ -35,6 +35,16 @@ def purge(texts: pd.DataFrame, now: datetime | None = None) -> tuple[pd.DataFram
     return out, int(expired.sum())
 
 
+def stale_ids(before: pd.DataFrame, after: pd.DataFrame, deleted: pd.DataFrame) -> set[str]:
+    """Comments whose derived scores must be dropped: deleted ones, and ones whose
+    text changed (edited on YouTube), so the next model run re-scores them."""
+    old = before.set_index("record_id")["text_hash"]
+    new = after.set_index("record_id")["text_hash"]
+    common = old.index.intersection(new.index)
+    edited = common[(old.loc[common] != new.loc[common]).to_numpy()]
+    return set(deleted["record_id"]) | set(edited)
+
+
 def apply_refresh(texts: pd.DataFrame, fetched: list[dict], now: datetime | None = None
                   ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Pure function: merge a refresh response into the store.
@@ -71,11 +81,13 @@ def refresh(ids_limit: int | None = None) -> dict:
     store.save("texts", pd.concat([rest, updated], ignore_index=True))
     if not deleted.empty:
         store.upsert("deletion_log", deleted, key="record_id")
-    # Derived analysis rows for deleted comments must go too.
-    analysis = store.load("analysis")
-    if not analysis.empty and not deleted.empty:
-        store.save("analysis", analysis[~analysis["record_id"].isin(deleted["record_id"])])
-    return {"refreshed": len(updated), "deleted": len(deleted)}
+    # Derived rows for deleted or edited comments must go too (re-scored on the next model run).
+    stale = stale_ids(target, updated, deleted)
+    for name in ("analysis", "target_analysis"):
+        tab = store.load(name)
+        if not tab.empty and stale:
+            store.save(name, tab[~tab["record_id"].isin(stale)])
+    return {"refreshed": len(updated), "deleted": len(deleted), "derived_rows_dropped_for": len(stale)}
 
 
 if __name__ == "__main__":

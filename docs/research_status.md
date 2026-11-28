@@ -76,6 +76,10 @@ that were deleted before collection.
   written in its first 7 days, so early- and late-season videos are comparable
   despite being collected at different ages. `coverage.json` has the per-video shares.
 
+## 30-day refresh cycle
+
+Until the derived-metrics amendment is confirmed, run `bash scripts/refresh_cycle.sh` at least every 30 days (next: by 20 December 2026), then commit and push.
+
 ## Re-run order after this update
 
 ```bash

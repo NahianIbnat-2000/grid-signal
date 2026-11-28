@@ -269,3 +269,12 @@ def test_partial_video_is_resumed_not_stopped(tmp_path, monkeypatch):
 def test_processing_failure_is_retried(quota):
     yt = client(quota, [err(400, "processingFailure"), FakeResp(200, {"items": []})])
     assert list(yt.comment_threads("v1")) == []
+
+
+def test_stale_ids_cover_deleted_and_edited_comments():
+    import pandas as pd
+    from pipelines.retention import stale_ids
+    before = pd.DataFrame({"record_id": ["a", "b", "c"], "text_hash": ["h1", "h2", "h3"]})
+    after = pd.DataFrame({"record_id": ["a", "b"], "text_hash": ["h1", "h2-edited"]})
+    deleted = pd.DataFrame({"record_id": ["c"]})
+    assert stale_ids(before, after, deleted) == {"b", "c"}
