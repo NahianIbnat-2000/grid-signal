@@ -75,23 +75,23 @@ function Mark({ x, y, r = 5.5, shape, fill }: { x: number; y: number; r?: number
 /* ---------------------------------------------------------------- dot + interval */
 export interface DotRow { key: string; label: string; value: number; lo?: number; hi?: number; color?: string; tip: string;
   muted?: boolean; group?: string; shape?: "positive" | "negative" | "neutral" | "dot" }
-export function DotCI({ rows, domain, fmt, labelWidth = 150, refLine, ariaLabel }: {
+export function DotCI({ rows, domain, fmt, labelWidth = 150, refLine, ariaLabel, nTicks }: {
   rows: DotRow[]; domain: [number, number]; fmt: (x: number) => string; labelWidth?: number;
-  refLine?: { value: number; label: string }; ariaLabel: string;
+  refLine?: { value: number; label: string }; ariaLabel: string; nTicks?: number;
 }) {
   const { ref, w } = useWidth<HTMLDivElement>();
   const t = useTip(ref);
   const lw = Math.min(labelWidth, w * 0.42), rowH = w < 500 ? 30 : 28, top = 6, bottom = 30, right = 18;
   const H = top + rows.length * rowH + bottom;
   const x = (v: number) => lw + ((v - domain[0]) / (domain[1] - domain[0])) * (w - lw - right);
-  const nT = w < 500 ? 4 : 5;
+  const nT = nTicks ?? (w < 500 ? 4 : 5);
   let last: string | undefined;
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <svg width={w} height={H} role="img" aria-label={ariaLabel}>
         {ticks(domain[0], domain[1], nT).map((v) => <line key={v} className="gridline" x1={x(v)} x2={x(v)} y1={top} y2={H - bottom} />)}
         {refLine && <g><line x1={x(refLine.value)} x2={x(refLine.value)} y1={top} y2={H - bottom} stroke="var(--slate)" strokeDasharray="3 4" />
-          <text className="ax" x={x(refLine.value) + 5} y={top + 11}>{refLine.label}</text></g>}
+          {refLine.label && <text className="ax" x={x(refLine.value) + 5} y={top + 11}>{refLine.label}</text>}</g>}
         {rows.map((r, i) => {
           const cy = top + i * rowH + rowH / 2;
           const newGroup = r.group !== undefined && r.group !== last && i > 0;

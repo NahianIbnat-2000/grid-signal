@@ -129,3 +129,71 @@ export const TOPIC_DESC: Record<string, string> = {
   "Pole laps & 'insane' moments": "Excitement about pole laps and spectacular moments.",
 };
 export const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1);
+
+/* ---------- optional result files (driver storylines, event study) ---------- */
+export interface DriverCell {
+  target: string; kind: "driver" | "team"; n: number;
+  raw_negative: number; raw_neutral: number; raw_positive: number;
+  negative: number; neutral: number; positive: number; net: number; net_lo: number; net_hi: number;
+}
+export interface DriverRaceCell extends DriverCell { gp_key: string; round?: number; share_of_comments: number }
+export interface SeasonCell extends DriverCell { races_published: number }
+export interface RaceResult {
+  round: number; gp_key: string; driver: string; team: string; grid: number; position: number | null;
+  position_text: string; status: string; win: boolean; podium: boolean; dnf: boolean; dsq: boolean;
+}
+export interface DriversFile {
+  generated_at: string; unit: string; method: string; correction: string; calibration_macro_f1: number;
+  min_cell_size: number; total_pairs: number; note: string; results_source: string | null;
+  season: SeasonCell[]; by_race: DriverRaceCell[]; results: RaceResult[];
+}
+export interface Estimate { estimate: number; ci95: CI; share_draws_positive?: number; draws?: number }
+export interface WithinWeekend extends Estimate {
+  outcome: "net" | "share"; event: string; placebo?: boolean; n_driver_weekends: number;
+  n_treated: number | null; weekends: number; mean_change_treated?: number | null; mean_change_others?: number;
+}
+export interface EventStudyFile {
+  generated_at: string; method: string; min_mentions_per_stage: number; results_source: string; note: string;
+  within_weekend: Record<string, WithinWeekend>;
+  event_time_dnf: null | { window: number; stacks: number; rows: number; coefficients: (Estimate & { k: number; reference?: boolean })[] };
+}
+export interface TargetMethod {
+  family: string; training: string; licence: string; macro_f1: number; macro_f1_ci95: CI; accuracy: number; n: number;
+  drivers_only_macro_f1: number; multi_target_comments: { n: number; macro_f1: number | null };
+  confusion: { labels: string[]; matrix: number[][] };
+}
+export interface TargetsFile {
+  split: string; generated_at: string; pairs: number; comments: number; races: number; bootstrap: string;
+  gold_labels_by: string[]; chosen_method: string; gold_distribution: Record<string, number>;
+  linker: { recall: number; precision_lower_bound: number; per_target: Record<string, { labelled: number; found: number }> };
+  methods: Record<string, TargetMethod>;
+  comparisons: Record<string, { diff: number; ci95: CI; share_resamples_a_better: number }>;
+}
+export interface OptionalData {
+  drivers: DriversFile | null; events: EventStudyFile | null; targetsDev: TargetsFile | null; targetsTest: TargetsFile | null;
+}
+
+let optCache: Promise<OptionalData> | null = null;
+function loadOptional(): Promise<OptionalData> {
+  // A missing file (404, or an HTML fallback page) means "not published yet".
+  const get = (f: string) => fetch(`./data/${f}.json`).then(async (r) => {
+    if (!r.ok) return null;
+    try { return await r.json(); } catch { return null; }
+  }).catch(() => null);
+  optCache ??= Promise.all([get("drivers_by_race"), get("event_study"), get("targets_dev"), get("targets_test")])
+    .then(([drivers, events, targetsDev, targetsTest]) => ({ drivers, events, targetsDev, targetsTest }));
+  return optCache;
+}
+export function useOptionalData(): OptionalData | undefined {
+  const [d, setD] = useState<OptionalData | undefined>(undefined);
+  useEffect(() => { loadOptional().then(setD); }, []);
+  return d;
+}
+
+export const TARGET_METHOD_LABEL: Record<string, string> = {
+  comment: "Whole comment (baseline)", context: "Target sentences only", absa: "Aspect-based DeBERTa",
+};
+export const EVENT_LABEL: Record<string, string> = {
+  dnf: "Did not finish", win: "Race win", podium: "Podium (incl. wins)", gained5: "+5 places gained",
+  next_dnf: "Placebo: next DNF", next_win: "Placebo: next win",
+};

@@ -1,0 +1,341 @@
+{
+  "split": "dev",
+  "generated_at": "2026-11-28T10:18:57.013813+00:00",
+  "pairs": 187,
+  "comments": 146,
+  "races": 6,
+  "bootstrap": "cluster by race, 2000 reps",
+  "gold_labels_by": [
+    "ai:claude-opus-5-5"
+  ],
+  "gold_distribution": {
+    "positive": 93,
+    "negative": 73,
+    "neutral": 21
+  },
+  "chosen_method": "comment",
+  "chosen_on": "dev macro-F1",
+  "linker": {
+    "recall": 0.8502673796791443,
+    "precision_lower_bound": 0.7293577981651376,
+    "per_target": {
+      "Albon": {
+        "labelled": 6,
+        "found": 4
+      },
+      "Alonso": {
+        "labelled": 1,
+        "found": 1
+      },
+      "Antonelli": {
+        "labelled": 8,
+        "found": 8
+      },
+      "Bearman": {
+        "labelled": 2,
+        "found": 2
+      },
+      "Bortoleto": {
+        "labelled": 6,
+        "found": 5
+      },
+      "Colapinto": {
+        "labelled": 1,
+        "found": 0
+      },
+      "FIA/Stewards": {
+        "labelled": 5,
+        "found": 2
+      },
+      "Ferrari": {
+        "labelled": 9,
+        "found": 8
+      },
+      "Hadjar": {
+        "labelled": 3,
+        "found": 3
+      },
+      "Hamilton": {
+        "labelled": 19,
+        "found": 18
+      },
+      "Hulkenberg": {
+        "labelled": 3,
+        "found": 3
+      },
+      "Lawson": {
+        "labelled": 5,
+        "found": 5
+      },
+      "Leclerc": {
+        "labelled": 7,
+        "found": 6
+      },
+      "McLaren": {
+        "labelled": 16,
+        "found": 11
+      },
+      "Mercedes": {
+        "labelled": 1,
+        "found": 1
+      },
+      "Norris": {
+        "labelled": 22,
+        "found": 20
+      },
+      "Ocon": {
+        "labelled": 1,
+        "found": 1
+      },
+      "Perez": {
+        "labelled": 1,
+        "found": 1
+      },
+      "Piastri": {
+        "labelled": 9,
+        "found": 7
+      },
+      "Red Bull": {
+        "labelled": 7,
+        "found": 5
+      },
+      "Russell": {
+        "labelled": 5,
+        "found": 5
+      },
+      "Sainz": {
+        "labelled": 2,
+        "found": 2
+      },
+      "Stroll": {
+        "labelled": 5,
+        "found": 5
+      },
+      "Tsunoda": {
+        "labelled": 18,
+        "found": 16
+      },
+      "Verstappen": {
+        "labelled": 18,
+        "found": 15
+      },
+      "Williams": {
+        "labelled": 7,
+        "found": 5
+      }
+    }
+  },
+  "methods": {
+    "comment": {
+      "family": "transformer",
+      "training": "pretrained inference only (TweetEval)",
+      "licence": "CC BY 4.0",
+      "native_classes": 3,
+      "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "revision": null,
+      "n_params": 124647939,
+      "max_length": 128,
+      "n": 187,
+      "accuracy": 0.5133689839572193,
+      "macro_f1": 0.4776813241019678,
+      "weighted_f1": 0.5536555808883941,
+      "per_class": {
+        "negative": {
+          "precision": 0.5652173913043478,
+          "recall": 0.3561643835616438,
+          "f1": 0.4369747899159664
+        },
+        "neutral": {
+          "precision": 0.18666666666666668,
+          "recall": 0.6666666666666666,
+          "f1": 0.2916666666666667
+        },
+        "positive": {
+          "precision": 0.8484848484848485,
+          "recall": 0.6021505376344086,
+          "f1": 0.7044025157232704
+        }
+      },
+      "confusion": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "matrix": [
+          [
+            26,
+            42,
+            5
+          ],
+          [
+            2,
+            14,
+            5
+          ],
+          [
+            18,
+            19,
+            56
+          ]
+        ]
+      },
+      "macro_f1_ci95": [
+        0.4127699706647075,
+        0.5417001451514726
+      ],
+      "drivers_only_macro_f1": 0.48257621941832474,
+      "multi_target_comments": {
+        "n": 76,
+        "macro_f1": 0.49015296077540516
+      }
+    },
+    "context": {
+      "family": "transformer",
+      "training": "pretrained inference only (TweetEval)",
+      "licence": "CC BY 4.0",
+      "native_classes": 3,
+      "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "revision": null,
+      "n_params": 124647939,
+      "max_length": 128,
+      "n": 187,
+      "accuracy": 0.49732620320855614,
+      "macro_f1": 0.4577935522034901,
+      "weighted_f1": 0.5380874879596107,
+      "per_class": {
+        "negative": {
+          "precision": 0.5476190476190477,
+          "recall": 0.3150684931506849,
+          "f1": 0.4
+        },
+        "neutral": {
+          "precision": 0.16883116883116883,
+          "recall": 0.6190476190476191,
+          "f1": 0.2653061224489796
+        },
+        "positive": {
+          "precision": 0.8382352941176471,
+          "recall": 0.6129032258064516,
+          "f1": 0.7080745341614907
+        }
+      },
+      "confusion": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "matrix": [
+          [
+            23,
+            43,
+            7
+          ],
+          [
+            4,
+            13,
+            4
+          ],
+          [
+            15,
+            21,
+            57
+          ]
+        ]
+      },
+      "macro_f1_ci95": [
+        0.4000351602799868,
+        0.5184838152391343
+      ],
+      "drivers_only_macro_f1": 0.4425806531069689,
+      "multi_target_comments": {
+        "n": 76,
+        "macro_f1": 0.4668168168168168
+      }
+    },
+    "absa": {
+      "family": "transformer (aspect-based)",
+      "training": "pretrained inference only (SemEval-2014/2016, MAMS reviews)",
+      "licence": "MIT",
+      "native_classes": 3,
+      "model_id": "yangheng/deberta-v3-base-absa-v1.1",
+      "revision": null,
+      "n_params": 184424451,
+      "max_length": 192,
+      "n": 187,
+      "accuracy": 0.5668449197860963,
+      "macro_f1": 0.4708600000958805,
+      "weighted_f1": 0.58684893138497,
+      "per_class": {
+        "negative": {
+          "precision": 0.5540540540540541,
+          "recall": 0.5616438356164384,
+          "f1": 0.5578231292517006
+        },
+        "neutral": {
+          "precision": 0.11764705882352941,
+          "recall": 0.19047619047619047,
+          "f1": 0.14545454545454545
+        },
+        "positive": {
+          "precision": 0.7721518987341772,
+          "recall": 0.6559139784946236,
+          "f1": 0.7093023255813954
+        }
+      },
+      "confusion": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "matrix": [
+          [
+            41,
+            19,
+            13
+          ],
+          [
+            12,
+            4,
+            5
+          ],
+          [
+            21,
+            11,
+            61
+          ]
+        ]
+      },
+      "macro_f1_ci95": [
+        0.40684570404917264,
+        0.5090177133655395
+      ],
+      "drivers_only_macro_f1": 0.4829404647365812,
+      "multi_target_comments": {
+        "n": 76,
+        "macro_f1": 0.549965172974228
+      }
+    }
+  },
+  "comparisons": {
+    "context - comment": {
+      "diff": -0.01988777189847768,
+      "ci95": [
+        -0.045838216254584285,
+        0.0019324976080070178
+      ],
+      "share_resamples_a_better": 0.0485
+    },
+    "absa - comment": {
+      "diff": -0.006821324006087259,
+      "ci95": [
+        -0.05178174470441786,
+        0.030356991261725474
+      ],
+      "share_resamples_a_better": 0.3345
+    }
+  },
+  "note": "Target sentiment estimated by GRID SIGNAL; metrics only, no comment text."
+}

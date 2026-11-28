@@ -40,3 +40,13 @@ Sticky numbered table of contents, equations for the correction and disagreement
 - Charts are hand-built SVG; tooltips work on hover and keyboard focus, touch shows them on tap.
 - Driver Storylines, event studies, media framing and stance remain pending (see Research › Completed & pending).
 - Web fonts load from Google Fonts; system fonts are the fallback.
+
+## Update 16: Driver Storylines and event study
+
+- **Drivers page** now reads `drivers_by_race.json`, `event_study.json` and `targets_*.json`. Until those files exist it shows a "Method built · results not published yet" state; nothing is filled with placeholder values.
+- Season overview: dot + 95% interval per driver/team; marker shape (▲ ● ▼) says whether the interval is above, around or below zero, so colour is never the only cue.
+- Storyline: one round axis, three lanes (mentions per 100 comments, net sentiment with band, Jolpica result). Optional second driver drawn in cyan with dashed line and square markers. Rounds are keyboard selectable; a detail panel gives the numbers.
+- Event study: two dot-and-interval charts (net sentiment, attention) with placebo rows greyed, plus an event-time chart around DNFs. Effect charts use a domain symmetric around zero.
+- About: author Nahian Ibnat, GitHub profile and portfolio links; credential placeholders removed. Footer names the author.
+- Monitor: driver filter replaced by a link to the Drivers page.
+- Checked at 1280 px and 390 px with SYNTHETIC preview files (not committed, deleted after the check): no console errors apart from blocked web fonts in the test browser, no horizontal overflow.

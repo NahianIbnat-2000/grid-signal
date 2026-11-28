@@ -6,7 +6,7 @@ An independent NLP research observatory on sentiment, narratives and
 disagreement in Formula 1 online discussion. Not affiliated with or endorsed
 by Formula 1, the FIA, any team, or YouTube.
 
-## Status: Phase 1 done, Phase 2 (annotation) starting
+## Status
 
 | Component | State |
 |---|---|
@@ -20,9 +20,11 @@ by Formula 1, the FIA, any team, or YouTube.
 | Pilot (3 races, 12 videos) | Collected; diagnostics only, not findings |
 | Models (6, dev + test), corrected shares, controversy, topics | Done |
 | Website: The Signal Room redesign (React + Vite, GitHub Pages) | Done: `website/`, see `docs/design_audit.md` |
-| Driver-level sentiment, event studies, media framing | Pending |
+| Driver-level (target-aware) sentiment: entity linker, 3 methods compared | Built, tested offline |
+| Event study: within-weekend DiD + stacked event time (DNF, win, podium) | Built, tested offline |
+| Media framing (RQ5) | Pending |
 
-No findings exist yet. Nothing in this repo is a result.
+Author: Nahian Ibnat. Results are model estimates on one channel and one season; see the Methods page for limits.
 
 ## Setup
 
@@ -41,6 +43,17 @@ python -m pipelines.events 2025                    # race calendar (CC BY-NC-SA 
 python -m pipelines.collect --frame data/manifests/sampling_frame.yaml --dry-run
 python -m pipelines.collect --frame data/manifests/sampling_frame.yaml --max-comment-pages 5
 python -m pipelines.retention refresh              # run at least every 30 days
+```
+
+Driver storylines and event study (needs `requirements-dl.txt`):
+
+```bash
+python -m pipelines.events 2025 --results          # race results (Jolpica, CC BY-NC-SA 4.0)
+python -m models.run_targets --split dev           # compare 3 target-aware methods, pick one
+python -m models.run_targets --split test --final  # once, logged in test_runs.log
+python -m models.infer_targets                     # score every (comment, driver) pair, resumable
+python -m analysis.drivers.storylines              # -> research/results/drivers_by_race.json
+python -m analysis.events.event_study              # -> research/results/event_study.json
 ```
 
 Raw data lives in `data/restricted/` (gitignored). Only

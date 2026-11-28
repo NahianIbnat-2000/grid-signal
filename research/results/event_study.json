@@ -1,0 +1,250 @@
+{
+  "generated_at": "2026-11-28T15:44:20.555519+00:00",
+  "method": "comment",
+  "design": "Event studies: do race outcomes move how commenters talk about a driver?\n\n  python -m analysis.events.event_study\n\nNeeds: target_analysis (models.infer_targets), results_2025.csv\n(pipelines.events 2025 --results).\n\nOutcome per driver d, weekend w, stage s:\n  net_{dws}   mean of (p_pos - p_neg) over the (comment, d) pairs in that cell,\n              using the target-aware model's probabilities\n  share_{dws} pairs naming d per 1,000 comments in that stage (attention)\n\nDesign 1, within-weekend difference-in-differences (main result).\n  Every weekend has a BEFORE stage (qualifying videos, published before the\n  race) and an AFTER stage (race videos). For each driver-weekend:\n      Delta_{dw} = y_{dw,after} - y_{dw,before}\n      Delta_{dw} = a_w + b * Event_{dw} + e_{dw}\n  a_w (weekend fixed effects) absorbs the shift every driver gets from\n  qualifying to race videos. b compares the change for drivers who had the\n  event with the change for other drivers in the SAME weekend. This equals a\n  DiD with driver-weekend and weekend-stage fixed effects.\n  Events: DNF, win, podium, positions gained (per 5 places).\n  Identifying assumption: without the event, the treated driver's sentiment\n  would have changed from qualifying to race like the other drivers'.\n  Placebo: the NEXT weekend's DNF/win assigned to this weekend should have\n  no effect (it has not happened yet).\n\nDesign 2, event time across rounds (DNF only, descriptive persistence).\n  Stacked design (Cengiz et al. 2019): for each DNF at round r0, a stack of\n  rounds r0-2..r0+2 with the DNF driver and clean controls (drivers with no\n  DNF in that window). Regress the race-level net sentiment on event-time x\n  treated dummies with stack-driver and stack-round fixed effects; k = -1 is\n  the reference.\n\nWeights: driver-weekend cells are weighted by the harmonic mean of the two\nstage mention counts; cells with < 5 mentions in either stage are dropped.\nInference: cluster bootstrap over weekends (design 1) / over drivers\n(design 2), 999 draws, percentile 95% intervals.\n\nCaveat: model errors in the outcome add noise; if they do not depend on the\nevent, estimates are attenuated toward zero rather than biased away from it.\nSeveral events and outcomes are tested: read single intervals that barely\nexclude zero with care.\n",
+  "min_mentions_per_stage": 5,
+  "results_source": "Race results: Jolpica-F1, CC BY-NC-SA 4.0",
+  "note": "Aggregates only. Effects are on comments under official F1 videos, not on all fans.",
+  "within_weekend": {
+    "net|dnf": {
+      "outcome": "net",
+      "event": "dnf",
+      "estimate": -0.1984816567202617,
+      "ci95": [
+        -0.2801207610620405,
+        -0.12543747358481847
+      ],
+      "share_draws_positive": 0.0,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 49,
+      "weekends": 24,
+      "mean_change_treated": -0.24059546563441878,
+      "mean_change_others": -0.07438835271540384
+    },
+    "net|win": {
+      "outcome": "net",
+      "event": "win",
+      "estimate": 0.03563892546551998,
+      "ci95": [
+        -0.029090285144337844,
+        0.11885126413659002
+      ],
+      "share_draws_positive": 0.8598598598598599,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 24,
+      "weekends": 24,
+      "mean_change_treated": -0.05954778015640947,
+      "mean_change_others": -0.09172872834623369
+    },
+    "net|podium": {
+      "outcome": "net",
+      "event": "podium",
+      "estimate": 0.0065432813740912265,
+      "ci95": [
+        -0.06003638307542354,
+        0.07563764923051476
+      ],
+      "share_draws_positive": 0.5985985985985987,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 72,
+      "weekends": 24,
+      "mean_change_treated": -0.07576630750766579,
+      "mean_change_others": -0.09206656058159757
+    },
+    "net|gained5": {
+      "outcome": "net",
+      "event": "gained5",
+      "estimate": 0.23081879570862454,
+      "ci95": [
+        0.18950756673498537,
+        0.28681573048412146
+      ],
+      "share_draws_positive": 1.0,
+      "draws": 999,
+      "n_driver_weekends": 387,
+      "n_treated": null,
+      "weekends": 24
+    },
+    "net|next_dnf": {
+      "outcome": "net",
+      "event": "next_dnf",
+      "placebo": true,
+      "estimate": -0.193029011516984,
+      "ci95": [
+        -0.3115654629226233,
+        -0.059462284510870975
+      ],
+      "share_draws_positive": 0.0,
+      "draws": 999,
+      "n_driver_weekends": 425,
+      "n_treated": 44,
+      "weekends": 23
+    },
+    "net|next_win": {
+      "outcome": "net",
+      "event": "next_win",
+      "placebo": true,
+      "estimate": 0.058242029184648395,
+      "ci95": [
+        -0.06594354881944742,
+        0.17411165480461827
+      ],
+      "share_draws_positive": 0.8118118118118118,
+      "draws": 999,
+      "n_driver_weekends": 425,
+      "n_treated": 23,
+      "weekends": 23
+    },
+    "share|dnf": {
+      "outcome": "share",
+      "event": "dnf",
+      "estimate": 34.406970776240456,
+      "ci95": [
+        -2.770573674561684,
+        80.88160558005812
+      ],
+      "share_draws_positive": 0.9629629629629629,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 49,
+      "weekends": 24,
+      "mean_change_treated": 16.065289052694986,
+      "mean_change_others": -18.143333610462488
+    },
+    "share|win": {
+      "outcome": "share",
+      "event": "win",
+      "estimate": -44.58140032942045,
+      "ci95": [
+        -96.40746831873409,
+        23.025369562975282
+      ],
+      "share_draws_positive": 0.09009009009009009,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 24,
+      "weekends": 24,
+      "mean_change_treated": -50.77932890435181,
+      "mean_change_others": -7.259855331709853
+    },
+    "share|podium": {
+      "outcome": "share",
+      "event": "podium",
+      "estimate": 8.288955003686654,
+      "ci95": [
+        -20.445123855266846,
+        37.841194491152685
+      ],
+      "share_draws_positive": 0.7437437437437437,
+      "draws": 999,
+      "n_driver_weekends": 445,
+      "n_treated": 72,
+      "weekends": 24,
+      "mean_change_treated": -9.26372611145428,
+      "mean_change_others": -20.530730968097235
+    },
+    "share|gained5": {
+      "outcome": "share",
+      "event": "gained5",
+      "estimate": -10.76154264154741,
+      "ci95": [
+        -41.58975765307951,
+        11.058310456155224
+      ],
+      "share_draws_positive": 0.16616616616616617,
+      "draws": 999,
+      "n_driver_weekends": 387,
+      "n_treated": null,
+      "weekends": 24
+    },
+    "share|next_dnf": {
+      "outcome": "share",
+      "event": "next_dnf",
+      "placebo": true,
+      "estimate": -9.668063429444132,
+      "ci95": [
+        -49.92612313269087,
+        48.34892420940538
+      ],
+      "share_draws_positive": 0.35435435435435436,
+      "draws": 999,
+      "n_driver_weekends": 425,
+      "n_treated": 44,
+      "weekends": 23
+    },
+    "share|next_win": {
+      "outcome": "share",
+      "event": "next_win",
+      "placebo": true,
+      "estimate": 20.34522452562821,
+      "ci95": [
+        -31.422586401195165,
+        85.02862067031516
+      ],
+      "share_draws_positive": 0.7527527527527528,
+      "draws": 999,
+      "n_driver_weekends": 425,
+      "n_treated": 23,
+      "weekends": 23
+    }
+  },
+  "event_time_dnf": {
+    "window": 2,
+    "stacks": 25,
+    "rows": 1554,
+    "coefficients": [
+      {
+        "k": -2,
+        "estimate": -0.0024528427313112366,
+        "ci95": [
+          -0.1816607633234156,
+          0.22884616941500252
+        ],
+        "share_draws_positive": 0.5135135135135135,
+        "draws": 999
+      },
+      {
+        "k": -1,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "reference": true
+      },
+      {
+        "k": 0,
+        "estimate": -0.1439109318717157,
+        "ci95": [
+          -0.2610890624717721,
+          -0.027685836467697438
+        ],
+        "share_draws_positive": 0.015015015015015015,
+        "draws": 999
+      },
+      {
+        "k": 1,
+        "estimate": 0.014589183726584555,
+        "ci95": [
+          -0.1125581230182271,
+          0.1518197235734686
+        ],
+        "share_draws_positive": 0.5645645645645646,
+        "draws": 999
+      },
+      {
+        "k": 2,
+        "estimate": -0.10655630995008353,
+        "ci95": [
+          -0.2533544552496567,
+          0.04844290987201254
+        ],
+        "share_draws_positive": 0.08508508508508508,
+        "draws": 999
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { DistBar, SentimentLegend } from "../components/charts";
 import { buildMonitor, SignalMonitor, type SentMetric } from "../components/SignalMonitor";
 import { Evidence, PageHead, Status } from "../components/ui";
@@ -63,9 +63,9 @@ export default function Monitor({ data }: { data: AllData }) {
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }} id="season-note">
             <Status kind="available">Volume · sentiment · disagreement · topics</Status>
-            <Status kind="unavailable">Driver / team filter: target-aware sentiment pending</Status>
+            <Link to="/drivers" className="status updated" style={{ textDecoration: "none" }}><i aria-hidden />Per-driver sentiment: see Drivers →</Link>
             <Status kind="unavailable">Other seasons &amp; source categories</Status>
-            <Status kind="unavailable">Incident annotations: none verified yet</Status>
+            <Status kind="unavailable">Incident annotations: DNFs and wins are on the Drivers page</Status>
           </div>
 
           <div className="monitor">

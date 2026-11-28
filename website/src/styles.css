@@ -303,3 +303,12 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- driver storylines ---------- */
+.story .lane-lab { font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--slate); }
+.story-detail { font-size: .9rem; padding: var(--s3) var(--s4); border: 1px solid var(--border); border-radius: 8px; background: var(--white); min-height: 48px; display: grid; gap: 4px; }
+.story-detail .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: .82rem var(--body); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--white); color: var(--text); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-dark); border-color: var(--ink); }
+.chip:hover { border-color: var(--slate); }

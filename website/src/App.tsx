@@ -46,7 +46,7 @@ export default function App() {
             <Route path="/observatory" element={<Observatory data={data} />} />
             <Route path="/controversy" element={<Controversy data={data} />} />
             <Route path="/narratives" element={<Narratives data={data} />} />
-            <Route path="/drivers" element={<Drivers />} />
+            <Route path="/drivers" element={<Drivers data={data} />} />
             <Route path="/models" element={<Models data={data} />} />
             <Route path="/methods" element={<Methods data={data} />} />
             <Route path="/about" element={<About />} />
@@ -71,6 +71,7 @@ export default function App() {
             <ul>
               <li>{data ? `Results generated ${lastUpdated(data)}` : "Static results"}</li>
               <li>No live data · no tracking</li>
+              <li>Author: <Link to="/about">Nahian Ibnat</Link></li>
               <li><a href={REPO}>Code on GitHub</a></li>
               <li>Race data: Jolpica-F1 (CC BY-NC-SA 4.0)</li>
             </ul>

@@ -1,0 +1,480 @@
+season,round,gp_key,driver,team,grid,position,position_text,status,points,win,podium,dnf,dsq,positions_gained
+2025,1,australian grand prix,Norris,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,1,australian grand prix,Piastri,McLaren,2,9.0,9,Finished,2.0,False,False,False,False,-7.0
+2025,1,australian grand prix,Verstappen,Red Bull,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,1,australian grand prix,Russell,Mercedes,4,3.0,3,Finished,15.0,False,True,False,False,1.0
+2025,1,australian grand prix,Tsunoda,Racing Bulls,5,12.0,12,Finished,0.0,False,False,False,False,-7.0
+2025,1,australian grand prix,Albon,Williams,6,5.0,5,Finished,10.0,False,False,False,False,1.0
+2025,1,australian grand prix,Leclerc,Ferrari,7,8.0,8,Finished,4.0,False,False,False,False,-1.0
+2025,1,australian grand prix,Hamilton,Ferrari,8,10.0,10,Finished,1.0,False,False,False,False,-2.0
+2025,1,australian grand prix,Gasly,Alpine,9,11.0,11,Finished,0.0,False,False,False,False,-2.0
+2025,1,australian grand prix,Sainz,Williams,10,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Hadjar,Racing Bulls,11,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Alonso,Aston Martin,12,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Stroll,Aston Martin,13,6.0,6,Finished,8.0,False,False,False,False,7.0
+2025,1,australian grand prix,Doohan,Alpine,14,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Bortoleto,Sauber,15,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Antonelli,Mercedes,16,4.0,4,Finished,12.0,False,False,False,False,12.0
+2025,1,australian grand prix,Hulkenberg,Sauber,17,7.0,7,Finished,6.0,False,False,False,False,10.0
+2025,1,australian grand prix,Lawson,Red Bull,18,,R,Retired,0.0,False,False,True,False,
+2025,1,australian grand prix,Ocon,Haas,19,13.0,13,Finished,0.0,False,False,False,False,6.0
+2025,1,australian grand prix,Bearman,Haas,20,14.0,14,Finished,0.0,False,False,False,False,6.0
+2025,2,chinese grand prix,Piastri,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,2,chinese grand prix,Russell,Mercedes,2,3.0,3,Finished,15.0,False,True,False,False,-1.0
+2025,2,chinese grand prix,Norris,McLaren,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,2,chinese grand prix,Verstappen,Red Bull,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,2,chinese grand prix,Hamilton,Ferrari,5,,D,Disqualified,0.0,False,False,False,True,
+2025,2,chinese grand prix,Leclerc,Ferrari,6,,D,Disqualified,0.0,False,False,False,True,
+2025,2,chinese grand prix,Hadjar,Racing Bulls,7,11.0,11,Finished,0.0,False,False,False,False,-4.0
+2025,2,chinese grand prix,Antonelli,Mercedes,8,6.0,6,Finished,8.0,False,False,False,False,2.0
+2025,2,chinese grand prix,Tsunoda,Racing Bulls,9,16.0,16,Lapped,0.0,False,False,False,False,-7.0
+2025,2,chinese grand prix,Albon,Williams,10,7.0,7,Finished,6.0,False,False,False,False,3.0
+2025,2,chinese grand prix,Ocon,Haas,11,5.0,5,Finished,10.0,False,False,False,False,6.0
+2025,2,chinese grand prix,Hulkenberg,Sauber,12,15.0,15,Lapped,0.0,False,False,False,False,-3.0
+2025,2,chinese grand prix,Alonso,Aston Martin,13,,R,Retired,0.0,False,False,True,False,
+2025,2,chinese grand prix,Stroll,Aston Martin,14,9.0,9,Finished,2.0,False,False,False,False,5.0
+2025,2,chinese grand prix,Sainz,Williams,15,10.0,10,Finished,1.0,False,False,False,False,5.0
+2025,2,chinese grand prix,Gasly,Alpine,16,,D,Disqualified,0.0,False,False,False,True,
+2025,2,chinese grand prix,Bearman,Haas,17,8.0,8,Finished,4.0,False,False,False,False,9.0
+2025,2,chinese grand prix,Doohan,Alpine,18,13.0,13,Finished,0.0,False,False,False,False,5.0
+2025,2,chinese grand prix,Bortoleto,Sauber,19,14.0,14,Lapped,0.0,False,False,False,False,5.0
+2025,2,chinese grand prix,Lawson,Red Bull,20,12.0,12,Finished,0.0,False,False,False,False,8.0
+2025,3,japanese grand prix,Verstappen,Red Bull,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,3,japanese grand prix,Norris,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,3,japanese grand prix,Piastri,McLaren,3,3.0,3,Finished,15.0,False,True,False,False,0.0
+2025,3,japanese grand prix,Leclerc,Ferrari,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Russell,Mercedes,5,5.0,5,Finished,10.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Antonelli,Mercedes,6,6.0,6,Finished,8.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Hadjar,Racing Bulls,7,8.0,8,Finished,4.0,False,False,False,False,-1.0
+2025,3,japanese grand prix,Hamilton,Ferrari,8,7.0,7,Finished,6.0,False,False,False,False,1.0
+2025,3,japanese grand prix,Albon,Williams,9,9.0,9,Finished,2.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Bearman,Haas,10,10.0,10,Finished,1.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Gasly,Alpine,11,13.0,13,Finished,0.0,False,False,False,False,-2.0
+2025,3,japanese grand prix,Alonso,Aston Martin,12,11.0,11,Finished,0.0,False,False,False,False,1.0
+2025,3,japanese grand prix,Lawson,Racing Bulls,13,17.0,17,Finished,0.0,False,False,False,False,-4.0
+2025,3,japanese grand prix,Tsunoda,Red Bull,14,12.0,12,Finished,0.0,False,False,False,False,2.0
+2025,3,japanese grand prix,Sainz,Williams,15,14.0,14,Finished,0.0,False,False,False,False,1.0
+2025,3,japanese grand prix,Hulkenberg,Sauber,16,16.0,16,Finished,0.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Bortoleto,Sauber,17,19.0,19,Finished,0.0,False,False,False,False,-2.0
+2025,3,japanese grand prix,Ocon,Haas,18,18.0,18,Finished,0.0,False,False,False,False,0.0
+2025,3,japanese grand prix,Doohan,Alpine,19,15.0,15,Finished,0.0,False,False,False,False,4.0
+2025,3,japanese grand prix,Stroll,Aston Martin,20,20.0,20,Lapped,0.0,False,False,False,False,0.0
+2025,4,bahrain grand prix,Piastri,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,4,bahrain grand prix,Leclerc,Ferrari,2,4.0,4,Finished,12.0,False,False,False,False,-2.0
+2025,4,bahrain grand prix,Russell,Mercedes,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,4,bahrain grand prix,Gasly,Alpine,4,7.0,7,Finished,6.0,False,False,False,False,-3.0
+2025,4,bahrain grand prix,Antonelli,Mercedes,5,11.0,11,Finished,0.0,False,False,False,False,-6.0
+2025,4,bahrain grand prix,Norris,McLaren,6,3.0,3,Finished,15.0,False,True,False,False,3.0
+2025,4,bahrain grand prix,Verstappen,Red Bull,7,6.0,6,Finished,8.0,False,False,False,False,1.0
+2025,4,bahrain grand prix,Sainz,Williams,8,,R,Retired,0.0,False,False,True,False,
+2025,4,bahrain grand prix,Hamilton,Ferrari,9,5.0,5,Finished,10.0,False,False,False,False,4.0
+2025,4,bahrain grand prix,Tsunoda,Red Bull,10,9.0,9,Finished,2.0,False,False,False,False,1.0
+2025,4,bahrain grand prix,Doohan,Alpine,11,14.0,14,Finished,0.0,False,False,False,False,-3.0
+2025,4,bahrain grand prix,Hadjar,Racing Bulls,12,13.0,13,Finished,0.0,False,False,False,False,-1.0
+2025,4,bahrain grand prix,Alonso,Aston Martin,13,15.0,15,Finished,0.0,False,False,False,False,-2.0
+2025,4,bahrain grand prix,Ocon,Haas,14,8.0,8,Finished,4.0,False,False,False,False,6.0
+2025,4,bahrain grand prix,Albon,Williams,15,12.0,12,Finished,0.0,False,False,False,False,3.0
+2025,4,bahrain grand prix,Hulkenberg,Sauber,16,,D,Disqualified,0.0,False,False,False,True,
+2025,4,bahrain grand prix,Lawson,Racing Bulls,17,16.0,16,Finished,0.0,False,False,False,False,1.0
+2025,4,bahrain grand prix,Bortoleto,Sauber,18,18.0,18,Finished,0.0,False,False,False,False,0.0
+2025,4,bahrain grand prix,Stroll,Aston Martin,19,17.0,17,Finished,0.0,False,False,False,False,2.0
+2025,4,bahrain grand prix,Bearman,Haas,20,10.0,10,Finished,1.0,False,False,False,False,10.0
+2025,5,saudi arabian grand prix,Verstappen,Red Bull,1,2.0,2,Finished,18.0,False,True,False,False,-1.0
+2025,5,saudi arabian grand prix,Piastri,McLaren,2,1.0,1,Finished,25.0,True,True,False,False,1.0
+2025,5,saudi arabian grand prix,Russell,Mercedes,3,5.0,5,Finished,10.0,False,False,False,False,-2.0
+2025,5,saudi arabian grand prix,Leclerc,Ferrari,4,3.0,3,Finished,15.0,False,True,False,False,1.0
+2025,5,saudi arabian grand prix,Antonelli,Mercedes,5,6.0,6,Finished,8.0,False,False,False,False,-1.0
+2025,5,saudi arabian grand prix,Sainz,Williams,6,8.0,8,Finished,4.0,False,False,False,False,-2.0
+2025,5,saudi arabian grand prix,Hamilton,Ferrari,7,7.0,7,Finished,6.0,False,False,False,False,0.0
+2025,5,saudi arabian grand prix,Tsunoda,Red Bull,8,,R,Retired,0.0,False,False,True,False,
+2025,5,saudi arabian grand prix,Gasly,Alpine,9,,R,Retired,0.0,False,False,True,False,
+2025,5,saudi arabian grand prix,Norris,McLaren,10,4.0,4,Finished,12.0,False,False,False,False,6.0
+2025,5,saudi arabian grand prix,Albon,Williams,11,9.0,9,Finished,2.0,False,False,False,False,2.0
+2025,5,saudi arabian grand prix,Lawson,Racing Bulls,12,12.0,12,Finished,0.0,False,False,False,False,0.0
+2025,5,saudi arabian grand prix,Alonso,Aston Martin,13,11.0,11,Finished,0.0,False,False,False,False,2.0
+2025,5,saudi arabian grand prix,Hadjar,Racing Bulls,14,10.0,10,Finished,1.0,False,False,False,False,4.0
+2025,5,saudi arabian grand prix,Bearman,Haas,15,13.0,13,Finished,0.0,False,False,False,False,2.0
+2025,5,saudi arabian grand prix,Stroll,Aston Martin,16,16.0,16,Lapped,0.0,False,False,False,False,0.0
+2025,5,saudi arabian grand prix,Doohan,Alpine,17,17.0,17,Lapped,0.0,False,False,False,False,0.0
+2025,5,saudi arabian grand prix,Hulkenberg,Sauber,18,15.0,15,Lapped,0.0,False,False,False,False,3.0
+2025,5,saudi arabian grand prix,Ocon,Haas,19,14.0,14,Finished,0.0,False,False,False,False,5.0
+2025,5,saudi arabian grand prix,Bortoleto,Sauber,20,18.0,18,Lapped,0.0,False,False,False,False,2.0
+2025,6,miami grand prix,Verstappen,Red Bull,1,4.0,4,Finished,12.0,False,False,False,False,-3.0
+2025,6,miami grand prix,Norris,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,6,miami grand prix,Antonelli,Mercedes,3,6.0,6,Finished,8.0,False,False,False,False,-3.0
+2025,6,miami grand prix,Piastri,McLaren,4,1.0,1,Finished,25.0,True,True,False,False,3.0
+2025,6,miami grand prix,Russell,Mercedes,5,3.0,3,Finished,15.0,False,True,False,False,2.0
+2025,6,miami grand prix,Sainz,Williams,6,9.0,9,Finished,2.0,False,False,False,False,-3.0
+2025,6,miami grand prix,Albon,Williams,7,5.0,5,Finished,10.0,False,False,False,False,2.0
+2025,6,miami grand prix,Leclerc,Ferrari,8,7.0,7,Finished,6.0,False,False,False,False,1.0
+2025,6,miami grand prix,Ocon,Haas,9,12.0,12,Finished,0.0,False,False,False,False,-3.0
+2025,6,miami grand prix,Tsunoda,Red Bull,10,10.0,10,Finished,1.0,False,False,False,False,0.0
+2025,6,miami grand prix,Hadjar,Racing Bulls,11,11.0,11,Finished,0.0,False,False,False,False,0.0
+2025,6,miami grand prix,Hamilton,Ferrari,12,8.0,8,Finished,4.0,False,False,False,False,4.0
+2025,6,miami grand prix,Bortoleto,Sauber,13,,R,Retired,0.0,False,False,True,False,
+2025,6,miami grand prix,Doohan,Alpine,14,,R,Retired,0.0,False,False,True,False,
+2025,6,miami grand prix,Lawson,Racing Bulls,15,,R,Retired,0.0,False,False,True,False,
+2025,6,miami grand prix,Hulkenberg,Sauber,16,14.0,14,Lapped,0.0,False,False,False,False,2.0
+2025,6,miami grand prix,Alonso,Aston Martin,17,15.0,15,Lapped,0.0,False,False,False,False,2.0
+2025,6,miami grand prix,Stroll,Aston Martin,18,16.0,16,Lapped,0.0,False,False,False,False,2.0
+2025,6,miami grand prix,Bearman,Haas,19,,R,Retired,0.0,False,False,True,False,
+2025,6,miami grand prix,Gasly,Alpine,20,13.0,13,Finished,0.0,False,False,False,False,7.0
+2025,7,emilia romagna grand prix,Piastri,McLaren,1,3.0,3,Finished,15.0,False,True,False,False,-2.0
+2025,7,emilia romagna grand prix,Verstappen,Red Bull,2,1.0,1,Finished,25.0,True,True,False,False,1.0
+2025,7,emilia romagna grand prix,Russell,Mercedes,3,7.0,7,Finished,6.0,False,False,False,False,-4.0
+2025,7,emilia romagna grand prix,Norris,McLaren,4,2.0,2,Finished,18.0,False,True,False,False,2.0
+2025,7,emilia romagna grand prix,Alonso,Aston Martin,5,11.0,11,Finished,0.0,False,False,False,False,-6.0
+2025,7,emilia romagna grand prix,Sainz,Williams,6,8.0,8,Finished,4.0,False,False,False,False,-2.0
+2025,7,emilia romagna grand prix,Albon,Williams,7,5.0,5,Finished,10.0,False,False,False,False,2.0
+2025,7,emilia romagna grand prix,Stroll,Aston Martin,8,15.0,15,Finished,0.0,False,False,False,False,-7.0
+2025,7,emilia romagna grand prix,Hadjar,Racing Bulls,9,9.0,9,Finished,2.0,False,False,False,False,0.0
+2025,7,emilia romagna grand prix,Gasly,Alpine,10,13.0,13,Finished,0.0,False,False,False,False,-3.0
+2025,7,emilia romagna grand prix,Leclerc,Ferrari,11,6.0,6,Finished,8.0,False,False,False,False,5.0
+2025,7,emilia romagna grand prix,Hamilton,Ferrari,12,4.0,4,Finished,12.0,False,False,False,False,8.0
+2025,7,emilia romagna grand prix,Antonelli,Mercedes,13,,R,Retired,0.0,False,False,True,False,
+2025,7,emilia romagna grand prix,Bortoleto,Sauber,14,18.0,18,Finished,0.0,False,False,False,False,-4.0
+2025,7,emilia romagna grand prix,Lawson,Racing Bulls,15,14.0,14,Finished,0.0,False,False,False,False,1.0
+2025,7,emilia romagna grand prix,Colapinto,Alpine,16,16.0,16,Finished,0.0,False,False,False,False,0.0
+2025,7,emilia romagna grand prix,Hulkenberg,Sauber,17,12.0,12,Finished,0.0,False,False,False,False,5.0
+2025,7,emilia romagna grand prix,Ocon,Haas,18,,R,Retired,0.0,False,False,True,False,
+2025,7,emilia romagna grand prix,Bearman,Haas,19,17.0,17,Finished,0.0,False,False,False,False,2.0
+2025,7,emilia romagna grand prix,Tsunoda,Red Bull,20,10.0,10,Finished,1.0,False,False,False,False,10.0
+2025,8,monaco grand prix,Norris,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,8,monaco grand prix,Leclerc,Ferrari,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,8,monaco grand prix,Piastri,McLaren,3,3.0,3,Finished,15.0,False,True,False,False,0.0
+2025,8,monaco grand prix,Verstappen,Red Bull,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,8,monaco grand prix,Hadjar,Racing Bulls,5,6.0,6,Lapped,8.0,False,False,False,False,-1.0
+2025,8,monaco grand prix,Alonso,Aston Martin,6,,R,Retired,0.0,False,False,True,False,
+2025,8,monaco grand prix,Hamilton,Ferrari,7,5.0,5,Finished,10.0,False,False,False,False,2.0
+2025,8,monaco grand prix,Ocon,Haas,8,7.0,7,Lapped,6.0,False,False,False,False,1.0
+2025,8,monaco grand prix,Lawson,Racing Bulls,9,8.0,8,Lapped,4.0,False,False,False,False,1.0
+2025,8,monaco grand prix,Albon,Williams,10,9.0,9,Lapped,2.0,False,False,False,False,1.0
+2025,8,monaco grand prix,Sainz,Williams,11,10.0,10,Lapped,1.0,False,False,False,False,1.0
+2025,8,monaco grand prix,Tsunoda,Red Bull,12,17.0,17,Lapped,0.0,False,False,False,False,-5.0
+2025,8,monaco grand prix,Hulkenberg,Sauber,13,16.0,16,Lapped,0.0,False,False,False,False,-3.0
+2025,8,monaco grand prix,Russell,Mercedes,14,11.0,11,Lapped,0.0,False,False,False,False,3.0
+2025,8,monaco grand prix,Antonelli,Mercedes,15,18.0,18,Lapped,0.0,False,False,False,False,-3.0
+2025,8,monaco grand prix,Bortoleto,Sauber,16,14.0,14,Lapped,0.0,False,False,False,False,2.0
+2025,8,monaco grand prix,Gasly,Alpine,17,,R,Retired,0.0,False,False,True,False,
+2025,8,monaco grand prix,Colapinto,Alpine,18,13.0,13,Lapped,0.0,False,False,False,False,5.0
+2025,8,monaco grand prix,Stroll,Aston Martin,19,15.0,15,Lapped,0.0,False,False,False,False,4.0
+2025,8,monaco grand prix,Bearman,Haas,20,12.0,12,Lapped,0.0,False,False,False,False,8.0
+2025,9,spanish grand prix,Piastri,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,9,spanish grand prix,Norris,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,9,spanish grand prix,Verstappen,Red Bull,3,10.0,10,Finished,1.0,False,False,False,False,-7.0
+2025,9,spanish grand prix,Russell,Mercedes,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,9,spanish grand prix,Hamilton,Ferrari,5,6.0,6,Finished,8.0,False,False,False,False,-1.0
+2025,9,spanish grand prix,Antonelli,Mercedes,6,,R,Retired,0.0,False,False,True,False,
+2025,9,spanish grand prix,Leclerc,Ferrari,7,3.0,3,Finished,15.0,False,True,False,False,4.0
+2025,9,spanish grand prix,Gasly,Alpine,8,8.0,8,Finished,4.0,False,False,False,False,0.0
+2025,9,spanish grand prix,Hadjar,Racing Bulls,9,7.0,7,Finished,6.0,False,False,False,False,2.0
+2025,9,spanish grand prix,Alonso,Aston Martin,10,9.0,9,Finished,2.0,False,False,False,False,1.0
+2025,9,spanish grand prix,Albon,Williams,11,,R,Retired,0.0,False,False,True,False,
+2025,9,spanish grand prix,Bortoleto,Sauber,12,12.0,12,Finished,0.0,False,False,False,False,0.0
+2025,9,spanish grand prix,Lawson,Racing Bulls,13,11.0,11,Finished,0.0,False,False,False,False,2.0
+2025,9,spanish grand prix,Bearman,Haas,14,17.0,17,Finished,0.0,False,False,False,False,-3.0
+2025,9,spanish grand prix,Hulkenberg,Sauber,15,5.0,5,Finished,10.0,False,False,False,False,10.0
+2025,9,spanish grand prix,Ocon,Haas,16,16.0,16,Finished,0.0,False,False,False,False,0.0
+2025,9,spanish grand prix,Sainz,Williams,17,14.0,14,Finished,0.0,False,False,False,False,3.0
+2025,9,spanish grand prix,Colapinto,Alpine,18,15.0,15,Finished,0.0,False,False,False,False,3.0
+2025,9,spanish grand prix,Tsunoda,Red Bull,19,13.0,13,Finished,0.0,False,False,False,False,6.0
+2025,10,canadian grand prix,Russell,Mercedes,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,10,canadian grand prix,Verstappen,Red Bull,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,10,canadian grand prix,Piastri,McLaren,3,4.0,4,Finished,12.0,False,False,False,False,-1.0
+2025,10,canadian grand prix,Antonelli,Mercedes,4,3.0,3,Finished,15.0,False,True,False,False,1.0
+2025,10,canadian grand prix,Hamilton,Ferrari,5,6.0,6,Finished,8.0,False,False,False,False,-1.0
+2025,10,canadian grand prix,Alonso,Aston Martin,6,7.0,7,Finished,6.0,False,False,False,False,-1.0
+2025,10,canadian grand prix,Norris,McLaren,7,18.0,18,Retired,0.0,False,False,True,False,-11.0
+2025,10,canadian grand prix,Leclerc,Ferrari,8,5.0,5,Finished,10.0,False,False,False,False,3.0
+2025,10,canadian grand prix,Albon,Williams,9,,R,Retired,0.0,False,False,True,False,
+2025,10,canadian grand prix,Colapinto,Alpine,10,13.0,13,Lapped,0.0,False,False,False,False,-3.0
+2025,10,canadian grand prix,Hulkenberg,Sauber,11,8.0,8,Finished,4.0,False,False,False,False,3.0
+2025,10,canadian grand prix,Hadjar,Racing Bulls,12,16.0,16,Lapped,0.0,False,False,False,False,-4.0
+2025,10,canadian grand prix,Bearman,Haas,13,11.0,11,Lapped,0.0,False,False,False,False,2.0
+2025,10,canadian grand prix,Ocon,Haas,14,9.0,9,Lapped,2.0,False,False,False,False,5.0
+2025,10,canadian grand prix,Bortoleto,Sauber,15,14.0,14,Lapped,0.0,False,False,False,False,1.0
+2025,10,canadian grand prix,Sainz,Williams,16,10.0,10,Lapped,1.0,False,False,False,False,6.0
+2025,10,canadian grand prix,Stroll,Aston Martin,17,17.0,17,Lapped,0.0,False,False,False,False,0.0
+2025,10,canadian grand prix,Tsunoda,Red Bull,18,12.0,12,Lapped,0.0,False,False,False,False,6.0
+2025,10,canadian grand prix,Lawson,Racing Bulls,19,,R,Retired,0.0,False,False,True,False,
+2025,10,canadian grand prix,Gasly,Alpine,20,15.0,15,Lapped,0.0,False,False,False,False,5.0
+2025,11,austrian grand prix,Norris,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,11,austrian grand prix,Leclerc,Ferrari,2,3.0,3,Finished,15.0,False,True,False,False,-1.0
+2025,11,austrian grand prix,Piastri,McLaren,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,11,austrian grand prix,Hamilton,Ferrari,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,11,austrian grand prix,Russell,Mercedes,5,5.0,5,Finished,10.0,False,False,False,False,0.0
+2025,11,austrian grand prix,Lawson,Racing Bulls,6,6.0,6,Finished,8.0,False,False,False,False,0.0
+2025,11,austrian grand prix,Verstappen,Red Bull,7,,R,Retired,0.0,False,False,True,False,
+2025,11,austrian grand prix,Bortoleto,Sauber,8,8.0,8,Lapped,4.0,False,False,False,False,0.0
+2025,11,austrian grand prix,Antonelli,Mercedes,9,,R,Retired,0.0,False,False,True,False,
+2025,11,austrian grand prix,Gasly,Alpine,10,13.0,13,Lapped,0.0,False,False,False,False,-3.0
+2025,11,austrian grand prix,Alonso,Aston Martin,11,7.0,7,Lapped,6.0,False,False,False,False,4.0
+2025,11,austrian grand prix,Albon,Williams,12,,R,Retired,0.0,False,False,True,False,
+2025,11,austrian grand prix,Hadjar,Racing Bulls,13,12.0,12,Lapped,0.0,False,False,False,False,1.0
+2025,11,austrian grand prix,Colapinto,Alpine,14,15.0,15,Lapped,0.0,False,False,False,False,-1.0
+2025,11,austrian grand prix,Bearman,Haas,15,11.0,11,Lapped,0.0,False,False,False,False,4.0
+2025,11,austrian grand prix,Stroll,Aston Martin,16,14.0,14,Lapped,0.0,False,False,False,False,2.0
+2025,11,austrian grand prix,Ocon,Haas,17,10.0,10,Lapped,1.0,False,False,False,False,7.0
+2025,11,austrian grand prix,Tsunoda,Red Bull,18,16.0,16,Lapped,0.0,False,False,False,False,2.0
+2025,11,austrian grand prix,Sainz,Williams,19,,W,Did not start,0.0,False,False,False,False,
+2025,11,austrian grand prix,Hulkenberg,Sauber,20,9.0,9,Lapped,2.0,False,False,False,False,11.0
+2025,12,british grand prix,Verstappen,Red Bull,1,5.0,5,Finished,10.0,False,False,False,False,-4.0
+2025,12,british grand prix,Piastri,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,12,british grand prix,Norris,McLaren,3,1.0,1,Finished,25.0,True,True,False,False,2.0
+2025,12,british grand prix,Russell,Mercedes,4,10.0,10,Finished,1.0,False,False,False,False,-6.0
+2025,12,british grand prix,Hamilton,Ferrari,5,4.0,4,Finished,12.0,False,False,False,False,1.0
+2025,12,british grand prix,Leclerc,Ferrari,6,14.0,14,Finished,0.0,False,False,False,False,-8.0
+2025,12,british grand prix,Alonso,Aston Martin,7,9.0,9,Finished,2.0,False,False,False,False,-2.0
+2025,12,british grand prix,Gasly,Alpine,8,6.0,6,Finished,8.0,False,False,False,False,2.0
+2025,12,british grand prix,Sainz,Williams,9,12.0,12,Finished,0.0,False,False,False,False,-3.0
+2025,12,british grand prix,Antonelli,Mercedes,10,,R,Retired,0.0,False,False,True,False,
+2025,12,british grand prix,Tsunoda,Red Bull,11,15.0,15,Lapped,0.0,False,False,False,False,-4.0
+2025,12,british grand prix,Hadjar,Racing Bulls,12,,R,Retired,0.0,False,False,True,False,
+2025,12,british grand prix,Albon,Williams,13,8.0,8,Finished,4.0,False,False,False,False,5.0
+2025,12,british grand prix,Ocon,Haas,14,13.0,13,Finished,0.0,False,False,False,False,1.0
+2025,12,british grand prix,Lawson,Racing Bulls,15,,R,Retired,0.0,False,False,True,False,
+2025,12,british grand prix,Bortoleto,Sauber,16,,R,Retired,0.0,False,False,True,False,
+2025,12,british grand prix,Stroll,Aston Martin,17,7.0,7,Finished,6.0,False,False,False,False,10.0
+2025,12,british grand prix,Bearman,Haas,18,11.0,11,Finished,0.0,False,False,False,False,7.0
+2025,12,british grand prix,Hulkenberg,Sauber,19,3.0,3,Finished,15.0,False,True,False,False,16.0
+2025,12,british grand prix,Colapinto,Alpine,20,,W,Did not start,0.0,False,False,False,False,
+2025,13,belgian grand prix,Norris,McLaren,1,2.0,2,Finished,18.0,False,True,False,False,-1.0
+2025,13,belgian grand prix,Piastri,McLaren,2,1.0,1,Finished,25.0,True,True,False,False,1.0
+2025,13,belgian grand prix,Leclerc,Ferrari,3,3.0,3,Finished,15.0,False,True,False,False,0.0
+2025,13,belgian grand prix,Verstappen,Red Bull,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,13,belgian grand prix,Albon,Williams,5,6.0,6,Finished,8.0,False,False,False,False,-1.0
+2025,13,belgian grand prix,Russell,Mercedes,6,5.0,5,Finished,10.0,False,False,False,False,1.0
+2025,13,belgian grand prix,Tsunoda,Red Bull,7,13.0,13,Finished,0.0,False,False,False,False,-6.0
+2025,13,belgian grand prix,Hadjar,Racing Bulls,8,20.0,20,Lapped,0.0,False,False,False,False,-12.0
+2025,13,belgian grand prix,Lawson,Racing Bulls,9,8.0,8,Finished,4.0,False,False,False,False,1.0
+2025,13,belgian grand prix,Bortoleto,Sauber,10,9.0,9,Finished,2.0,False,False,False,False,1.0
+2025,13,belgian grand prix,Ocon,Haas,11,15.0,15,Finished,0.0,False,False,False,False,-4.0
+2025,13,belgian grand prix,Bearman,Haas,12,11.0,11,Finished,0.0,False,False,False,False,1.0
+2025,13,belgian grand prix,Gasly,Alpine,13,10.0,10,Finished,1.0,False,False,False,False,3.0
+2025,13,belgian grand prix,Hulkenberg,Sauber,14,12.0,12,Finished,0.0,False,False,False,False,2.0
+2025,13,belgian grand prix,Colapinto,Alpine,15,19.0,19,Finished,0.0,False,False,False,False,-4.0
+2025,13,belgian grand prix,Stroll,Aston Martin,16,14.0,14,Finished,0.0,False,False,False,False,2.0
+2025,13,belgian grand prix,Sainz,Williams,17,18.0,18,Finished,0.0,False,False,False,False,-1.0
+2025,13,belgian grand prix,Hamilton,Ferrari,18,7.0,7,Finished,6.0,False,False,False,False,11.0
+2025,13,belgian grand prix,Antonelli,Mercedes,19,16.0,16,Finished,0.0,False,False,False,False,3.0
+2025,13,belgian grand prix,Alonso,Aston Martin,20,17.0,17,Finished,0.0,False,False,False,False,3.0
+2025,14,hungarian grand prix,Leclerc,Ferrari,1,4.0,4,Finished,12.0,False,False,False,False,-3.0
+2025,14,hungarian grand prix,Piastri,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,14,hungarian grand prix,Norris,McLaren,3,1.0,1,Finished,25.0,True,True,False,False,2.0
+2025,14,hungarian grand prix,Russell,Mercedes,4,3.0,3,Finished,15.0,False,True,False,False,1.0
+2025,14,hungarian grand prix,Alonso,Aston Martin,5,5.0,5,Finished,10.0,False,False,False,False,0.0
+2025,14,hungarian grand prix,Stroll,Aston Martin,6,7.0,7,Finished,6.0,False,False,False,False,-1.0
+2025,14,hungarian grand prix,Bortoleto,Sauber,7,6.0,6,Finished,8.0,False,False,False,False,1.0
+2025,14,hungarian grand prix,Verstappen,Red Bull,8,9.0,9,Finished,2.0,False,False,False,False,-1.0
+2025,14,hungarian grand prix,Lawson,Racing Bulls,9,8.0,8,Finished,4.0,False,False,False,False,1.0
+2025,14,hungarian grand prix,Hadjar,Racing Bulls,10,11.0,11,Lapped,0.0,False,False,False,False,-1.0
+2025,14,hungarian grand prix,Bearman,Haas,11,,R,Retired,0.0,False,False,True,False,
+2025,14,hungarian grand prix,Hamilton,Ferrari,12,12.0,12,Lapped,0.0,False,False,False,False,0.0
+2025,14,hungarian grand prix,Sainz,Williams,13,14.0,14,Lapped,0.0,False,False,False,False,-1.0
+2025,14,hungarian grand prix,Colapinto,Alpine,14,18.0,18,Lapped,0.0,False,False,False,False,-4.0
+2025,14,hungarian grand prix,Antonelli,Mercedes,15,10.0,10,Lapped,1.0,False,False,False,False,5.0
+2025,14,hungarian grand prix,Gasly,Alpine,16,19.0,19,Lapped,0.0,False,False,False,False,-3.0
+2025,14,hungarian grand prix,Ocon,Haas,17,16.0,16,Lapped,0.0,False,False,False,False,1.0
+2025,14,hungarian grand prix,Hulkenberg,Sauber,18,13.0,13,Lapped,0.0,False,False,False,False,5.0
+2025,14,hungarian grand prix,Albon,Williams,19,15.0,15,Lapped,0.0,False,False,False,False,4.0
+2025,14,hungarian grand prix,Tsunoda,Red Bull,20,17.0,17,Lapped,0.0,False,False,False,False,3.0
+2025,15,dutch grand prix,Piastri,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,15,dutch grand prix,Norris,McLaren,2,18.0,18,Retired,0.0,False,False,True,False,-16.0
+2025,15,dutch grand prix,Verstappen,Red Bull,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,15,dutch grand prix,Hadjar,Racing Bulls,4,3.0,3,Finished,15.0,False,True,False,False,1.0
+2025,15,dutch grand prix,Russell,Mercedes,5,4.0,4,Finished,12.0,False,False,False,False,1.0
+2025,15,dutch grand prix,Leclerc,Ferrari,6,,R,Retired,0.0,False,False,True,False,
+2025,15,dutch grand prix,Hamilton,Ferrari,7,,R,Retired,0.0,False,False,True,False,
+2025,15,dutch grand prix,Lawson,Racing Bulls,8,12.0,12,Finished,0.0,False,False,False,False,-4.0
+2025,15,dutch grand prix,Sainz,Williams,9,13.0,13,Finished,0.0,False,False,False,False,-4.0
+2025,15,dutch grand prix,Alonso,Aston Martin,10,8.0,8,Finished,4.0,False,False,False,False,2.0
+2025,15,dutch grand prix,Antonelli,Mercedes,11,16.0,16,Finished,0.0,False,False,False,False,-5.0
+2025,15,dutch grand prix,Tsunoda,Red Bull,12,9.0,9,Finished,2.0,False,False,False,False,3.0
+2025,15,dutch grand prix,Bortoleto,Sauber,13,15.0,15,Finished,0.0,False,False,False,False,-2.0
+2025,15,dutch grand prix,Gasly,Alpine,14,17.0,17,Finished,0.0,False,False,False,False,-3.0
+2025,15,dutch grand prix,Albon,Williams,15,5.0,5,Finished,10.0,False,False,False,False,10.0
+2025,15,dutch grand prix,Colapinto,Alpine,16,11.0,11,Finished,0.0,False,False,False,False,5.0
+2025,15,dutch grand prix,Hulkenberg,Sauber,17,14.0,14,Finished,0.0,False,False,False,False,3.0
+2025,15,dutch grand prix,Ocon,Haas,18,10.0,10,Finished,1.0,False,False,False,False,8.0
+2025,15,dutch grand prix,Stroll,Aston Martin,19,7.0,7,Finished,6.0,False,False,False,False,12.0
+2025,15,dutch grand prix,Bearman,Haas,20,6.0,6,Finished,8.0,False,False,False,False,14.0
+2025,16,italian grand prix,Verstappen,Red Bull,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,16,italian grand prix,Norris,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,16,italian grand prix,Piastri,McLaren,3,3.0,3,Finished,15.0,False,True,False,False,0.0
+2025,16,italian grand prix,Leclerc,Ferrari,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,16,italian grand prix,Russell,Mercedes,5,5.0,5,Finished,10.0,False,False,False,False,0.0
+2025,16,italian grand prix,Antonelli,Mercedes,6,9.0,9,Finished,2.0,False,False,False,False,-3.0
+2025,16,italian grand prix,Bortoleto,Sauber,7,8.0,8,Finished,4.0,False,False,False,False,-1.0
+2025,16,italian grand prix,Alonso,Aston Martin,8,,R,Retired,0.0,False,False,True,False,
+2025,16,italian grand prix,Tsunoda,Red Bull,9,13.0,13,Finished,0.0,False,False,False,False,-4.0
+2025,16,italian grand prix,Hamilton,Ferrari,10,6.0,6,Finished,8.0,False,False,False,False,4.0
+2025,16,italian grand prix,Bearman,Haas,11,12.0,12,Finished,0.0,False,False,False,False,-1.0
+2025,16,italian grand prix,Hulkenberg,Sauber,12,,W,Did not start,0.0,False,False,False,False,
+2025,16,italian grand prix,Sainz,Williams,13,11.0,11,Finished,0.0,False,False,False,False,2.0
+2025,16,italian grand prix,Albon,Williams,14,7.0,7,Finished,6.0,False,False,False,False,7.0
+2025,16,italian grand prix,Ocon,Haas,15,15.0,15,Lapped,0.0,False,False,False,False,0.0
+2025,16,italian grand prix,Stroll,Aston Martin,16,18.0,18,Lapped,0.0,False,False,False,False,-2.0
+2025,16,italian grand prix,Colapinto,Alpine,17,17.0,17,Lapped,0.0,False,False,False,False,0.0
+2025,16,italian grand prix,Lawson,Racing Bulls,18,14.0,14,Finished,0.0,False,False,False,False,4.0
+2025,16,italian grand prix,Hadjar,Racing Bulls,19,10.0,10,Finished,1.0,False,False,False,False,9.0
+2025,16,italian grand prix,Gasly,Alpine,20,16.0,16,Lapped,0.0,False,False,False,False,4.0
+2025,17,azerbaijan grand prix,Verstappen,Red Bull,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,17,azerbaijan grand prix,Sainz,Williams,2,3.0,3,Finished,15.0,False,True,False,False,-1.0
+2025,17,azerbaijan grand prix,Lawson,Racing Bulls,3,5.0,5,Finished,10.0,False,False,False,False,-2.0
+2025,17,azerbaijan grand prix,Antonelli,Mercedes,4,4.0,4,Finished,12.0,False,False,False,False,0.0
+2025,17,azerbaijan grand prix,Russell,Mercedes,5,2.0,2,Finished,18.0,False,True,False,False,3.0
+2025,17,azerbaijan grand prix,Tsunoda,Red Bull,6,6.0,6,Finished,8.0,False,False,False,False,0.0
+2025,17,azerbaijan grand prix,Norris,McLaren,7,7.0,7,Finished,6.0,False,False,False,False,0.0
+2025,17,azerbaijan grand prix,Hadjar,Racing Bulls,8,10.0,10,Finished,1.0,False,False,False,False,-2.0
+2025,17,azerbaijan grand prix,Piastri,McLaren,9,,R,Retired,0.0,False,False,True,False,
+2025,17,azerbaijan grand prix,Leclerc,Ferrari,10,9.0,9,Finished,2.0,False,False,False,False,1.0
+2025,17,azerbaijan grand prix,Alonso,Aston Martin,11,15.0,15,Finished,0.0,False,False,False,False,-4.0
+2025,17,azerbaijan grand prix,Hamilton,Ferrari,12,8.0,8,Finished,4.0,False,False,False,False,4.0
+2025,17,azerbaijan grand prix,Bortoleto,Sauber,13,11.0,11,Finished,0.0,False,False,False,False,2.0
+2025,17,azerbaijan grand prix,Stroll,Aston Martin,14,17.0,17,Finished,0.0,False,False,False,False,-3.0
+2025,17,azerbaijan grand prix,Bearman,Haas,15,12.0,12,Finished,0.0,False,False,False,False,3.0
+2025,17,azerbaijan grand prix,Colapinto,Alpine,16,19.0,19,Lapped,0.0,False,False,False,False,-3.0
+2025,17,azerbaijan grand prix,Hulkenberg,Sauber,17,16.0,16,Finished,0.0,False,False,False,False,1.0
+2025,17,azerbaijan grand prix,Gasly,Alpine,18,18.0,18,Lapped,0.0,False,False,False,False,0.0
+2025,17,azerbaijan grand prix,Albon,Williams,19,13.0,13,Finished,0.0,False,False,False,False,6.0
+2025,17,azerbaijan grand prix,Ocon,Haas,20,14.0,14,Finished,0.0,False,False,False,False,6.0
+2025,18,singapore grand prix,Russell,Mercedes,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,18,singapore grand prix,Verstappen,Red Bull,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,18,singapore grand prix,Piastri,McLaren,3,4.0,4,Finished,12.0,False,False,False,False,-1.0
+2025,18,singapore grand prix,Antonelli,Mercedes,4,5.0,5,Finished,10.0,False,False,False,False,-1.0
+2025,18,singapore grand prix,Norris,McLaren,5,3.0,3,Finished,15.0,False,True,False,False,2.0
+2025,18,singapore grand prix,Hamilton,Ferrari,6,8.0,8,Finished,4.0,False,False,False,False,-2.0
+2025,18,singapore grand prix,Leclerc,Ferrari,7,6.0,6,Finished,8.0,False,False,False,False,1.0
+2025,18,singapore grand prix,Hadjar,Racing Bulls,8,11.0,11,Lapped,0.0,False,False,False,False,-3.0
+2025,18,singapore grand prix,Bearman,Haas,9,9.0,9,Finished,2.0,False,False,False,False,0.0
+2025,18,singapore grand prix,Alonso,Aston Martin,10,7.0,7,Finished,6.0,False,False,False,False,3.0
+2025,18,singapore grand prix,Hulkenberg,Sauber,11,20.0,20,Lapped,0.0,False,False,False,False,-9.0
+2025,18,singapore grand prix,Lawson,Racing Bulls,12,15.0,15,Lapped,0.0,False,False,False,False,-3.0
+2025,18,singapore grand prix,Tsunoda,Red Bull,13,12.0,12,Lapped,0.0,False,False,False,False,1.0
+2025,18,singapore grand prix,Bortoleto,Sauber,14,17.0,17,Lapped,0.0,False,False,False,False,-3.0
+2025,18,singapore grand prix,Stroll,Aston Martin,15,13.0,13,Lapped,0.0,False,False,False,False,2.0
+2025,18,singapore grand prix,Colapinto,Alpine,16,16.0,16,Lapped,0.0,False,False,False,False,0.0
+2025,18,singapore grand prix,Ocon,Haas,17,18.0,18,Lapped,0.0,False,False,False,False,-1.0
+2025,18,singapore grand prix,Sainz,Williams,18,10.0,10,Lapped,1.0,False,False,False,False,8.0
+2025,18,singapore grand prix,Gasly,Alpine,19,19.0,19,Lapped,0.0,False,False,False,False,0.0
+2025,18,singapore grand prix,Albon,Williams,20,14.0,14,Lapped,0.0,False,False,False,False,6.0
+2025,19,united states grand prix,Verstappen,Red Bull,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,19,united states grand prix,Norris,McLaren,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,19,united states grand prix,Leclerc,Ferrari,3,3.0,3,Finished,15.0,False,True,False,False,0.0
+2025,19,united states grand prix,Russell,Mercedes,4,6.0,6,Finished,8.0,False,False,False,False,-2.0
+2025,19,united states grand prix,Hamilton,Ferrari,5,4.0,4,Finished,12.0,False,False,False,False,1.0
+2025,19,united states grand prix,Piastri,McLaren,6,5.0,5,Finished,10.0,False,False,False,False,1.0
+2025,19,united states grand prix,Antonelli,Mercedes,7,13.0,13,Finished,0.0,False,False,False,False,-6.0
+2025,19,united states grand prix,Bearman,Haas,8,9.0,9,Finished,2.0,False,False,False,False,-1.0
+2025,19,united states grand prix,Sainz,Williams,9,,R,Retired,0.0,False,False,True,False,
+2025,19,united states grand prix,Alonso,Aston Martin,10,10.0,10,Finished,1.0,False,False,False,False,0.0
+2025,19,united states grand prix,Hulkenberg,Sauber,11,8.0,8,Finished,4.0,False,False,False,False,3.0
+2025,19,united states grand prix,Lawson,Racing Bulls,12,11.0,11,Finished,0.0,False,False,False,False,1.0
+2025,19,united states grand prix,Tsunoda,Red Bull,13,7.0,7,Finished,6.0,False,False,False,False,6.0
+2025,19,united states grand prix,Gasly,Alpine,14,19.0,19,Lapped,0.0,False,False,False,False,-5.0
+2025,19,united states grand prix,Colapinto,Alpine,15,17.0,17,Lapped,0.0,False,False,False,False,-2.0
+2025,19,united states grand prix,Bortoleto,Sauber,16,18.0,18,Lapped,0.0,False,False,False,False,-2.0
+2025,19,united states grand prix,Ocon,Haas,17,15.0,15,Finished,0.0,False,False,False,False,2.0
+2025,19,united states grand prix,Albon,Williams,18,14.0,14,Finished,0.0,False,False,False,False,4.0
+2025,19,united states grand prix,Stroll,Aston Martin,19,12.0,12,Finished,0.0,False,False,False,False,7.0
+2025,19,united states grand prix,Hadjar,Racing Bulls,20,16.0,16,Finished,0.0,False,False,False,False,4.0
+2025,20,mexico city grand prix,Norris,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,20,mexico city grand prix,Leclerc,Ferrari,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,20,mexico city grand prix,Hamilton,Ferrari,3,8.0,8,Finished,4.0,False,False,False,False,-5.0
+2025,20,mexico city grand prix,Russell,Mercedes,4,7.0,7,Finished,6.0,False,False,False,False,-3.0
+2025,20,mexico city grand prix,Verstappen,Red Bull,5,3.0,3,Finished,15.0,False,True,False,False,2.0
+2025,20,mexico city grand prix,Antonelli,Mercedes,6,6.0,6,Finished,8.0,False,False,False,False,0.0
+2025,20,mexico city grand prix,Piastri,McLaren,7,5.0,5,Finished,10.0,False,False,False,False,2.0
+2025,20,mexico city grand prix,Hadjar,Racing Bulls,8,13.0,13,Lapped,0.0,False,False,False,False,-5.0
+2025,20,mexico city grand prix,Bearman,Haas,9,4.0,4,Finished,12.0,False,False,False,False,5.0
+2025,20,mexico city grand prix,Tsunoda,Red Bull,10,11.0,11,Finished,0.0,False,False,False,False,-1.0
+2025,20,mexico city grand prix,Ocon,Haas,11,9.0,9,Finished,2.0,False,False,False,False,2.0
+2025,20,mexico city grand prix,Sainz,Williams,12,17.0,17,Retired,0.0,False,False,True,False,-5.0
+2025,20,mexico city grand prix,Hulkenberg,Sauber,13,,R,Retired,0.0,False,False,True,False,
+2025,20,mexico city grand prix,Alonso,Aston Martin,14,,R,Retired,0.0,False,False,True,False,
+2025,20,mexico city grand prix,Lawson,Racing Bulls,15,,R,Retired,0.0,False,False,True,False,
+2025,20,mexico city grand prix,Bortoleto,Sauber,16,10.0,10,Finished,1.0,False,False,False,False,6.0
+2025,20,mexico city grand prix,Albon,Williams,17,12.0,12,Lapped,0.0,False,False,False,False,5.0
+2025,20,mexico city grand prix,Gasly,Alpine,18,15.0,15,Lapped,0.0,False,False,False,False,3.0
+2025,20,mexico city grand prix,Stroll,Aston Martin,19,14.0,14,Lapped,0.0,False,False,False,False,5.0
+2025,20,mexico city grand prix,Colapinto,Alpine,20,16.0,16,Lapped,0.0,False,False,False,False,4.0
+2025,21,sao paulo grand prix,Norris,McLaren,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,21,sao paulo grand prix,Antonelli,Mercedes,2,2.0,2,Finished,18.0,False,True,False,False,0.0
+2025,21,sao paulo grand prix,Leclerc,Ferrari,3,,R,Retired,0.0,False,False,True,False,
+2025,21,sao paulo grand prix,Piastri,McLaren,4,5.0,5,Finished,10.0,False,False,False,False,-1.0
+2025,21,sao paulo grand prix,Hadjar,Racing Bulls,5,8.0,8,Finished,4.0,False,False,False,False,-3.0
+2025,21,sao paulo grand prix,Russell,Mercedes,6,4.0,4,Finished,12.0,False,False,False,False,2.0
+2025,21,sao paulo grand prix,Lawson,Racing Bulls,7,7.0,7,Finished,6.0,False,False,False,False,0.0
+2025,21,sao paulo grand prix,Bearman,Haas,8,6.0,6,Finished,8.0,False,False,False,False,2.0
+2025,21,sao paulo grand prix,Gasly,Alpine,9,10.0,10,Finished,1.0,False,False,False,False,-1.0
+2025,21,sao paulo grand prix,Hulkenberg,Sauber,10,9.0,9,Finished,2.0,False,False,False,False,1.0
+2025,21,sao paulo grand prix,Alonso,Aston Martin,11,14.0,14,Finished,0.0,False,False,False,False,-3.0
+2025,21,sao paulo grand prix,Albon,Williams,12,11.0,11,Finished,0.0,False,False,False,False,1.0
+2025,21,sao paulo grand prix,Hamilton,Ferrari,13,,R,Retired,0.0,False,False,True,False,
+2025,21,sao paulo grand prix,Stroll,Aston Martin,14,16.0,16,Finished,0.0,False,False,False,False,-2.0
+2025,21,sao paulo grand prix,Sainz,Williams,15,13.0,13,Finished,0.0,False,False,False,False,2.0
+2025,21,sao paulo grand prix,Colapinto,Alpine,16,15.0,15,Finished,0.0,False,False,False,False,1.0
+2025,21,sao paulo grand prix,Tsunoda,Red Bull,17,17.0,17,Finished,0.0,False,False,False,False,0.0
+2025,21,sao paulo grand prix,Bortoleto,Sauber,18,,R,Retired,0.0,False,False,True,False,
+2025,21,sao paulo grand prix,Verstappen,Red Bull,19,3.0,3,Finished,15.0,False,True,False,False,16.0
+2025,21,sao paulo grand prix,Ocon,Haas,20,12.0,12,Finished,0.0,False,False,False,False,8.0
+2025,22,las vegas grand prix,Norris,McLaren,1,,D,Disqualified,0.0,False,False,False,True,
+2025,22,las vegas grand prix,Verstappen,Red Bull,2,1.0,1,Finished,25.0,True,True,False,False,1.0
+2025,22,las vegas grand prix,Sainz,Williams,3,5.0,5,Finished,10.0,False,False,False,False,-2.0
+2025,22,las vegas grand prix,Russell,Mercedes,4,2.0,2,Finished,18.0,False,True,False,False,2.0
+2025,22,las vegas grand prix,Piastri,McLaren,5,,D,Disqualified,0.0,False,False,False,True,
+2025,22,las vegas grand prix,Lawson,Racing Bulls,6,14.0,14,Lapped,0.0,False,False,False,False,-8.0
+2025,22,las vegas grand prix,Alonso,Aston Martin,7,11.0,11,Finished,0.0,False,False,False,False,-4.0
+2025,22,las vegas grand prix,Hadjar,Racing Bulls,8,6.0,6,Finished,8.0,False,False,False,False,2.0
+2025,22,las vegas grand prix,Leclerc,Ferrari,9,4.0,4,Finished,12.0,False,False,False,False,5.0
+2025,22,las vegas grand prix,Gasly,Alpine,10,13.0,13,Finished,0.0,False,False,False,False,-3.0
+2025,22,las vegas grand prix,Hulkenberg,Sauber,11,7.0,7,Finished,6.0,False,False,False,False,4.0
+2025,22,las vegas grand prix,Stroll,Aston Martin,12,,R,Retired,0.0,False,False,True,False,
+2025,22,las vegas grand prix,Ocon,Haas,13,9.0,9,Finished,2.0,False,False,False,False,4.0
+2025,22,las vegas grand prix,Bearman,Haas,14,10.0,10,Finished,1.0,False,False,False,False,4.0
+2025,22,las vegas grand prix,Colapinto,Alpine,15,15.0,15,Lapped,0.0,False,False,False,False,0.0
+2025,22,las vegas grand prix,Albon,Williams,16,,R,Retired,0.0,False,False,True,False,
+2025,22,las vegas grand prix,Antonelli,Mercedes,17,3.0,3,Finished,15.0,False,True,False,False,14.0
+2025,22,las vegas grand prix,Bortoleto,Sauber,18,,R,Retired,0.0,False,False,True,False,
+2025,22,las vegas grand prix,Hamilton,Ferrari,19,8.0,8,Finished,4.0,False,False,False,False,11.0
+2025,22,las vegas grand prix,Tsunoda,Red Bull,20,12.0,12,Finished,0.0,False,False,False,False,8.0
+2025,23,qatar grand prix,Piastri,McLaren,1,2.0,2,Finished,18.0,False,True,False,False,-1.0
+2025,23,qatar grand prix,Norris,McLaren,2,4.0,4,Finished,12.0,False,False,False,False,-2.0
+2025,23,qatar grand prix,Verstappen,Red Bull,3,1.0,1,Finished,25.0,True,True,False,False,2.0
+2025,23,qatar grand prix,Russell,Mercedes,4,6.0,6,Finished,8.0,False,False,False,False,-2.0
+2025,23,qatar grand prix,Antonelli,Mercedes,5,5.0,5,Finished,10.0,False,False,False,False,0.0
+2025,23,qatar grand prix,Hadjar,Racing Bulls,6,18.0,18,Retired,0.0,False,False,True,False,-12.0
+2025,23,qatar grand prix,Sainz,Williams,7,3.0,3,Finished,15.0,False,True,False,False,4.0
+2025,23,qatar grand prix,Alonso,Aston Martin,8,7.0,7,Finished,6.0,False,False,False,False,1.0
+2025,23,qatar grand prix,Gasly,Alpine,9,16.0,16,Lapped,0.0,False,False,False,False,-7.0
+2025,23,qatar grand prix,Leclerc,Ferrari,10,8.0,8,Finished,4.0,False,False,False,False,2.0
+2025,23,qatar grand prix,Hulkenberg,Sauber,11,,R,Retired,0.0,False,False,True,False,
+2025,23,qatar grand prix,Lawson,Racing Bulls,12,9.0,9,Finished,2.0,False,False,False,False,3.0
+2025,23,qatar grand prix,Bearman,Haas,13,,R,Retired,0.0,False,False,True,False,
+2025,23,qatar grand prix,Albon,Williams,14,11.0,11,Finished,0.0,False,False,False,False,3.0
+2025,23,qatar grand prix,Tsunoda,Red Bull,15,10.0,10,Finished,1.0,False,False,False,False,5.0
+2025,23,qatar grand prix,Ocon,Haas,16,15.0,15,Lapped,0.0,False,False,False,False,1.0
+2025,23,qatar grand prix,Hamilton,Ferrari,17,12.0,12,Finished,0.0,False,False,False,False,5.0
+2025,23,qatar grand prix,Stroll,Aston Martin,18,17.0,17,Retired,0.0,False,False,True,False,1.0
+2025,23,qatar grand prix,Bortoleto,Sauber,19,13.0,13,Finished,0.0,False,False,False,False,6.0
+2025,23,qatar grand prix,Colapinto,Alpine,20,14.0,14,Lapped,0.0,False,False,False,False,6.0
+2025,24,abu dhabi grand prix,Verstappen,Red Bull,1,1.0,1,Finished,25.0,True,True,False,False,0.0
+2025,24,abu dhabi grand prix,Norris,McLaren,2,3.0,3,Finished,15.0,False,True,False,False,-1.0
+2025,24,abu dhabi grand prix,Piastri,McLaren,3,2.0,2,Finished,18.0,False,True,False,False,1.0
+2025,24,abu dhabi grand prix,Russell,Mercedes,4,5.0,5,Finished,10.0,False,False,False,False,-1.0
+2025,24,abu dhabi grand prix,Leclerc,Ferrari,5,4.0,4,Finished,12.0,False,False,False,False,1.0
+2025,24,abu dhabi grand prix,Alonso,Aston Martin,6,6.0,6,Finished,8.0,False,False,False,False,0.0
+2025,24,abu dhabi grand prix,Bortoleto,Sauber,7,11.0,11,Finished,0.0,False,False,False,False,-4.0
+2025,24,abu dhabi grand prix,Ocon,Haas,8,7.0,7,Finished,6.0,False,False,False,False,1.0
+2025,24,abu dhabi grand prix,Hadjar,Racing Bulls,9,17.0,17,Lapped,0.0,False,False,False,False,-8.0
+2025,24,abu dhabi grand prix,Tsunoda,Red Bull,10,14.0,14,Finished,0.0,False,False,False,False,-4.0
+2025,24,abu dhabi grand prix,Bearman,Haas,11,12.0,12,Finished,0.0,False,False,False,False,-1.0
+2025,24,abu dhabi grand prix,Sainz,Williams,12,13.0,13,Finished,0.0,False,False,False,False,-1.0
+2025,24,abu dhabi grand prix,Lawson,Racing Bulls,13,18.0,18,Lapped,0.0,False,False,False,False,-5.0
+2025,24,abu dhabi grand prix,Antonelli,Mercedes,14,15.0,15,Finished,0.0,False,False,False,False,-1.0
+2025,24,abu dhabi grand prix,Stroll,Aston Martin,15,10.0,10,Finished,1.0,False,False,False,False,5.0
+2025,24,abu dhabi grand prix,Hamilton,Ferrari,16,8.0,8,Finished,4.0,False,False,False,False,8.0
+2025,24,abu dhabi grand prix,Albon,Williams,17,16.0,16,Finished,0.0,False,False,False,False,1.0
+2025,24,abu dhabi grand prix,Hulkenberg,Sauber,18,9.0,9,Finished,2.0,False,False,False,False,9.0
+2025,24,abu dhabi grand prix,Gasly,Alpine,19,19.0,19,Lapped,0.0,False,False,False,False,0.0
+2025,24,abu dhabi grand prix,Colapinto,Alpine,20,20.0,20,Lapped,0.0,False,False,False,False,0.0

@@ -4,3 +4,5 @@
 #   pip install -r requirements-dl.txt
 transformers>=4.44
 torch>=2.2
+sentencepiece>=0.2      # DeBERTa-v3 tokenizer (driver-level model)
+protobuf>=4.25

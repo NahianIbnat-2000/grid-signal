@@ -18,11 +18,12 @@ export default function About() {
         <li>Practise transparent, reproducible computational social science on platform data under its access terms.</li>
       </ul>
 
-      <h2>Researcher</h2>
-      {/* EDIT: replace the placeholders below with your own details. */}
+      <h2>Author</h2>
       <p><strong>Nahian Ibnat</strong></p>
-      <p className="muted">[Credentials and affiliation: to be added]</p>
-      <p className="muted">[Contact / LinkedIn: to be added]</p>
+      <ul>
+        <li>GitHub: <a href="https://github.com/NahianIbnat-2000">github.com/NahianIbnat-2000</a></li>
+        <li>Portfolio: <a href="https://nahianibnat-2000.github.io/">nahianibnat-2000.github.io</a></li>
+      </ul>
 
       <h2>Code &amp; data</h2>
       <p>Source code, sampling rules, the annotation guide and all published result files: <a href={REPO}>{REPO.replace("https://", "")}</a>.

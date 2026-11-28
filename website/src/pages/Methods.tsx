@@ -5,7 +5,7 @@ import { fmtInt, totalComments, type AllData } from "../data";
 const SECTIONS = [
   ["q", "Research questions"], ["source", "Source & access terms"], ["sample", "Sampling"], ["pre", "Preprocessing"],
   ["missing", "Missing data"], ["labels", "Labels"], ["models", "Model architectures"], ["eval", "Evaluation"],
-  ["correct", "Corrected shares"], ["contro", "Controversy measures"], ["topics", "Topics"], ["events", "Event studies"],
+  ["correct", "Corrected shares"], ["contro", "Controversy measures"], ["topics", "Topics"], ["targets", "Driver-level sentiment"], ["events", "Event studies"],
   ["privacy", "Privacy"], ["limits", "Limitations"], ["status", "Completed & pending"], ["refs", "References"],
 ] as const;
 
@@ -72,6 +72,7 @@ export default function Methods({ data }: { data: AllData }) {
               <tr><td>TF-IDF + LogReg / Linear SVM</td><td>Word 1–2-grams + char 2–5-grams</td><td>DynaSent round 2</td><td>CC BY 4.0 data</td></tr>
               <tr><td>RoBERTa-Twitter</td><td>RoBERTa-base, 125M params, Twitter-pretrained</td><td>inference only</td><td>CC BY 4.0</td></tr>
               <tr><td>DistilBERT-SST2</td><td>DistilBERT, 67M params, binary</td><td>inference only; neutral band tuned on dev</td><td>Apache-2.0</td></tr>
+              <tr><td>Aspect-based DeBERTa (driver level)</td><td>DeBERTa-v3-base, reads (comment, target) pairs</td><td>inference only (SemEval-2014/2016, MAMS)</td><td>MIT</td></tr>
             </tbody>
           </table></div>
 
@@ -95,10 +96,28 @@ export default function Methods({ data }: { data: AllData }) {
           <p>{data.topics.method}. Stability: {data.topics.stability.method}, matched by cosine similarity; topics below 0.7 are hidden. Weak assignments stay
             unassigned. Labels: {data.topics.labels_by}.</p>
 
+          <H id="targets" />
+          <p><strong>Who is mentioned.</strong> A rule-based linker maps surnames, first names, nicknames, common misspellings and team principals (Horner, Toto,
+            Zak Brown, Vasseur) to the 2025 drivers and teams. "Max" followed by a quantity word ("max speed") is ignored; "Kimi" means Antonelli. A team is not
+            added just because one of its drivers is named.</p>
+          <p><strong>How the comment feels about them.</strong> The unit is a (comment, target) pair. Three methods were compared on the labelled targets:
+            the whole-comment label copied to every name (baseline), RoBERTa-Twitter on only the sentences or contrast clauses ("…but…") that name the target,
+            and an aspect-based DeBERTa model that reads the comment together with the name. The method was chosen on development races and scored once on
+            test races.</p>
+          <p><strong>Shares per driver and race</strong> use the same corrected classify-and-count as the race-level shares, with error rates estimated on the
+            labelled targets. Cells with fewer than 10 mentions are not published. Race results (positions, DNFs, wins) come from Jolpica-F1.</p>
+
           <H id="events" />
-          <p><Status kind="unavailable">Not yet published</Status></p>
-          <p>Comments arrive mostly within 24 hours of a video, and there is no pre-event period inside a video. Before/after comparisons across formats mix audiences,
-            so no causal or event-study claims are made yet.</p>
+          <p>Within one video there is no "before", but a race weekend has two stages: qualifying videos are published before the race, race videos after it.
+            For driver <em>d</em> in weekend <em>w</em>, Δy is the change in net sentiment (or mentions per 1,000 comments) from the qualifying stage to the race stage:</p>
+          <div className="eq">Δy<sub>d,w</sub> = α<sub>w</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub></div>
+          <p>The weekend effect α<sub>w</sub> absorbs the shift every driver gets between qualifying and race videos, so β compares drivers with the event (DNF,
+            win, podium, places gained) to other drivers in the same weekend. This equals a difference-in-differences with driver-weekend and weekend-stage fixed
+            effects. Placebo: next race's events assigned to this weekend should show no effect. A second, descriptive design stacks each DNF with clean control
+            drivers over the two races before and after (Cengiz et al. 2019).<a className="fn" href="#fn3" id="r3">3</a> Intervals come from cluster bootstraps
+            (weekends; drivers for the stacked design).</p>
+          <p>Limits: the identifying assumption (parallel change without the event) cannot be tested directly; the outcome is model-estimated, so errors add noise
+            and pull estimates toward zero; several events are tested at once.</p>
 
           <H id="privacy" />
           <ul>
@@ -120,18 +139,21 @@ export default function Methods({ data }: { data: AllData }) {
               {[["Sampling, collection, 30-day retention", "available"], ["Model benchmark (6 models, dev + test)", "available"],
                 ["Corrected sentiment by race and format", "available"], ["Controversy measures with uncertainty", "available"],
                 ["Topic model with stability check", "available"], ["Signal Monitor", "available"],
-                ["Driver-level (target-aware) sentiment", "unavailable"], ["Event studies", "unavailable"],
-                ["Human validation of labels", "unavailable"], ["Media framing (RQ5)", "unavailable"]].map(([c, s]) =>
-                <tr key={c}><td>{c}</td><td><Status kind={s as "available" | "unavailable"}>{s === "available" ? "Done" : "Pending"}</Status></td></tr>)}
+                ["Driver-level (target-aware) sentiment", "available"], ["Event studies (DNF, win, podium)", "available"],
+                ["Media framing (RQ5)", "unavailable"]].map(([c, s]) =>
+                <tr key={c}><td>{c}</td><td><Status kind={s as "available" | "unavailable"}>{s === "available" ? "Built" : "Pending"}</Status></td></tr>)}
             </tbody>
           </table></div>
 
           <H id="refs" />
           <ul className="small">
             <li>Barbieri, F., Camacho-Collados, J., Espinosa-Anke, L., &amp; Neves, L. (2020). TweetEval: Unified benchmark and comparative evaluation for tweet classification. <em>Findings of EMNLP 2020</em>.</li>
+            <li>Cengiz, D., Dube, A., Lindner, A., &amp; Zipperer, B. (2019). The effect of minimum wages on low-wage jobs. <em>Quarterly Journal of Economics</em>, 134(3), 1405–1454.</li>
             <li>Forman, G. (2008). Quantifying counts and costs via classification. <em>Data Mining and Knowledge Discovery</em>, 17(2), 164–206.</li>
+            <li>He, P., Gao, J., &amp; Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. <em>ICLR 2023</em>.</li>
             <li>Hutto, C. J., &amp; Gilbert, E. (2014). VADER: A parsimonious rule-based model for sentiment analysis of social media text. <em>Proceedings of ICWSM</em>.</li>
             <li>Lee, D. D., &amp; Seung, H. S. (1999). Learning the parts of objects by non-negative matrix factorization. <em>Nature</em>, 401, 788–791.</li>
+            <li>Pontiki, M., Galanis, D., Pavlopoulos, J., Papageorgiou, H., Androutsopoulos, I., &amp; Manandhar, S. (2014). SemEval-2014 Task 4: Aspect based sentiment analysis. <em>Proceedings of SemEval 2014</em>.</li>
             <li>Potts, C., Wu, Z., Geiger, A., &amp; Kiela, D. (2021). DynaSent: A dynamic benchmark for sentiment analysis. <em>Proceedings of ACL-IJCNLP 2021</em>.</li>
             <li>Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). DistilBERT, a distilled version of BERT. <em>arXiv:1910.01108</em>.</li>
             <li>Socher, R., et al. (2013). Recursive deep models for semantic compositionality over a sentiment treebank. <em>Proceedings of EMNLP 2013</em>.</li>
@@ -140,6 +162,7 @@ export default function Methods({ data }: { data: AllData }) {
           <div className="footnotes">
             <p id="fn1">1. YouTube API Services Developer Policies, section III.E.4 (data storage) and the derived-metrics policy for analytics use cases. <a href="#r1">↩</a></p>
             <p id="fn2">2. Adjusted classify-and-count (Forman 2008), solved as constrained least squares. <a href="#r2">↩</a></p>
+            <p id="fn3">3. Stacking avoids comparing late-treated drivers with already-treated ones, a known problem of two-way fixed effects with staggered events. <a href="#r3">↩</a></p>
           </div>
         </article>
       </div>
