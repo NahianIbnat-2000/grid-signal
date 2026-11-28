@@ -15,7 +15,8 @@ youtube_data_api_comments:
   publish_aggregates: "yes with amendment accepted; label as GRID SIGNAL calculations, not YouTube data"
   combine_with_external_data: "allowed only with clear labelling of which data is not from YouTube (III.E.4.h)"
   user_deletion_requests: "honour within 7 days (III.E.4.g)"
-  status: BLOCKED_PENDING_AMENDMENT
+  status: AMENDMENT_SUBMITTED_ACCEPTANCE_UNCONFIRMED
+  interim_rule: "until acceptance is confirmed, re-run every analysis after each 30-day retention refresh, so no published derived metric is older than 30 days"
 
 jolpica_f1:
   terms: https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md

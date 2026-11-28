@@ -211,3 +211,31 @@ def test_driver_fixed_effects_remove_spurious_dnf_effect():
     plac = within_weekend(panel, "net", "next_dnf", reps=199)
     assert fe["ci95"][0] < 0 < fe["ci95"][1]
     assert plac["ci95"][0] < 0 < plac["ci95"][1] and plac["controls"] == ["dnf"]
+
+
+def test_stage_uses_comment_time_not_just_video_type():
+    from analysis.events.event_study import assign_stage, timing_diagnostics
+    r0 = "2025-03-16T04:00:00Z"
+    df = pd.DataFrame({
+        "video_type": ["qualifying_reactions", "qualifying_reactions", "race_reactions", "race_reactions"],
+        "published_at": ["2025-03-15T10:00:00Z", "2025-03-20T10:00:00Z", "2025-03-17T10:00:00Z", "2025-06-01T10:00:00Z"],
+        "race_start_utc": r0, "gp_key": "g"})
+    assert [x if isinstance(x, str) else None for x in assign_stage(df)] == ["before", None, "after", None]   # late comments dropped
+    t = timing_diagnostics(df)
+    assert t["share_posted_before_race"] == 0.5 and t["share_posted_within_7_days"] == 0.5
+    # no timestamps: falls back to video type
+    assert assign_stage(df.drop(columns=["published_at"])).tolist() == ["before", "before", "after", "after"]
+
+
+def test_coverage_counts_and_timing():
+    from analysis.coverage import build
+    src = pd.DataFrame({"video_id": ["v1", "v2"], "video_type": ["qualifying_reactions", "race_reactions"],
+                        "gp_key": "g", "published_at": ["2025-03-15T08:00:00Z", "2025-03-16T08:00:00Z"]})
+    txt = pd.DataFrame({"video_id": ["v1", "v1", "v2"],
+                        "published_at": ["2025-03-15T09:00:00Z", "2025-05-01T00:00:00Z", "2025-03-16T09:00:00Z"]})
+    cal = pd.DataFrame({"gp_key": ["g"], "race_start_utc": ["2025-03-16T04:00:00Z"]})
+    c = build(txt, src, cal).set_index("video_type")
+    assert c.loc["qualifying_reactions", "comments"] == 2
+    assert c.loc["qualifying_reactions", "share_within_7_days"] == 0.5
+    assert c.loc["qualifying_reactions", "share_after_race_start"] == 0.5
+    assert set(c.columns) >= {"uploaded", "median_lag_days"} and "title" not in c.columns

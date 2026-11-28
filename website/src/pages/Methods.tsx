@@ -137,6 +137,7 @@ export default function Methods({ data }: { data: AllData }) {
           </ul>
 
           <H id="status" />
+          <p>Full status with evidence and dataset coverage: <Link to="/status">Status &amp; coverage</Link>.</p>
           <div className="table-scroll"><table>
             <thead><tr><th>Component</th><th>Status</th></tr></thead>
             <tbody>

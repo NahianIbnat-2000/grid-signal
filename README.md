@@ -8,23 +8,22 @@ by Formula 1, the FIA, any team, or YouTube.
 
 ## Status
 
-| Component | State |
-|---|---|
-| Feasibility report | Draft: `docs/feasibility_report.md` |
-| Data access register | `data/manifests/data_access_register.yaml` |
-| YouTube ingestion (quota, pagination, backoff, dedup) | Built, tested offline, **not yet run on real data** |
-| 30-day retention + refresh | Built, tested offline |
-| Jolpica race calendar | Built, tested offline |
-| Privacy-safe aggregate export | Built, tested offline |
-| Annotation guide v1.0 + labelling workbook + agreement check | Built, tested offline |
-| Pilot (3 races, 12 videos) | Collected; diagnostics only, not findings |
-| Models (6, dev + test), corrected shares, controversy, topics | Done |
-| Website: The Signal Room redesign (React + Vite, GitHub Pages) | Done: `website/`, see `docs/design_audit.md` |
-| Driver-level (target-aware) sentiment: entity linker, 3 methods compared | Built, tested offline |
-| Event study: within-weekend DiD + stacked event time (DNF, win, podium) | Built, tested offline |
-| Media framing (RQ5) | Out of scope: no licensed media text (see Methods) |
+The authoritative, evidence-based status of every component is in
+[`docs/research_status.md`](docs/research_status.md). In short:
 
-Author: Nahian Ibnat. Results are model estimates on one channel and one season; see the Methods page for limits.
+- **Data:** 183,423 public top-level comments from 108 official @Formula1 videos covering
+  the 24 races of 2025, collected in November 2026. One channel, one season.
+- **Run on real data:** model comparison (6 models), corrected race-level shares,
+  disagreement, topics, driver-level sentiment, event study.
+- **Not independently validated:** all accuracy figures are agreement with AI-assisted labels.
+- **Experimental:** topics, driver-level sentiment, event study (placebo failed; associational only).
+- **Unavailable:** media framing, stance.
+- **Pending confirmation:** acceptance of YouTube's derived-metrics amendment. Until it is
+  confirmed, re-run all analyses after each 30-day retention refresh.
+
+Results describe sentiment expressed in the sampled YouTube comments, not the views of all F1 fans.
+
+Author: Nahian Ibnat.
 
 ## Setup
 
@@ -54,6 +53,7 @@ python -m models.run_targets --split test --final  # once, logged in test_runs.l
 python -m models.infer_targets                     # score every (comment, driver) pair, resumable
 python -m analysis.drivers.storylines              # -> research/results/drivers_by_race.json
 python -m analysis.events.event_study              # -> research/results/event_study.json
+python -m analysis.coverage                        # -> research/results/coverage.json
 ```
 
 Raw data lives in `data/restricted/` (gitignored). Only

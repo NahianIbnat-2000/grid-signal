@@ -214,7 +214,7 @@ function DriversTeaser({ drivers, events }: { drivers: DriversFile; events: Even
       <div className="kicker">04 · The Drivers · RQ2</div>
       <div className="split">
         <div>
-          <h2>Underdogs are liked. Institutions are blamed.</h2>
+          <h2>Underdogs get warmer comments. Institutions get the blame.</h2>
           <p>{most.target} draws the most attention ({fmtInt(most.n)} mentions). The warmest tone goes to midfield drivers; the stewards and the top teams take
             the criticism. Scores are net sentiment (−100 to +100) from the model's labels, so compare drivers, not levels.</p>
           {dnf && <p className="small muted">After a retirement, tone toward the driver {dnf.estimate < 0 ? "drops" : "rises"} by {Math.abs(dnf.estimate * 100).toFixed(0)} points{placeboFails ? ", but a placebo test shows this tracks runs of bad form, so it is an association, not a clean causal effect" : ""}.</p>}

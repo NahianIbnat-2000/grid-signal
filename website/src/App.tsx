@@ -12,6 +12,7 @@ import Models from "./pages/Models";
 import Methods from "./pages/Methods";
 import About from "./pages/About";
 import FAQ from "./pages/FAQ";
+import StatusPage from "./pages/StatusPage";
 
 export const REPO = "https://github.com/NahianIbnat-2000/grid-signal";
 
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="/methods" element={<Methods data={data} />} />
             <Route path="/about" element={<About />} />
             <Route path="/faq" element={<FAQ data={data} />} />
+            <Route path="/status" element={<StatusPage data={data} />} />
             <Route path="*" element={<div className="wrap page"><h1>Not found</h1><Link to="/">Back to GRID SIGNAL</Link></div>} />
           </Routes>
         )}
@@ -67,7 +69,7 @@ export default function App() {
           </div>
           <div>
             <h4>Explore</h4>
-            <ul>{NAV.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}<li><Link to="/about">About</Link></li></ul>
+            <ul>{NAV.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}<li><Link to="/status">Status &amp; coverage</Link></li><li><Link to="/about">About</Link></li></ul>
           </div>
           <div>
             <h4>Provenance</h4>

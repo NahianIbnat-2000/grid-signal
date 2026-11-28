@@ -1,6 +1,9 @@
 # GRID SIGNAL: Phase 1 Data Feasibility Report
 
-Status: draft, written 2026-11-23. No comment data has been collected yet.
+> **Historical document.** Written 2026-11-23, before collection. Collection has since run
+> (183,423 comments, November 2026). Current status: [`research_status.md`](research_status.md).
+
+Status when written: draft, 2026-11-23. No comment data had been collected yet.
 Every policy point below links to the source page it came from. Re-check them
 before collection starts, because YouTube changed these rules as recently as June 2026.
 

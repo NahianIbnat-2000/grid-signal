@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:43:45.475625+00:00",
+  "generated_at": "2026-11-28T18:05:16.979576+00:00",
   "model": "roberta_twitter",
   "correction": "adjusted classify-and-count, error rates per video type from 916 labels (dev+test), weighted to population",
   "gold_labels_by": [

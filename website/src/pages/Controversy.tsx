@@ -47,10 +47,12 @@ export default function Controversy({ data }: { data: AllData }) {
           <SignalCard title="Attention" value="Volume" context="Comments on the race's four core videos. Mostly audience size." />
           <SignalCard title="Negativity" value="▼ share" context="Corrected share of negative comments." />
           <SignalCard title="Positivity" value="▲ share" context="Corrected share of positive comments." />
-          <SignalCard title="Disagreement" value="0 → 1" context="0 = everyone agrees; 1 = an even positive/negative split." />
+          <SignalCard title="Disagreement" value="0 → 1" context="How mixed the sentiment is: 0 = all one way; 1 = an even positive/negative split. Not stance." />
         </div>
         <div className="eq" aria-label="disagreement formula">disagreement = p<sub>pos</sub> + p<sub>neg</sub> − (p<sub>pos</sub> − p<sub>neg</sub>)²
           <span className="muted" style={{ marginLeft: 16 }}>variance of a −1 / 0 / +1 score</span></div>
+        <p className="small muted" style={{ marginTop: 8 }}>"Disagreement" here is a sentiment-mix score (bipolarity). It shows that positive and negative comments
+          sit side by side, not that commenters argue with each other or split into camps; it is not a validated polarization index.</p>
         <Evidence title="Validation of the disagreement measure" items={[
           ["All negative", "0.00: unanimous criticism is not disagreement"], ["50/50 split", "1.00"], ["80% negative, 20% neutral", "0.16"],
           ["Uncertainty", "1,000 bootstrap draws (labelled set + each video's comments); error rates per video type"],

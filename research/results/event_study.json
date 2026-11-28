@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T15:54:51.091401+00:00",
+  "generated_at": "2026-11-28T18:07:11.601477+00:00",
   "method": "comment",
-  "design": "Event studies: do race outcomes move how commenters talk about a driver?\n\n  python -m analysis.events.event_study\n\nNeeds: target_analysis (models.infer_targets), results_2025.csv\n(pipelines.events 2025 --results).\n\nOutcome per driver d, weekend w, stage s:\n  net_{dws}   mean of (p_pos - p_neg) over the (comment, d) pairs in that cell,\n              using the target-aware model's probabilities\n  share_{dws} pairs naming d per 1,000 comments in that stage (attention)\n\nDesign 1, within-weekend difference-in-differences (main result).\n  Every weekend has a BEFORE stage (qualifying videos, published before the\n  race) and an AFTER stage (race videos). For each driver-weekend:\n      Delta_{dw} = y_{dw,after} - y_{dw,before}\n      Delta_{dw} = a_w + g_d + b * Event_{dw} + e_{dw}\n  a_w (weekend fixed effects) absorbs the shift every driver gets from\n  qualifying to race videos; g_d (driver fixed effects) absorbs each driver's\n  usual qualifying-to-race change. b compares a driver's change on event\n  weekends with the same driver's change on other weekends, net of what\n  other drivers experienced that weekend.\n  Events: DNF, win, podium, positions gained (per 5 places).\n  Identifying assumption: without the event, the treated driver's sentiment\n  would have changed from qualifying to race like the other drivers'.\n  Placebo: the NEXT weekend's DNF/win assigned to this weekend (controlling\n  for this weekend's) should have no effect: it has not happened yet.\n  Robustness: the same model without driver fixed effects.\n\nDesign 2, event time across rounds (DNF only, descriptive persistence).\n  Stacked design (Cengiz et al. 2019): for each DNF at round r0, a stack of\n  rounds r0-2..r0+2 with the DNF driver and clean controls (drivers with no\n  DNF in that window). Regress the race-level net sentiment on event-time x\n  treated dummies with stack-driver and stack-round fixed effects; k = -1 is\n  the reference.\n\nWeights: driver-weekend cells are weighted by the harmonic mean of the two\nstage mention counts; cells with < 5 mentions in either stage are dropped.\nInference: cluster bootstrap over weekends (design 1) / over drivers\n(design 2), 999 draws, percentile 95% intervals.\n\nCaveat: model errors in the outcome add noise; if they do not depend on the\nevent, estimates are attenuated toward zero rather than biased away from it.\nSeveral events and outcomes are tested: read single intervals that barely\nexclude zero with care.\n",
+  "design": "Event studies: do race outcomes move how commenters talk about a driver?\n\n  python -m analysis.events.event_study\n\nNeeds: target_analysis (models.infer_targets), results_2025.csv\n(pipelines.events 2025 --results).\n\nOutcome per driver d, weekend w, stage s:\n  net_{dws}   mean of (p_pos - p_neg) over the (comment, d) pairs in that cell,\n              using the target-aware model's probabilities\n  share_{dws} pairs naming d per 1,000 comments in that stage (attention)\n\nDesign 1, within-weekend difference-in-differences (main result).\n  Every weekend has a BEFORE stage (comments on qualifying videos posted\n  before the race started) and an AFTER stage (comments on race videos\n  posted within 7 days of the race). Comments were collected long after the\n  season, so the time filter matters: many qualifying-video comments were\n  written after the race. For each driver-weekend:\n      Delta_{dw} = y_{dw,after} - y_{dw,before}\n      Delta_{dw} = a_w + g_d + b * Event_{dw} + e_{dw}\n  a_w (weekend fixed effects) absorbs the shift every driver gets from\n  qualifying to race videos; g_d (driver fixed effects) absorbs each driver's\n  usual qualifying-to-race change. b compares a driver's change on event\n  weekends with the same driver's change on other weekends, net of what\n  other drivers experienced that weekend.\n  Events: DNF, win, podium, positions gained (per 5 places).\n  Identifying assumption: without the event, the treated driver's sentiment\n  would have changed from qualifying to race like the other drivers'.\n  Placebo: the NEXT weekend's DNF/win assigned to this weekend (controlling\n  for this weekend's) should have no effect: it has not happened yet.\n  Robustness: the same model without driver fixed effects.\n\nDesign 2, event time across rounds (DNF only, descriptive persistence).\n  Stacked design (Cengiz et al. 2019): for each DNF at round r0, a stack of\n  rounds r0-2..r0+2 with the DNF driver and clean controls (drivers with no\n  DNF in that window). Regress the race-level net sentiment on event-time x\n  treated dummies with stack-driver and stack-round fixed effects; k = -1 is\n  the reference.\n\nWeights: driver-weekend cells are weighted by the harmonic mean of the two\nstage mention counts; cells with < 5 mentions in either stage are dropped.\nInference: cluster bootstrap over weekends (design 1) / over drivers\n(design 2), 999 draws, percentile 95% intervals.\n\nCaveat: model errors in the outcome add noise; if they do not depend on the\nevent, estimates are attenuated toward zero rather than biased away from it.\nSeveral events and outcomes are tested: read single intervals that barely\nexclude zero with care.\n",
   "min_mentions_per_stage": 5,
   "results_source": "Race results: Jolpica-F1, CC BY-NC-SA 4.0",
   "note": "Aggregates only. Effects are on comments under official F1 videos, not on all fans.",
@@ -9,68 +9,68 @@
     "net|dnf": {
       "outcome": "net",
       "event": "dnf",
-      "estimate": -0.20868874507012378,
+      "estimate": -0.21073244866721766,
       "ci95": [
-        -0.2990694096315079,
-        -0.12252068871512982
+        -0.30547049124634845,
+        -0.12168029079396048
       ],
       "share_draws_positive": 0.0,
       "draws": 999,
-      "n_driver_weekends": 445,
-      "n_treated": 49,
+      "n_driver_weekends": 435,
+      "n_treated": 48,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": -0.24059546563441878,
-      "mean_change_others": -0.07438835271540384
+      "mean_change_treated": -0.2445976029793758,
+      "mean_change_others": -0.07518309815981053
     },
     "net|win": {
       "outcome": "net",
       "event": "win",
-      "estimate": 0.10475263152055601,
+      "estimate": 0.10816104382868444,
       "ci95": [
-        -0.009020568139274023,
-        0.2248303863472984
+        -0.006475942013729626,
+        0.22942498467192324
       ],
-      "share_draws_positive": 0.963963963963964,
+      "share_draws_positive": 0.96996996996997,
       "draws": 999,
-      "n_driver_weekends": 445,
+      "n_driver_weekends": 435,
       "n_treated": 24,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": -0.05954778015640947,
-      "mean_change_others": -0.09172872834623369
+      "mean_change_treated": -0.05756726873117305,
+      "mean_change_others": -0.09335692829410333
     },
     "net|podium": {
       "outcome": "net",
       "event": "podium",
-      "estimate": 0.10544758645435522,
+      "estimate": 0.10535306339841334,
       "ci95": [
-        -0.009435481466894245,
-        0.20615319262346626
+        -0.008552564890855896,
+        0.20608852289076734
       ],
-      "share_draws_positive": 0.965965965965966,
+      "share_draws_positive": 0.9669669669669669,
       "draws": 999,
-      "n_driver_weekends": 445,
+      "n_driver_weekends": 435,
       "n_treated": 72,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": -0.07576630750766579,
-      "mean_change_others": -0.09206656058159757
+      "mean_change_treated": -0.07566109269774966,
+      "mean_change_others": -0.09369716219910187
     },
     "net|gained5": {
       "outcome": "net",
       "event": "gained5",
-      "estimate": 0.23067384005690886,
+      "estimate": 0.23190646293166473,
       "ci95": [
-        0.19032489923968124,
-        0.2889589201472923
+        0.19076299305418193,
+        0.2914551965374723
       ],
       "share_draws_positive": 1.0,
       "draws": 999,
-      "n_driver_weekends": 387,
+      "n_driver_weekends": 379,
       "n_treated": null,
       "weekends": 24,
       "driver_fe": true,
@@ -80,15 +80,15 @@
       "outcome": "net",
       "event": "next_dnf",
       "placebo": true,
-      "estimate": -0.23449569101515272,
+      "estimate": -0.24048588729493162,
       "ci95": [
-        -0.37900941097987967,
-        -0.06728450435112819
+        -0.388495599865426,
+        -0.07075008312190477
       ],
       "share_draws_positive": 0.0,
       "draws": 999,
-      "n_driver_weekends": 425,
-      "n_treated": 44,
+      "n_driver_weekends": 415,
+      "n_treated": 41,
       "weekends": 23,
       "driver_fe": true,
       "controls": [
@@ -99,14 +99,14 @@
       "outcome": "net",
       "event": "next_win",
       "placebo": true,
-      "estimate": 0.1102602919131461,
+      "estimate": 0.11290109646606071,
       "ci95": [
-        -0.03471077787411475,
-        0.24280607947481858
+        -0.03342146048378277,
+        0.24498936252944095
       ],
-      "share_draws_positive": 0.9129129129129129,
+      "share_draws_positive": 0.9169169169169169,
       "draws": 999,
-      "n_driver_weekends": 425,
+      "n_driver_weekends": 415,
       "n_treated": 23,
       "weekends": 23,
       "driver_fe": true,
@@ -117,68 +117,68 @@
     "share|dnf": {
       "outcome": "share",
       "event": "dnf",
-      "estimate": 34.74180229673964,
+      "estimate": 35.16326158418312,
       "ci95": [
-        0.08821178478671965,
-        69.29169269308746
+        0.05261196874636058,
+        71.32661819881612
       ],
       "share_draws_positive": 0.974974974974975,
       "draws": 999,
-      "n_driver_weekends": 445,
-      "n_treated": 49,
+      "n_driver_weekends": 435,
+      "n_treated": 48,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": 16.065289052694986,
-      "mean_change_others": -18.143333610462488
+      "mean_change_treated": 14.470129685288708,
+      "mean_change_others": -18.28139267834658
     },
     "share|win": {
       "outcome": "share",
       "event": "win",
-      "estimate": -60.08509157289906,
+      "estimate": -59.76718530613262,
       "ci95": [
-        -124.40733771294644,
-        14.17962747448065
+        -124.9778044988628,
+        14.759845816435293
       ],
-      "share_draws_positive": 0.06306306306306306,
+      "share_draws_positive": 0.06506506506506507,
       "draws": 999,
-      "n_driver_weekends": 445,
+      "n_driver_weekends": 435,
       "n_treated": 24,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": -50.77932890435181,
-      "mean_change_others": -7.259855331709853
+      "mean_change_treated": -50.145055202763665,
+      "mean_change_others": -7.689350261283413
     },
     "share|podium": {
       "outcome": "share",
       "event": "podium",
-      "estimate": -4.8983537030637025,
+      "estimate": -4.093693549556556,
       "ci95": [
-        -60.901236896541256,
-        51.51520421635221
+        -59.811429859555794,
+        52.34141955299562
       ],
-      "share_draws_positive": 0.4364364364364364,
+      "share_draws_positive": 0.45645645645645644,
       "draws": 999,
-      "n_driver_weekends": 445,
+      "n_driver_weekends": 435,
       "n_treated": 72,
       "weekends": 24,
       "driver_fe": true,
       "controls": [],
-      "mean_change_treated": -9.26372611145428,
-      "mean_change_others": -20.530730968097235
+      "mean_change_treated": -8.47278115805026,
+      "mean_change_others": -21.570204247971894
     },
     "share|gained5": {
       "outcome": "share",
       "event": "gained5",
-      "estimate": -10.896603747062851,
+      "estimate": -11.077660204215137,
       "ci95": [
-        -46.186095409176076,
-        13.538388164476832
+        -46.90193613331998,
+        13.398882234599215
       ],
-      "share_draws_positive": 0.1971971971971972,
+      "share_draws_positive": 0.19519519519519518,
       "draws": 999,
-      "n_driver_weekends": 387,
+      "n_driver_weekends": 379,
       "n_treated": null,
       "weekends": 24,
       "driver_fe": true,
@@ -188,15 +188,15 @@
       "outcome": "share",
       "event": "next_dnf",
       "placebo": true,
-      "estimate": -7.739068140219845,
+      "estimate": -7.809498872675145,
       "ci95": [
-        -49.967695054937046,
-        46.891946249102176
+        -51.292736591912714,
+        48.533165398669176
       ],
-      "share_draws_positive": 0.4134134134134134,
+      "share_draws_positive": 0.41541541541541543,
       "draws": 999,
-      "n_driver_weekends": 425,
-      "n_treated": 44,
+      "n_driver_weekends": 415,
+      "n_treated": 41,
       "weekends": 23,
       "driver_fe": true,
       "controls": [
@@ -207,14 +207,14 @@
       "outcome": "share",
       "event": "next_win",
       "placebo": true,
-      "estimate": 28.49507873569539,
+      "estimate": 28.97763150166187,
       "ci95": [
-        -32.85179368657421,
-        96.35430863487643
+        -33.21488448786614,
+        98.11421578388362
       ],
-      "share_draws_positive": 0.7807807807807807,
+      "share_draws_positive": 0.7837837837837838,
       "draws": 999,
-      "n_driver_weekends": 425,
+      "n_driver_weekends": 415,
       "n_treated": 23,
       "weekends": 23,
       "driver_fe": true,
@@ -228,34 +228,34 @@
       "outcome": "net",
       "event": "dnf",
       "placebo": false,
-      "estimate": -0.1984816567202617,
+      "estimate": -0.2011231440640731,
       "ci95": [
-        -0.2713738780054886,
-        -0.12547474876438727
+        -0.27926040788547957,
+        -0.12483914533328883
       ],
       "share_draws_positive": 0.0,
       "draws": 999,
-      "n_driver_weekends": 445,
-      "n_treated": 49,
+      "n_driver_weekends": 435,
+      "n_treated": 48,
       "weekends": 24,
       "driver_fe": false,
       "controls": [],
-      "mean_change_treated": -0.24059546563441878,
-      "mean_change_others": -0.07438835271540384
+      "mean_change_treated": -0.2445976029793758,
+      "mean_change_others": -0.07518309815981053
     },
     "net|next_dnf|no_driver_fe": {
       "outcome": "net",
       "event": "next_dnf",
       "placebo": true,
-      "estimate": -0.19256741669858587,
+      "estimate": -0.19907612583881473,
       "ci95": [
-        -0.3237219626903155,
-        -0.053845915130995514
+        -0.33226028322949425,
+        -0.060068081225182215
       ],
       "share_draws_positive": 0.001001001001001001,
       "draws": 999,
-      "n_driver_weekends": 425,
-      "n_treated": 44,
+      "n_driver_weekends": 415,
+      "n_treated": 41,
       "weekends": 23,
       "driver_fe": false,
       "controls": [
@@ -318,5 +318,12 @@
         "draws": 999
       }
     ]
-  }
+  },
+  "timing": {
+    "qualifying_video_comments": 67613,
+    "share_posted_before_race": 0.9645038675994262,
+    "race_video_comments": 101922,
+    "share_posted_within_7_days": 0.9621475245776182
+  },
+  "stage_rule": "before = qualifying-video comments posted before race start; after = race-video comments posted within 7 days of race start"
 }

@@ -11,8 +11,11 @@ Outcome per driver d, weekend w, stage s:
   share_{dws} pairs naming d per 1,000 comments in that stage (attention)
 
 Design 1, within-weekend difference-in-differences (main result).
-  Every weekend has a BEFORE stage (qualifying videos, published before the
-  race) and an AFTER stage (race videos). For each driver-weekend:
+  Every weekend has a BEFORE stage (comments on qualifying videos posted
+  before the race started) and an AFTER stage (comments on race videos
+  posted within 7 days of the race). Comments were collected long after the
+  season, so the time filter matters: many qualifying-video comments were
+  written after the race. For each driver-weekend:
       Delta_{dw} = y_{dw,after} - y_{dw,before}
       Delta_{dw} = a_w + g_d + b * Event_{dw} + e_{dw}
   a_w (weekend fixed effects) absorbs the shift every driver gets from
@@ -97,12 +100,55 @@ def summarise(point: float, draws: np.ndarray) -> dict:
 
 
 # ------------------------------------------------------------------ data
+AFTER_WINDOW = pd.Timedelta(days=7)
+
+
+def assign_stage(df: pd.DataFrame) -> pd.Series:
+    """Stage of each comment. With timestamps (published_at, race_start_utc):
+         before = comment on a qualifying video, posted BEFORE the race started
+         after  = comment on a race video, posted within 7 days after the race started
+         else   = None (dropped)
+    Comments are fetched long after the season, so a qualifying video also holds
+    comments written after the race; counting those as "before" would mix the
+    outcome into the baseline. Without timestamps, falls back to video type only."""
+    st = df["video_type"].map(STAGE)
+    if "published_at" not in df or "race_start_utc" not in df:
+        return st
+    t = pd.to_datetime(df["published_at"], utc=True)
+    r0 = pd.to_datetime(df["race_start_utc"], utc=True)
+    before = (st == "before") & (t < r0)
+    after = (st == "after") & (t >= r0) & (t < r0 + AFTER_WINDOW)
+    out = pd.Series(None, index=df.index, dtype=object)
+    out[before] = "before"
+    out[after] = "after"
+    return out
+
+
+def timing_diagnostics(comments: pd.DataFrame) -> dict | None:
+    """How much of each stage's video comments fall inside the stage's time window."""
+    if "published_at" not in comments or "race_start_utc" not in comments:
+        return None
+    c = comments[comments["video_type"].isin(STAGE)].copy()
+    t = pd.to_datetime(c["published_at"], utc=True)
+    r0 = pd.to_datetime(c["race_start_utc"], utc=True)
+    q = c["video_type"].map(STAGE) == "before"
+    return {"qualifying_video_comments": int(q.sum()),
+            "share_posted_before_race": float((t[q] < r0[q]).mean()),
+            "race_video_comments": int((~q).sum()),
+            "share_posted_within_7_days": float(((t[~q] >= r0[~q]) & (t[~q] < r0[~q] + AFTER_WINDOW)).mean())}
+
+
 def stage_panel(pairs: pd.DataFrame, comments: pd.DataFrame) -> pd.DataFrame:
-    """pairs: target, gp_key, video_type, p_neg, p_pos. comments: gp_key, video_type (one row per comment)."""
-    p = pairs[pairs["video_type"].isin(STAGE)].assign(stage=lambda d: d["video_type"].map(STAGE))
+    """pairs: target, gp_key, video_type, p_neg, p_pos [+ published_at, race_start_utc].
+    comments: gp_key, video_type [+ published_at, race_start_utc], one row per comment."""
+    p = pairs[pairs["video_type"].isin(STAGE)].copy()
+    p["stage"] = assign_stage(p)
+    p = p[p["stage"].notna()]
     p = p.assign(net=p["p_pos"] - p["p_neg"])
     cell = p.groupby(["target", "gp_key", "stage"]).agg(n=("net", "size"), net=("net", "mean")).reset_index()
-    c = comments[comments["video_type"].isin(STAGE)].assign(stage=lambda d: d["video_type"].map(STAGE))
+    c = comments[comments["video_type"].isin(STAGE)].copy()
+    c["stage"] = assign_stage(c)
+    c = c[c["stage"].notna()]
     tot = c.groupby(["gp_key", "stage"]).size().rename("comments").reset_index()
     cell = cell.merge(tot, on=["gp_key", "stage"])
     cell["share"] = 1000 * cell["n"] / cell["comments"]
@@ -244,14 +290,24 @@ def main() -> None:
     ta = store.load("target_analysis")
     ta = ta[ta["method"] == method]
     src = store.load("sources")[["video_id", "video_type", "gp_key"]]
-    txt = store.load("texts")[["record_id", "video_id"]]
+    txt = store.load("texts")
+    txt = txt[[c for c in ("record_id", "video_id", "published_at") if c in txt]]
+    cal_csv = Path("data/processed/calendar_2025.csv")
+    if cal_csv.exists():
+        src = src.merge(pd.read_csv(cal_csv)[["gp_key", "race_start_utc"]], on="gp_key", how="left")
+    else:
+        print("WARNING: no calendar file; stages fall back to video type only (run `python -m pipelines.events 2025`)")
     pairs = ta.merge(txt, on="record_id").merge(src, on="video_id")
     comments = txt.merge(src, on="video_id")
     res_csv = Path("data/processed/results_2025.csv")
     if not res_csv.exists():
         raise SystemExit("run `python -m pipelines.events 2025 --results` first")
     results = pd.read_csv(res_csv)
+    timing = timing_diagnostics(comments)
     est = run(pairs, comments, results, reps=a.reps)
+    est["timing"] = timing
+    est["stage_rule"] = ("before = qualifying-video comments posted before race start; "
+                         "after = race-video comments posted within 7 days of race start")
     payload = {"generated_at": utcnow().isoformat(), "method": method,
                "design": __doc__, "min_mentions_per_stage": MIN_STAGE,
                "results_source": "Race results: Jolpica-F1, CC BY-NC-SA 4.0",
@@ -259,6 +315,9 @@ def main() -> None:
                **est}
     out = RESULTS / "event_study.json"
     out.write_text(json.dumps(payload, indent=2))
+    if timing:
+        print(f"timing: {timing['share_posted_before_race']:.0%} of qualifying-video comments were posted before the race; "
+              f"{timing['share_posted_within_7_days']:.0%} of race-video comments within 7 days of it")
     print("Within-weekend DiD (change from qualifying to race videos, treated vs other drivers):")
     for k, r in est["within_weekend"].items():
         lo, hi = r["ci95"]

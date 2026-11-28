@@ -3,7 +3,7 @@
 import { copyFileSync, mkdirSync, existsSync, readFileSync, rmSync } from "node:fs";
 const required = ["sentiment_by_race", "controversy_by_race", "topics", "baselines_test", "baselines_dev"];
 // Optional: pages show "Data pending" until these exist.
-const optional = ["drivers_by_race", "event_study", "targets_dev", "targets_test"];
+const optional = ["drivers_by_race", "event_study", "targets_dev", "targets_test", "coverage"];
 mkdirSync("public/data", { recursive: true });
 let n = 0;
 for (const f of [...required, ...optional]) {

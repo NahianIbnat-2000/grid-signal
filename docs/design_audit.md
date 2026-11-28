@@ -1,3 +1,5 @@
+> Design change log. Items marked "pending" below reflect the state at the time of each update; current status is in [`research_status.md`](research_status.md).
+
 # GRID SIGNAL · The Signal Room redesign: audit & change log
 
 ## Phase 1 · Audit (before changes)

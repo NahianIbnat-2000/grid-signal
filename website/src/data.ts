@@ -156,6 +156,8 @@ export interface EventStudyFile {
   generated_at: string; method: string; min_mentions_per_stage: number; results_source: string; note: string;
   within_weekend: Record<string, WithinWeekend>;
   robustness_no_driver_fe?: Record<string, WithinWeekend>;
+  stage_rule?: string;
+  timing?: null | { qualifying_video_comments: number; share_posted_before_race: number; race_video_comments: number; share_posted_within_7_days: number };
   event_time_dnf: null | { window: number; stacks: number; rows: number; coefficients: (Estimate & { k: number; reference?: boolean })[] };
 }
 export interface TargetMethod {
@@ -172,6 +174,7 @@ export interface TargetsFile {
 }
 export interface OptionalData {
   drivers: DriversFile | null; events: EventStudyFile | null; targetsDev: TargetsFile | null; targetsTest: TargetsFile | null;
+  coverage: CoverageFile | null;
 }
 
 let optCache: Promise<OptionalData> | null = null;
@@ -181,8 +184,8 @@ function loadOptional(): Promise<OptionalData> {
     if (!r.ok) return null;
     try { return await r.json(); } catch { return null; }
   }).catch(() => null);
-  optCache ??= Promise.all([get("drivers_by_race"), get("event_study"), get("targets_dev"), get("targets_test")])
-    .then(([drivers, events, targetsDev, targetsTest]) => ({ drivers, events, targetsDev, targetsTest }));
+  optCache ??= Promise.all([get("drivers_by_race"), get("event_study"), get("targets_dev"), get("targets_test"), get("coverage")])
+    .then(([drivers, events, targetsDev, targetsTest, coverage]) => ({ drivers, events, targetsDev, targetsTest, coverage }));
   return optCache;
 }
 export function useOptionalData(): OptionalData | undefined {
@@ -201,7 +204,7 @@ export const EVENT_LABEL: Record<string, string> = {
 
 /* ---------- the three research questions, used on Home, Research and FAQ ---------- */
 export const RQS = [
-  { id: "RQ1", short: "Season", q: "How do fans react across the 2025 season?",
+  { id: "RQ1", short: "Season", q: "How do F1 YouTube commenters react across the 2025 season?",
     parts: [["a", "Tone: how positive or negative are comments, race by race?", "/observatory", "Sentiment"],
             ["b", "Topics: what do fans talk about, and when?", "/narratives", "Narratives"],
             ["c", "Division: which races split fans, not just upset them?", "/controversy", "Controversy"]] as [string, string, string, string][] },
@@ -214,3 +217,30 @@ export const RQS = [
 /* data range padded outward to the nearest 0.05 (scatter axes follow the data, never clip it) */
 export const padDomain = (v: number[]): [number, number] =>
   [Math.floor((Math.min(...v) - 0.02) * 20) / 20, Math.ceil((Math.max(...v) + 0.02) * 20) / 20];
+
+/* ---------- research status (mirrors docs/research_status.md) ---------- */
+export type StatusLevel = "implemented" | "experimental" | "pending" | "unavailable";
+export const RESEARCH_STATUS: { part: string; level: StatusLevel; label: string; note: string; to?: string }[] = [
+  { part: "Comment collection (YouTube Data API)", level: "implemented", label: "Run", note: "108 videos, one channel, one season, collected November 2026", to: "/status" },
+  { part: "Evaluation labels", level: "implemented", label: "Not independently validated", note: "984 comments, AI-assisted annotation following a published guide; no human check" },
+  { part: "Model comparison (6 models)", level: "implemented", label: "Not independently validated", note: "One logged test run on 18 held-out races", to: "/models" },
+  { part: "Corrected race-level shares", level: "implemented", label: "Not independently validated", note: "Per-video-type error rates; 7 of 108 videos hit a boundary", to: "/observatory" },
+  { part: "Disagreement (sentiment mix)", level: "implemented", label: "Not independently validated", note: "Measures mixed sentiment, not stance or polarization into camps", to: "/controversy" },
+  { part: "Topics", level: "experimental", label: "Experimental", note: "Labels proposed by AI, approved by the author; two-thirds of comments fit no topic", to: "/narratives" },
+  { part: "Driver-level sentiment", level: "experimental", label: "Experimental", note: "Target-aware methods did not beat the baseline; shares uncorrected", to: "/drivers" },
+  { part: "Event study (DNF, win, places gained)", level: "experimental", label: "Experimental", note: "Placebo failed: associational only. Re-run with comment-time stages; result unchanged", to: "/drivers" },
+  { part: "Derived-metric storage permission", level: "pending", label: "Pending confirmation", note: "YouTube amendment submitted; results are re-computed after every 30-day refresh until confirmed" },
+  { part: "Media framing", level: "unavailable", label: "Unavailable", note: "Needs article text that outlets' terms do not allow collecting" },
+  { part: "Stance detection", level: "unavailable", label: "Unavailable", note: "No stance labels or reply threads" },
+];
+
+export interface CoverageRow {
+  gp_key: string; video_type: string; comments: number; uploaded: string; round?: number;
+  share_within_7_days: number; share_within_30_days: number; median_lag_days: number; share_after_race_start?: number;
+}
+export interface CoverageFile {
+  generated_at: string; collected_between: [string, string] | null; comments_total: number; videos: number; note: string;
+  by_video_type: { video_type: string; videos: number; comments: number; median_per_video: number }[]; rows: CoverageRow[];
+}
+
+export const CITATION = "Ibnat, N. (2026). GRID SIGNAL: Fan sentiment, disagreement and driver storylines in Formula 1 YouTube comments, 2025 season [Research website and code]. https://nahianibnat-2000.github.io/grid-signal/";

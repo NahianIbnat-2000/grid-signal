@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { REPO } from "../App";
-import { fmtInt, lastUpdated, raceName, RQS, totalComments, useOptionalData, type AllData } from "../data";
+import { CITATION, fmtInt, lastUpdated, raceName, RQS, totalComments, useOptionalData, type AllData } from "../data";
 
 type QA = [string, ReactNode];
 
@@ -62,7 +62,8 @@ export default function FAQ({ data }: { data: AllData }) {
         driver mentions are missed, mostly comments that only say “he”.</p>],
       ["Is the DNF finding causal?", <p>Not cleanly. The method compares how a driver's tone changes from qualifying videos to race videos on weekends with and
         without the event. A placebo test, using the <em>next</em> race's DNF, should show nothing but shows a similar drop. So the result reflects runs of bad
-        form, not one retirement on its own.</p>],
+        form, not one retirement on its own. The analysis also filters comments by the time they were written, so post-race comments on qualifying videos
+        do not count as "before"; this changed almost nothing, because 96% were written before the race.</p>],
     ] },
     { id: "reading", title: "Reading the charts", items: [
       ["What do the bands and lines around points mean?", <p>95% intervals: the range the true value plausibly lies in, given the sample and the model's
@@ -71,8 +72,27 @@ export default function FAQ({ data }: { data: AllData }) {
       ["What does \"Not available yet\" mean?", <p>That control or chart needs data the project does not have. The site never fills a gap with made-up values.</p>],
       ["Can I see the numbers behind a chart?", <p>Most charts have a “Show as table” option. Every published result file is in the <a href={REPO}>repository</a>.</p>],
     ] },
+    { id: "glossary", title: "Glossary", items: [
+      ["Macro-F1", <p>A model accuracy score from 0 to 1 that weights the three classes (positive, neutral, negative) equally, so a model cannot score well by
+        only getting the most common class right.</p>],
+      ["Sentiment prevalence", <p>The share of comments in a group that are positive, neutral or negative. GRID SIGNAL reports it corrected for model error where
+        it can.</p>],
+      ["Target-aware sentiment", <p>Sentiment toward one named driver or team, not the comment as a whole. "Max was great, Lando was a mess" is positive for one
+        and negative for the other.</p>],
+      ["Difference-in-differences", <p>Compares the change over time for a group that had an event with the change for a group that did not, so shifts that hit
+        everyone cancel out.</p>],
+      ["Confidence interval", <p>A range that shows how uncertain an estimate is. Here, 95% intervals come from re-running the analysis on resampled data
+        (a bootstrap).</p>],
+      ["Topic modelling", <p>An algorithm (here NMF) that groups comments by the words they share. Topic names are human-readable labels added afterwards.</p>],
+      ["Polarization / disagreement", <p>On this site, disagreement means positive and negative comments are both common. It is a sentiment mix, not evidence
+        that people split into opposing camps.</p>],
+      ["Calibration", <p>Whether a model's confidence matches how often it is right. A well-calibrated model that says 80% is right about 80% of the time.</p>],
+    ] },
     { id: "project", title: "About the project", items: [
       ["Who made it?", <p>Nahian Ibnat. See <Link to="/about">About</Link>.</p>],
+      ["How far can I trust each result?", <p>See <Link to="/status">Status &amp; coverage</Link>: every component is marked run, experimental, pending or
+        unavailable, with what limits it, plus how the sample is spread across races and formats.</p>],
+      ["How do I cite it?", <p className="mono small">{CITATION}</p>],
       ["Is it affiliated with Formula 1?", <p>No. It is independent and not endorsed by Formula 1, the FIA, any team, YouTube or Google.</p>],
       ["What is not covered?", <p>How the media frames F1 compared with fans. That needs article text, and most outlets' terms do not allow collecting it.</p>],
       ["Can I reproduce it?", <p>Yes, with your own YouTube API key. Code, sampling rules, the annotation guide and step-by-step commands are in the

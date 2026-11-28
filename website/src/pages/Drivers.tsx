@@ -4,7 +4,7 @@ import { ChartFrame, DotCI } from "../components/charts";
 import { Storyline } from "../components/Storyline";
 import { Evidence, PageHead, SignalCard, Status } from "../components/ui";
 import {
-  EVENT_LABEL, fmtInt, racesInOrder, TARGET_METHOD_LABEL, useOptionalData,
+  EVENT_LABEL, fmtInt, pct, racesInOrder, TARGET_METHOD_LABEL, useOptionalData,
   type AllData, type DriversFile, type EventStudyFile, type TargetsFile, type WithinWeekend,
 } from "../data";
 
@@ -206,6 +206,12 @@ function EventStudy({ ev }: { ev: EventStudyFile }) {
         same weekend. Driver fixed effects remove each driver's usual before-to-after change, so β compares a driver's event weekends with the same driver's other weekends.</p>
       <div className="eq" aria-label="estimating equation">Δy<sub>d,w</sub> = α<sub>w</sub> + γ<sub>d</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub>
         <span className="muted" style={{ marginLeft: 16 }}>Δy = after − before; α<sub>w</sub> = weekend, γ<sub>d</sub> = driver effect</span></div>
+      {ev.timing
+        ? <p className="small muted">Stages use comment time: {pct(ev.timing.share_posted_before_race)} of qualifying-video comments were written before the race
+            and count as "before"; {pct(ev.timing.share_posted_within_7_days)} of race-video comments were written within 7 days and count as "after".</p>
+        : <p className="note"><strong>Being re-run.</strong> These estimates assign stages by video type only. Comments were collected long after the season, so
+            qualifying videos also hold comments written after the race. A comment-time filter has been added; the numbers below will be replaced when the
+            analysis is re-run.</p>}
       <ul>{say(dnf, "After a DNF")}{say(win, "After a win")}</ul>
       {placeboFails.length > 0 && <p className="note"><strong>Warning:</strong> a placebo test is not zero ({placeboFails.map((r) => EVENT_LABEL[r.event]).join(", ")}).
         Drivers who have the event may differ in ways the model does not capture, so treat the effects above as associations, not causal estimates.</p>}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T15:53:19.569690+00:00",
+  "generated_at": "2026-11-28T18:06:16.803190+00:00",
   "unit": "(comment, driver/team) pair; a comment naming two drivers counts once for each",
   "method": "comment",
   "correction": "none: model shares (classify and count); intervals = sampling uncertainty only",
