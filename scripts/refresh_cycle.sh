@@ -18,4 +18,5 @@ python -m analysis.topics.nmf_topics --k 15
 python -m analysis.drivers.storylines
 python -m analysis.events.event_study
 python -m analysis.coverage
+python -m analysis.manifest
 echo "Done. Now: git add . && git commit -m \"30-day refresh\" && git push"

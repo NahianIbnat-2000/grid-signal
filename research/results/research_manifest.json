@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-11-28T18:38:53.253417+00:00",
+  "dataset_version": "2025-season/collected-2026-11-25",
+  "scope": "Public top-level comments under official Formula 1 YouTube videos about the 2025 season",
+  "collected": {
+    "comments": 183423,
+    "unique_comment_ids": 183423,
+    "videos": 108,
+    "channels": 1,
+    "race_weekends": 24,
+    "videos_by_type": {
+      "race_reactions": 24,
+      "race_highlights": 24,
+      "qualifying_reactions": 24,
+      "qualifying_highlights": 24,
+      "sprint_reactions": 6,
+      "sprint_highlights": 6
+    },
+    "comments_written_between": [
+      "2025-03-15",
+      "2026-11-24"
+    ],
+    "videos_uploaded_between": [
+      "2025-03-15",
+      "2025-12-07"
+    ],
+    "last_collected": "2026-11-25"
+  },
+  "eligible": {
+    "text_held": 183423,
+    "repeated_texts": 17392,
+    "eligible": 183423
+  },
+  "deleted_at_refresh": 0,
+  "labelled": {
+    "comments": 984,
+    "by_split": {
+      "test": 792,
+      "dev": 192
+    },
+    "annotator": [
+      "ai:claude-opus-5-5"
+    ]
+  },
+  "inferred": {
+    "comments_by_model": {
+      "roberta_twitter": 183423
+    },
+    "coverage_of_eligible": 1.0,
+    "driver_pairs_by_method": {
+      "comment": 183209
+    },
+    "comments_naming_a_driver_or_team": 121699
+  },
+  "published": {
+    "comments_in_sentiment_results": 183423
+  },
+  "artifacts": {
+    "sentiment_by_race": {
+      "present": true,
+      "generated_at": "2026-11-28T18:05:16.979576+00:00",
+      "sha256_12": "9f2a0348ba01"
+    },
+    "controversy_by_race": {
+      "present": true,
+      "generated_at": "2026-11-28T18:05:43.417384+00:00",
+      "sha256_12": "735c73a05ace"
+    },
+    "topics": {
+      "present": true,
+      "generated_at": "2026-11-28T09:08:50.022896+00:00",
+      "sha256_12": "1532d6eda815"
+    },
+    "baselines_dev": {
+      "present": true,
+      "generated_at": "2026-11-27T13:05:25.227077+00:00",
+      "sha256_12": "8c9f9e60ed20"
+    },
+    "baselines_test": {
+      "present": true,
+      "generated_at": "2026-11-28T18:36:52.964216+00:00",
+      "sha256_12": "b1d1c8bcc38e"
+    },
+    "drivers_by_race": {
+      "present": true,
+      "generated_at": "2026-11-28T18:06:16.803190+00:00",
+      "sha256_12": "9098714ab34a"
+    },
+    "event_study": {
+      "present": true,
+      "generated_at": "2026-11-28T18:07:11.601477+00:00",
+      "sha256_12": "d4b850e9980e"
+    },
+    "targets_dev": {
+      "present": true,
+      "generated_at": "2026-11-28T10:18:57.013813+00:00",
+      "sha256_12": "dece70a870a4"
+    },
+    "targets_test": {
+      "present": true,
+      "generated_at": "2026-11-28T10:25:04.709839+00:00",
+      "sha256_12": "ba4ad6ddfa98"
+    },
+    "coverage": {
+      "present": true,
+      "generated_at": "2026-11-28T18:07:13.222823+00:00",
+      "sha256_12": "e5e86e514d33"
+    }
+  },
+  "note": "Counts only. No comment text, IDs, titles or author data."
+}

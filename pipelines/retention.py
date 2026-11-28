@@ -35,6 +35,19 @@ def purge(texts: pd.DataFrame, now: datetime | None = None) -> tuple[pd.DataFram
     return out, int(expired.sum())
 
 
+def purge_titles(sources: pd.DataFrame, now: datetime | None = None) -> tuple[pd.DataFrame, int]:
+    """Video titles are API data too (30-day rule). They are only needed when videos are
+    selected; video_type and gp_key keep what analysis needs. Clear titles older than 30 days."""
+    if sources.empty or "title" not in sources:
+        return sources, 0
+    now = now or utcnow()
+    old = pd.to_datetime(sources["collected_at"], utc=True) < now - timedelta(days=TEXT_RETENTION_DAYS)
+    expired = old & sources["title"].notna()
+    out = sources.copy()
+    out.loc[expired, "title"] = None
+    return out, int(expired.sum())
+
+
 def stale_ids(before: pd.DataFrame, after: pd.DataFrame, deleted: pd.DataFrame) -> set[str]:
     """Comments whose derived scores must be dropped: deleted ones, and ones whose
     text changed (edited on YouTube), so the next model run re-scores them."""
@@ -94,6 +107,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["purge", "refresh"])
     a = ap.parse_args()
+    src, n_titles = purge_titles(store.load("sources"))
+    if n_titles:
+        store.save("sources", src)
+        print({"cleared_video_titles": n_titles})
     if a.mode == "purge":
         df, n = purge(store.load("texts"))
         store.save("texts", df)

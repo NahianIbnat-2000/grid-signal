@@ -75,7 +75,8 @@ export default function Home({ data }: { data: AllData }) {
           </div>)}
         </div>
         <p className="small muted" style={{ marginTop: 12 }}>New here? The <Link to="/faq">FAQ</Link> explains the data, the methods and how to read every chart in plain words.
-          The <Link to="/monitor">Signal Monitor</Link> shows the whole season on one screen.</p>
+          The <Link to="/monitor">Signal Monitor</Link> shows the whole season on one screen, and <Link to="/inside">Inside the Signal</Link> walks through one
+          race weekend step by step.</p>
       </section>
 
       {/* ---------------- 01 THE CONVERSATION ---------------- */}

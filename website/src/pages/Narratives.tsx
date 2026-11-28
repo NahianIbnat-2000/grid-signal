@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChartFrame, Heatmap, Line } from "../components/charts";
-import { Evidence, Status } from "../components/ui";
+import { Evidence, PageEnd, Status } from "../components/ui";
 import { mean, pct, raceName, racesInOrder, TOPIC_DESC, VIDEO_LABEL, VIDEO_TYPES, type AllData } from "../data";
 
 function corr(a: number[], b: number[]) {
@@ -15,7 +16,11 @@ export default function Narratives({ data }: { data: AllData }) {
   const shown = T.topics.filter((t) => t.show);
   const hidden = T.topics.filter((t) => !t.show);
   const races = racesInOrder(data);
-  const [sel, setSel] = useState(shown.find((t) => t.kind === "theme")!.id);
+  // Shareable state: ?topic=<id>
+  const [sp, setSp] = useSearchParams();
+  const tParam = Number(sp.get("topic"));
+  const sel = shown.some((t) => t.id === tParam) && sp.get("topic") !== null ? tParam : shown.find((t) => t.kind === "theme")!.id;
+  const setSel = (id: number) => setSp((p) => { p.set("topic", String(id)); return p; }, { replace: true });
   const [kind, setKind] = useState<"all" | "theme" | "reaction">("all");
   const prev = useMemo(() => {
     const m = new Map<string, number>();
@@ -119,6 +124,14 @@ export default function Narratives({ data }: { data: AllData }) {
         </div>
         <Evidence items={[["Method", T.method], ["Stability", T.stability.method], ["Labels", T.labels_by], ["Unassigned", pct(T.unassigned_share)]]} />
       </section>
+
+      <PageEnd
+        finding={<>Two-thirds of comments are short reactions that fit no topic. The real themes (title race, penalties, boring races, rookies) are each a few
+          percent of comments and rise and fall with the season.</>}
+        limit="Topic names are labels added to word lists by AI and approved by the author, not verified summaries. Topic shares have no intervals."
+        next={[{ to: "/inside", label: "Inside the Signal", why: "topics at one race weekend" },
+               { to: "/monitor", label: "Signal Monitor", why: "a topic next to sentiment and volume" },
+               { to: "/methods", label: "Research", why: "how topics were fitted and checked" }]} />
     </div>
   );
 }

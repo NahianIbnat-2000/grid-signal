@@ -52,6 +52,34 @@ def timed(fn, texts) -> tuple[np.ndarray, float]:
     return out, (time.perf_counter() - t0) / max(len(texts), 1) * 1000  # ms per comment
 
 
+AGREE_PAIRS = [("roberta_twitter", "vader"), ("roberta_twitter", "tfidf_svm"), ("roberta_twitter", "distilbert_sst2")]
+AGREE_GROUPS = {"all": None, "sarcasm": ("sarcasm", "yes"), "mentions driver/team": ("has_entity", True),
+                "short (<8 words)": ("short", True), "annotator unsure": ("unsure", "yes")}
+
+
+def model_agreement(gold: pd.DataFrame, y: np.ndarray, preds: dict, min_n: int = 10) -> list[dict]:
+    """Where two models disagree on the same test comments, who is right? Aggregates only;
+    cells with fewer than min_n comments are suppressed."""
+    g = gold.assign(short=gold["text_len_words"] < 8)
+    rows = []
+    for a, b in AGREE_PAIRS:
+        if a not in preds or b not in preds:
+            continue
+        pa, pb = np.asarray(preds[a]), np.asarray(preds[b])
+        for name, cond in AGREE_GROUPS.items():
+            m = np.ones(len(g), bool) if cond is None else (g[cond[0]] == cond[1]).to_numpy()
+            if m.sum() < min_n:
+                continue
+            dis = m & (pa != pb)
+            r = {"a": a, "b": b, "group": name, "n": int(m.sum()), "disagree": int(dis.sum()),
+                 "disagree_share": float(dis.sum() / m.sum())}
+            if dis.sum() >= min_n:
+                r.update({"a_right": int((dis & (pa == y)).sum()), "b_right": int((dis & (pb == y)).sum()),
+                          "neither_right": int((dis & (pa != y) & (pb != y)).sum())})
+            rows.append(r)
+    return rows
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["dev", "test"], required=True)
@@ -127,7 +155,9 @@ def main() -> None:
     comparisons = {f"{n} - vader": paired_difference(y, preds[n], preds["vader"], clusters, reps=a.reps)
                    for n in preds if n != "vader"}
 
-    out = {"split": a.split, "generated_at": utcnow().isoformat(), "counts": counts,
+    agreement = model_agreement(gold, y, preds)
+
+    out = {"split": a.split, "generated_at": utcnow().isoformat(), "counts": counts, "agreement": agreement,
            "races": int(len(np.unique(clusters))), "bootstrap": f"cluster by race, {a.reps} reps",
            "note": "Sentiment estimated by GRID SIGNAL models; not YouTube data.",
            "gold_labels_by": counts["annotator"],

@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChartFrame, DistBar, DotCI, Scatter, SentimentLegend } from "../components/charts";
-import { Evidence, PageHead, SignalCard, Status } from "../components/ui";
-import { padDomain, fmtInt, mean, pct, raceName, VIDEO_TYPES, type AllData, type ControversyRow } from "../data";
+import { CsvButton, Evidence, PageEnd, PageHead, SignalCard, Status } from "../components/ui";
+import { downloadCSV, padDomain, fmtInt, mean, pct, raceName, VIDEO_TYPES, type AllData, type ControversyRow } from "../data";
 
 const tier = (r: ControversyRow) =>
   r.p_top3_disagreement >= 0.2 ? "Most divided" : r.p_top3_disagreement <= 0.01 ? "Least divided" : "Cannot be ranked reliably";
@@ -11,8 +12,23 @@ const overlap = (a: [number, number], b: [number, number]) => a[0] <= b[1] && b[
 
 export default function Controversy({ data }: { data: AllData }) {
   const rows = [...data.controversy.rows].sort((a, b) => ORDER.indexOf(tier(a)) - ORDER.indexOf(tier(b)) || b.disagreement - a.disagreement);
-  const [a, setA] = useState(rows[0].gp_key);
-  const [b, setB] = useState(rows[rows.length - 1].gp_key);
+  // Event comparison lives in the URL (?a=&b=) so a comparison can be shared.
+  const [sp, setSp] = useSearchParams();
+  const valid = (g: string | null) => (g && rows.some((r) => r.gp_key === g) ? g : null);
+  const a = valid(sp.get("a")) ?? rows[0].gp_key, b = valid(sp.get("b")) ?? rows[rows.length - 1].gp_key;
+  const setA = (g: string) => setSp((p) => { p.set("a", g); p.set("b", b); return p; }, { replace: true });
+  const setB = (g: string) => setSp((p) => { p.set("a", a); p.set("b", g); return p; }, { replace: true });
+  // Robustness: disagreement recomputed from the UNCORRECTED model shares (same equal weighting of the 4 core videos).
+  const robust = useMemo(() => {
+    const core = ["qualifying_highlights", "qualifying_reactions", "race_highlights", "race_reactions"];
+    const by = rows.map((r) => {
+      const v = data.sentiment.rows.filter((x) => x.gp_key === r.gp_key && core.includes(x.video_type));
+      const pos = mean(v.map((x) => x.raw_positive)), neg = mean(v.map((x) => x.raw_negative));
+      return { gp: r.gp_key, raw: pos + neg - (pos - neg) ** 2, corners: v.filter((x) => x.adj_neutral < 0.01).length };
+    });
+    const order = [...by].sort((x, y) => y.raw - x.raw).map((x) => x.gp);
+    return Object.fromEntries(by.map((x) => [x.gp, { ...x, rank: order.indexOf(x.gp) + 1 }]));
+  }, [rows, data]);
   const ra = rows.find((r) => r.gp_key === a)!, rb = rows.find((r) => r.gp_key === b)!;
 
   // pooled (equal-weight) corrected shares per race from the sentiment table
@@ -67,12 +83,24 @@ export default function Controversy({ data }: { data: AllData }) {
                 group: tier(r), color: TIER_COLOR[tier(r)],
                 tip: `${raceName(r.gp_key)} · ${tier(r)}\ndisagreement ${r.disagreement.toFixed(2)} [${r.disagreement_ci[0].toFixed(2)}–${r.disagreement_ci[1].toFixed(2)}]\ntop 3 in ${pct(r.p_top3_disagreement)} of resamples\nnegativity ${pct(r.negativity)} · ${fmtInt(r.attention)} comments` }))} />
             <details className="table-view"><summary>Show as table</summary><div className="table-scroll"><table>
-              <thead><tr><th>Race</th><th>Group</th><th className="n">Disagreement</th><th className="n">95% CI</th><th className="n">P(top 3)</th><th className="n">Negativity</th><th className="n">Comments</th></tr></thead>
-              <tbody>{rows.map((r) => <tr key={r.gp_key}><td>{raceName(r.gp_key)}</td><td>{tier(r)}</td><td className="n">{r.disagreement.toFixed(3)}</td>
+              <thead><tr><th>Race</th><th>Group</th><th className="n">Disagreement</th><th className="n">95% CI</th><th className="n">P(top 3)</th>
+                <th className="n">Rank, uncorrected</th><th className="n">Boundary videos</th><th className="n">Negativity</th><th className="n">Comments</th></tr></thead>
+              <tbody>{rows.map((r, i) => <tr key={r.gp_key}><td>{raceName(r.gp_key)}</td><td>{tier(r)}</td><td className="n">{r.disagreement.toFixed(3)}</td>
                 <td className="n">{r.disagreement_ci[0].toFixed(2)}–{r.disagreement_ci[1].toFixed(2)}</td><td className="n">{pct(r.p_top3_disagreement, 1)}</td>
-                <td className="n">{pct(r.negativity)}</td><td className="n">{fmtInt(r.attention)}</td></tr>)}</tbody></table></div></details>
+                <td className="n">{robust[r.gp_key].rank}{robust[r.gp_key].rank === i + 1 ? "" : ` (${i + 1})`}</td><td className="n">{robust[r.gp_key].corners || "–"}</td>
+                <td className="n">{pct(r.negativity)}</td><td className="n">{fmtInt(r.attention)}</td></tr>)}</tbody></table></div>
+              <CsvButton onClick={() => downloadCSV("grid-signal_disagreement_by_race.csv", rows.map((r) => ({
+                race: raceName(r.gp_key), round: r.round, disagreement: r.disagreement, ci_low: r.disagreement_ci[0], ci_high: r.disagreement_ci[1],
+                p_top3: r.p_top3_disagreement, rank_uncorrected: robust[r.gp_key].rank, boundary_videos: robust[r.gp_key].corners,
+                negativity: r.negativity, comments: r.attention })), [
+                "GRID SIGNAL: disagreement (sentiment bipolarity) by race, 2025 season",
+                "Disagreement = p_pos + p_neg - (p_pos - p_neg)^2 on corrected shares, 4 core videos weighted equally; 95% CI from 1,000 bootstrap draws",
+                "Not stance and not a validated polarization index. Comments under official F1 YouTube videos only"])} />
+            </details>
           </ChartFrame>
         </section>
+
+        <RobustNote rows={rows} robust={robust} />
 
         {/* event comparison */}
         <section className="section">
@@ -137,7 +165,30 @@ export default function Controversy({ data }: { data: AllData }) {
             </ul>
           </div>
         </section>
+
+        <PageEnd
+          finding={<>Comment sections are mixed almost everywhere. {raceName(rows[0].gp_key)} and {raceName(rows[1].gp_key)} lead under both corrected and
+            uncorrected shares; most other places in the order are not reliable.</>}
+          limit="Disagreement is a mix of positive and negative comments, not evidence of camps or of who was right. Fan-base size and the model's handling of neutral comments both affect it."
+          next={[{ to: "/inside", label: "Inside the Signal", why: "the most divided race, step by step" },
+                 { to: "/drivers", label: "Drivers", why: "who the comments are about" },
+                 { to: "/status", label: "Data coverage", why: "how many comments each race has" }]} />
       </div>
     </>
+  );
+}
+
+function RobustNote({ rows, robust }: { rows: ControversyRow[]; robust: Record<string, { rank: number; corners: number }> }) {
+  const top = rows.slice(0, 3);
+  const sameTop2 = top.slice(0, 2).every((r) => robust[r.gp_key].rank <= 2);
+  const withCorners = rows.filter((r) => robust[r.gp_key].corners > 0);
+  return (
+    <div className="note" style={{ marginTop: 16 }}>
+      <strong>Robustness check.</strong> Re-ranking races with the model's <em>uncorrected</em> shares {sameTop2
+        ? <>keeps {raceName(top[0].gp_key)} and {raceName(top[1].gp_key)} as the two most divided races</>
+        : <>changes the top two</>}. But the correction pushes the neutral share to its boundary (0%) on {withCorners.length} races' videos
+      {withCorners.length ? <> ({withCorners.map((r) => raceName(r.gp_key)).join(", ")})</> : null}, which raises their disagreement level. Read the top of
+      the ranking as robust, the exact values near 0.9 as an upper end. The table view lists both ranks.
+    </div>
   );
 }

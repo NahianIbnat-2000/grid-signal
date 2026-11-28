@@ -39,6 +39,16 @@ export interface BaselinesFile {
   counts: { labelled: number; scored_3class: number; label_distribution: Record<string, number> };
   models: Record<string, ModelResult>;
   comparisons: Record<string, { diff: number; ci95: CI; share_resamples_a_better: number }>;
+  agreement?: { a: string; b: string; group: string; n: number; disagree: number; disagree_share: number;
+    a_right?: number; b_right?: number; neither_right?: number }[];
+}
+
+/* Wilson 95% interval for a proportion (ignores clustering by race, so slightly too narrow). */
+export function wilson(k: number, n: number): [number, number] {
+  if (!n) return [0, 1];
+  const z = 1.96, p = k / n, d = 1 + z * z / n;
+  const c = (p + z * z / (2 * n)) / d, h = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
 }
 export interface AllData {
   sentiment: { generated_at: string; correction: string; gold_labels_by: string[]; rows: SentimentRow[] };
@@ -174,7 +184,7 @@ export interface TargetsFile {
 }
 export interface OptionalData {
   drivers: DriversFile | null; events: EventStudyFile | null; targetsDev: TargetsFile | null; targetsTest: TargetsFile | null;
-  coverage: CoverageFile | null;
+  coverage: CoverageFile | null; manifest: ManifestFile | null;
 }
 
 let optCache: Promise<OptionalData> | null = null;
@@ -184,8 +194,8 @@ function loadOptional(): Promise<OptionalData> {
     if (!r.ok) return null;
     try { return await r.json(); } catch { return null; }
   }).catch(() => null);
-  optCache ??= Promise.all([get("drivers_by_race"), get("event_study"), get("targets_dev"), get("targets_test"), get("coverage")])
-    .then(([drivers, events, targetsDev, targetsTest, coverage]) => ({ drivers, events, targetsDev, targetsTest, coverage }));
+  optCache ??= Promise.all([get("drivers_by_race"), get("event_study"), get("targets_dev"), get("targets_test"), get("coverage"), get("research_manifest")])
+    .then(([drivers, events, targetsDev, targetsTest, coverage, manifest]) => ({ drivers, events, targetsDev, targetsTest, coverage, manifest }));
   return optCache;
 }
 export function useOptionalData(): OptionalData | undefined {
@@ -230,6 +240,8 @@ export const RESEARCH_STATUS: { part: string; level: StatusLevel; label: string;
   { part: "Driver-level sentiment", level: "experimental", label: "Experimental", note: "Target-aware methods did not beat the baseline; shares uncorrected", to: "/drivers" },
   { part: "Event study (DNF, win, places gained)", level: "experimental", label: "Experimental", note: "Placebo failed: associational only. Re-run with comment-time stages; result unchanged", to: "/drivers" },
   { part: "Derived-metric storage permission", level: "pending", label: "Pending confirmation", note: "YouTube amendment submitted; results are re-computed after every 30-day refresh until confirmed" },
+  { part: "Case study: Belgian GP (Inside the Signal)", level: "implemented", label: "Descriptive", note: "Numbers from the result files; on-track facts from cited race reports; no causal claims", to: "/inside" },
+  { part: "Model error laboratory", level: "implemented", label: "Not independently validated", note: "Only annotated categories (sarcasm, names, length, uncertain); sarcasm has 33 test comments", to: "/models" },
   { part: "Media framing", level: "unavailable", label: "Unavailable", note: "Needs article text that outlets' terms do not allow collecting" },
   { part: "Stance detection", level: "unavailable", label: "Unavailable", note: "No stance labels or reply threads" },
 ];
@@ -243,4 +255,38 @@ export interface CoverageFile {
   by_video_type: { video_type: string; videos: number; comments: number; median_per_video: number }[]; rows: CoverageRow[];
 }
 
-export const CITATION = "Ibnat, N. (2026). GRID SIGNAL: Fan sentiment, disagreement and driver storylines in Formula 1 YouTube comments, 2025 season [Research website and code]. https://nahianibnat-2000.github.io/grid-signal/";
+export interface ManifestFile {
+  generated_at: string; dataset_version: string; scope: string;
+  collected: { comments: number; unique_comment_ids: number; videos: number; channels: number | null; race_weekends: number;
+    videos_by_type: Record<string, number>; comments_written_between: [string, string]; videos_uploaded_between: [string, string]; last_collected: string | null };
+  eligible: { text_held: number; repeated_texts?: number; near_duplicates?: number; eligible: number };
+  deleted_at_refresh: number;
+  labelled: { comments: number; by_split: Record<string, number>; annotator: string[] };
+  inferred: { comments_by_model: Record<string, number>; coverage_of_eligible: number | null; driver_pairs_by_method: Record<string, number>;
+    comments_naming_a_driver_or_team: number };
+  published?: { comments_in_sentiment_results: number };
+  artifacts: Record<string, { present: boolean; generated_at?: string; sha256_12?: string }>;
+}
+
+export const COMMIT = typeof __COMMIT__ === "string" ? __COMMIT__ : "local";
+export const REPO_URL = "https://github.com/NahianIbnat-2000/grid-signal";
+export const CITATION = `Ibnat, N. (2026). GRID SIGNAL: Fan sentiment, disagreement and driver storylines in Formula 1 YouTube comments, 2025 season [Research website and code], version ${COMMIT}. ${REPO_URL}. Accessed ${new Date().toISOString().slice(0, 10)}.`;
+
+/* ---------- CSV export of aggregate tables (never raw text; only rows already on the page) ---------- */
+export function downloadCSV(filename: string, rows: Record<string, string | number | boolean | null | undefined>[], meta: string[]) {
+  if (!rows.length) return;
+  const cols = Object.keys(rows[0]);
+  const esc = (v: unknown) => {
+    const t = v == null ? "" : typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(4)) : String(v);
+    return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  };
+  const head = [...meta, `Source: GRID SIGNAL (${REPO_URL}), version ${COMMIT}`, `Downloaded: ${new Date().toISOString().slice(0, 10)}`]
+    .map((m) => `# ${m}`);
+  const body = [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))];
+  const blob = new Blob([[...head, ...body].join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

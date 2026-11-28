@@ -29,12 +29,15 @@ validation of those labels was done.
 | Evaluation labels | Implemented, not independently validated | 984 comments, `annotator = ai:claude-opus-5-5` in `baselines_*.json` | No human agreement check |
 | Model comparison (6 models) | Implemented, not independently validated | `baselines_test.json`; single logged test run in `test_runs.log`; race-level split 6 dev / 18 test | Scores measure agreement with AI labels |
 | Corrected race-level shares | Implemented, not independently validated | `sentiment_by_race.json`; per-video-type error rates | 7 of 108 videos still hit a corner solution (corrected neutral < 1%); median 95% interval width 0.32 |
-| Disagreement (bipolarity) | Implemented, not independently validated | `controversy_by_race.json` | Measures how **mixed sentiment** is. It is not stance and not a validated polarization index |
+| Disagreement (bipolarity) | Implemented, not independently validated | `controversy_by_race.json` | Measures how **mixed sentiment** is, not stance or a validated polarization index. Belgium and Monaco rank 1 and 2 with corrected *and* uncorrected shares, but their levels (about 0.91) are raised by corner solutions in their race videos |
 | Topics (NMF, k = 15) | Experimental | `topics.json`; stability from 50% refits | Labels proposed by AI from top words and approved by the project owner; 67% of comments fit no topic |
 | Driver-level sentiment | Experimental | `drivers_by_race.json`, `targets_test.json` | Target-aware methods did not beat the whole-comment baseline (test macro-F1 about 0.50); shares are uncorrected |
 | Event study (within weekend) | Experimental | `event_study.json` (re-run 2026-11-29 with comment-time stages) | Placebo failed (next race's DNF: −0.24, CI −0.39 to −0.07). Associational only |
 | Event study (stacked, across rounds) | Experimental | `event_study.json` | Descriptive; outcome pools comments written at any time after upload |
 | Dataset coverage export | Implemented, run | `coverage.json` | Counts only. Median 99% of a video's comments arrive within 7 days of upload; 2% of qualifying-video comments come after the race |
+| Research manifest | Implemented, to be run | `analysis/manifest.py` → `research_manifest.json` | Counts only; separates collected, eligible, labelled, scored and published records |
+| Case study: Belgian GP | Implemented (descriptive) | `/inside` page; numbers read from result files; facts from cited race reports | Chosen because its disagreement rank is #1 under corrected and uncorrected shares |
+| Model error laboratory | Implemented, not independently validated | `subgroups` in `baselines_test.json` | Only annotated categories; 33 sarcastic test comments. Model-vs-model agreement export added; appears after the next test run |
 | Media framing (former RQ5) | Unavailable | — | Needs article text; outlets' terms do not allow collecting it |
 | Stance detection | Unavailable | — | No stance labels or reply threads |
 | Human validation of labels | Not planned | — | Decision of the project owner |

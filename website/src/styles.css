@@ -330,3 +330,15 @@ details.faq > summary::after { content: "+"; position: absolute; right: 4px; top
 details.faq[open] > summary::after { content: "–"; }
 details.faq > div { padding: 0 0 16px; color: var(--text-2); }
 details.faq > div p { margin: 0 0 10px; }
+
+/* ---------- page endings ---------- */
+.page-end { margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--ink); display: grid; gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-end p { margin: 8px 0 0; font-size: .95rem; }
+.page-end ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; font-size: .95rem; }
+@media (max-width: 860px) { .page-end { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Inside the Signal: editorial story ---------- */
+.story { max-width: 860px; display: grid; gap: 56px; }
+.story > section { position: relative; }
+.story-num { font: 600 .8rem/1 var(--mono); color: var(--coral); letter-spacing: .14em; margin-bottom: 8px; }
+.story h2 { margin-top: 0; }

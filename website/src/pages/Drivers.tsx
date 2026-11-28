@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { ChartFrame, DotCI } from "../components/charts";
 import { Storyline } from "../components/Storyline";
-import { Evidence, PageHead, SignalCard, Status } from "../components/ui";
+import { CsvButton, Evidence, PageEnd, PageHead, SignalCard, Status } from "../components/ui";
 import {
-  EVENT_LABEL, fmtInt, pct, racesInOrder, TARGET_METHOD_LABEL, useOptionalData,
+  downloadCSV, EVENT_LABEL, fmtInt, pct, raceName, type DriverRaceCell, type RaceResult, racesInOrder, TARGET_METHOD_LABEL, useOptionalData,
   type AllData, type DriversFile, type EventStudyFile, type TargetsFile, type WithinWeekend,
 } from "../data";
 
@@ -37,12 +37,19 @@ function Live({ data, drivers, events, targets }: {
   data: AllData; drivers: DriversFile;
   events: EventStudyFile | null; targets: TargetsFile | null;
 }) {
-  const [kind, setKind] = useState<"driver" | "team">("driver");
+  // Shareable state: ?kind=team&d=Norris&vs=Piastri
+  const [sp, setSp] = useSearchParams();
+  const kind: "driver" | "team" = sp.get("kind") === "team" ? "team" : "driver";
+  const setParam = (k: string, v: string) => setSp((p) => { if (v) p.set(k, v); else p.delete(k); return p; }, { replace: true });
+  const setKind = (k: "driver" | "team") => setParam("kind", k === "team" ? "team" : "");
   const season = drivers.season.filter((s) => s.kind === kind && s.races_published > 0);
   const byNet = [...season].sort((a, b) => b.net - a.net);
   const storyNames = drivers.season.filter((s) => s.kind === "driver" && s.races_published >= 3).sort((a, b) => b.n - a.n).map((s) => s.target);
-  const [a, setA] = useState(storyNames[0] ?? "");
-  const [b, setB] = useState("");
+  const a = storyNames.includes(sp.get("d") ?? "") ? sp.get("d")! : storyNames[0] ?? "";
+  const bRaw = sp.get("vs") ?? "";
+  const b = storyNames.includes(bRaw) && bRaw !== a ? bRaw : "";
+  const setA = (v: string) => setParam("d", v);
+  const setB = (v: string) => setParam("vs", v);
   const rounds = useMemo(() => racesInOrder(data).map((r) => ({ round: r.round, gp_key: r.gp_key })), [data]);
   const series = [a, b].filter(Boolean).map((name, k) => ({
     name, color: k === 0 ? "var(--coral)" : "var(--cyan)", dash: k === 0 ? undefined : "6 4",
@@ -99,7 +106,12 @@ function Live({ data, drivers, events, targets }: {
                 <th className="n">● Neutral</th><th className="n">▼ Negative</th><th className="n">Net</th><th className="n">95% CI</th></tr></thead>
               <tbody>{byNet.map((s) => <tr key={s.target}><td>{s.target}</td><td className="n">{fmtInt(s.n)}</td><td className="n">{s.races_published}</td>
                 <td className="n">{(s.positive * 100).toFixed(0)}%</td><td className="n">{(s.neutral * 100).toFixed(0)}%</td><td className="n">{(s.negative * 100).toFixed(0)}%</td>
-                <td className="n">{pts(s.net)}</td><td className="n">{pts(s.net_lo)} to {pts(s.net_hi)}</td></tr>)}</tbody></table></div></details>
+                <td className="n">{pts(s.net)}</td><td className="n">{pts(s.net_lo)} to {pts(s.net_hi)}</td></tr>)}</tbody></table></div>
+              <CsvButton onClick={() => downloadCSV(`grid-signal_${kind}_season_sentiment.csv`, byNet.map((s) => ({
+                [kind]: s.target, mentions: s.n, races_published: s.races_published, positive: s.positive, neutral: s.neutral, negative: s.negative,
+                net: s.net, net_ci_low: s.net_lo, net_ci_high: s.net_hi })), [
+                `GRID SIGNAL: season sentiment toward each ${kind}, 2025 (comment-target pairs)`,
+                `Method: ${drivers.method}; ${drivers.correction}`, `Cells with fewer than ${drivers.min_cell_size} mentions are not published`])} /></details>
           </ChartFrame>
           <p className="small muted" style={{ marginTop: 10 }}>Popularity is not measured here: a driver many people criticise can still have many fans. Mentions measure attention,
             net sentiment measures the tone of comments that name them. The model labels about 4 in 10 mentions neutral, so read the ranking between drivers rather
@@ -127,6 +139,9 @@ function Live({ data, drivers, events, targets }: {
               <span><span className="sw" style={{ background: "var(--cyan)" }} />{b} (squares, dashed)</span></div> : undefined}>
             <Storyline rounds={rounds} series={series} ariaLabel={`season storyline for ${series.map((s) => s.name).join(" and ")}`} />
           </ChartFrame>
+          {b && <Comparison A={series[0]} B={series[1]} seasonA={drivers.season.find((x) => x.target === a)!} seasonB={drivers.season.find((x) => x.target === b)!} />}
+          <TurningPoints name={a} cells={series[0]?.cells ?? []} results={series[0]?.results ?? []} />
+          <p className="small muted">Share this view: the address bar keeps the selected drivers.</p>
           <Evidence items={[
             ["Unit", drivers.unit], ["Method", `${method}: ${drivers.method === "context" ? "RoBERTa-Twitter scores only the sentences that name the driver" : drivers.method === "absa" ? "the model reads the comment together with the driver's name" : "whole-comment label"}`],
             ["Correction", drivers.correction], ...(drivers.why_no_correction ? [["Why no correction", drivers.why_no_correction] as [string, string]] : []), ["Video types", "All formats of a weekend pooled (qualifying, sprint and race)"],
@@ -169,7 +184,12 @@ function Live({ data, drivers, events, targets }: {
             Comments that refer to a driver only by "he" or by implication are missed.</p>
         </section>}
 
-        <p style={{ marginTop: 32 }}><Link to="/methods">How the driver and event estimates are built →</Link></p>
+        <PageEnd
+          finding="Comments naming midfield drivers are the warmest; the stewards and the top teams draw the most negative tone. Retirements go with a drop in tone toward the driver."
+          limit="Driver shares are uncorrected model labels, so compare drivers rather than read levels. The DNF result failed its placebo test and is an association, not an effect."
+          next={[{ to: "/inside", label: "Inside the Signal", why: "one race weekend, driver by driver" },
+                 { to: "/models", label: "Models", why: "how often the model is wrong" },
+                 { to: "/methods", label: "Research", why: "how driver and event estimates are built" }]} />
       </div>
     </>
   );
@@ -201,7 +221,8 @@ function EventStudy({ ev }: { ev: EventStudyFile }) {
 
   return (
     <>
-      <p>Every weekend has a <strong>before</strong> stage (qualifying videos, published before the race) and an <strong>after</strong> stage (race videos). For each
+      <p>Every weekend has a <strong>before</strong> stage (comments on qualifying videos written before the race) and an <strong>after</strong> stage
+        (comments on race videos written within a week of it). For each
         driver we take the change in how comments talk about them from before to after, and compare drivers who had an event with the other drivers in the
         same weekend. Driver fixed effects remove each driver's usual before-to-after change, so β compares a driver's event weekends with the same driver's other weekends.</p>
       <div className="eq" aria-label="estimating equation">Δy<sub>d,w</sub> = α<sub>w</sub> + γ<sub>d</sub> + β · Event<sub>d,w</sub> + ε<sub>d,w</sub>
@@ -281,5 +302,60 @@ function Pending() {
         <p><Link to="/monitor">Meanwhile, explore race-level signals in the Signal Monitor →</Link></p>
       </div>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ comparison and turning points */
+const se = (c: { net_lo: number; net_hi: number }) => (c.net_hi - c.net_lo) / 3.92;
+
+function Comparison({ A, B, seasonA, seasonB }: {
+  A: { name: string; cells: DriverRaceCell[] }; B: { name: string; cells: DriverRaceCell[] };
+  seasonA: { net: number; net_lo: number; net_hi: number; n: number }; seasonB: { net: number; net_lo: number; net_hi: number; n: number };
+}) {
+  const d = seasonA.net - seasonB.net, s = Math.hypot(se(seasonA), se(seasonB));
+  const both = A.cells.filter((c) => B.cells.some((x) => x.gp_key === c.gp_key));
+  const per = both.map((c) => {
+    const o = B.cells.find((x) => x.gp_key === c.gp_key)!;
+    const dd = c.net - o.net, ss = Math.hypot(se(c), se(o));
+    return { gp: c.gp_key, d: dd, lo: dd - 1.96 * ss, hi: dd + 1.96 * ss };
+  });
+  const aBetter = per.filter((p) => p.lo > 0).length, bBetter = per.filter((p) => p.hi < 0).length;
+  return (
+    <div className="card" style={{ marginTop: 16 }}>
+      <div className="label" style={{ marginBottom: 8 }}>Comparison report · same races, same definitions</div>
+      <p style={{ margin: 0 }}>Over the season, net sentiment toward <strong>{A.name}</strong> is {pts(seasonA.net)} and toward <strong>{B.name}</strong> {pts(seasonB.net)}:
+        a difference of <strong>{pts(d)} points</strong> (95% CI {pts(d - 1.96 * s)} to {pts(d + 1.96 * s)}). {A.name} is named {(seasonA.n / seasonB.n).toFixed(1)}×
+        as often. In the {both.length} races where both have at least 10 mentions, {A.name} is clearly ahead in {aBetter}, {B.name} in {bBetter}, and the rest
+        cannot be told apart.</p>
+      <p className="small muted" style={{ margin: "8px 0 0" }}>Intervals cover sampling only (model error not included); comments naming both drivers count for each.</p>
+    </div>
+  );
+}
+
+function TurningPoints({ name, cells, results }: { name: string; cells: DriverRaceCell[]; results: RaceResult[] }) {
+  const sorted = [...cells].filter((c) => c.round != null).sort((x, y) => (x.round ?? 0) - (y.round ?? 0));
+  const moves = sorted.slice(1).map((c, i) => {
+    const p = sorted[i], d = c.net - p.net, s = Math.hypot(se(c), se(p));
+    return { from: p, to: c, d, lo: d - 1.96 * s, hi: d + 1.96 * s };
+  }).filter((m) => m.lo > 0 || m.hi < 0).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3);
+  const res = (gp: string) => {
+    const r = results.find((x) => x.gp_key === gp);
+    return !r ? "no result" : r.dsq ? "DSQ" : r.dnf ? `DNF (${r.status})` : `P${r.position_text}`;
+  };
+  return (
+    <div style={{ marginTop: 20 }}>
+      <h3>Turning points: {name}</h3>
+      {moves.length === 0 ? <p className="small muted">No change from one published race to the next is larger than its 95% interval.</p> : <>
+        <p className="small muted">The largest race-to-race changes whose 95% interval excludes zero. Race results are shown for context only: they happened at
+          the same time, which does not make them the cause. Other possible reasons include a different mix of videos, a teammate's result, or team news.</p>
+        <div className="table-scroll"><table>
+          <thead><tr><th>From → to</th><th className="n">Change</th><th className="n">95% CI</th><th className="n">Mentions</th><th>Results</th></tr></thead>
+          <tbody>{moves.map((m) => <tr key={m.to.gp_key}>
+            <td>R{m.from.round} {raceName(m.from.gp_key)} → R{m.to.round} {raceName(m.to.gp_key)}</td>
+            <td className="n">{pts(m.d)}</td><td className="n">{pts(m.lo)} to {pts(m.hi)}</td>
+            <td className="n">{fmtInt(m.from.n)} → {fmtInt(m.to.n)}</td>
+            <td className="small">{res(m.from.gp_key)} → {res(m.to.gp_key)}</td></tr>)}</tbody>
+        </table></div></>}
+    </div>
   );
 }

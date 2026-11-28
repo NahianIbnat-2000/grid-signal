@@ -63,3 +63,20 @@ export function PageHead({ kicker, title, tagline, children }: { kicker: string;
     </header>
   );
 }
+
+/* Small download button for aggregate tables already shown on the page. */
+export function CsvButton({ onClick, label = "Download CSV" }: { onClick: () => void; label?: string }) {
+  return <button className="chip" onClick={onClick} style={{ marginTop: 10 }}>↓ {label}</button>;
+}
+
+/* Page ending: what the page shows, what limits it, where to go next. */
+export function PageEnd({ finding, limit, next }: { finding: ReactNode; limit: ReactNode; next: { to: string; label: string; why: string }[] }) {
+  return (
+    <section className="page-end">
+      <div><div className="label">What this shows</div><p>{finding}</p></div>
+      <div><div className="label">What it cannot show</div><p>{limit}</p></div>
+      <div><div className="label">Go further</div>
+        <ul>{next.map((n) => <li key={n.to}><a href={`#${n.to}`}>{n.label} →</a><span className="small muted"> {n.why}</span></li>)}</ul></div>
+    </section>
+  );
+}

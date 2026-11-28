@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChartFrame, DistBar, DotCI, SentimentLegend, SHAPE, Strip } from "../components/charts";
-import { Evidence, SignalCard } from "../components/ui";
+import { Evidence, PageEnd, SignalCard } from "../components/ui";
 import { fmtInt, lastUpdated, pct, raceName, roundOf, VIDEO_LABEL, VIDEO_TYPES, type AllData, type SentimentRow } from "../data";
 
 type Cls = "negative" | "neutral" | "positive";
@@ -9,9 +10,13 @@ const val = (r: SentimentRow, c: Cls, est: "adj" | "raw") => (est === "adj" ? r[
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export default function Observatory({ data }: { data: AllData }) {
-  const [vt, setVt] = useState("race_reactions");
-  const [cls, setCls] = useState<Cls>("negative");
-  const [est, setEst] = useState<"adj" | "raw">("adj");
+  // Shareable state: ?vt=race_reactions&cls=negative&est=adj
+  const [sp, setSp] = useSearchParams();
+  const set = (k: string, v: string) => setSp((p) => { p.set(k, v); return p; }, { replace: true });
+  const vt = VIDEO_TYPES.includes(sp.get("vt") as never) ? sp.get("vt")! : "race_reactions";
+  const cls: Cls = (["negative", "neutral", "positive"] as const).find((c) => c === sp.get("cls")) ?? "negative";
+  const est: "adj" | "raw" = sp.get("est") === "raw" ? "raw" : "adj";
+  const setVt = (v: string) => set("vt", v), setCls = (v: Cls) => set("cls", v), setEst = (v: "adj" | "raw") => set("est", v);
   const rounds = roundOf(data);
   const rows = useMemo(() => data.sentiment.rows.filter((r) => r.video_type === vt)
     .sort((a, b) => (rounds[a.gp_key] ?? 99) - (rounds[b.gp_key] ?? 99)), [data, vt, rounds]);
@@ -107,6 +112,13 @@ export default function Observatory({ data }: { data: AllData }) {
           ["Labels", (data.sentiment.gold_labels_by ?? []).join(", ").replace("ai:claude-opus-5-5", "AI-assisted (Claude)")],
           ["Suppression", "Groups under 10 comments are not shown"], ["Generated", lastUpdated(data)]]} />
       </section>
+
+      <PageEnd
+        finding="Most videos sit within each other's intervals. Video format does not reliably predict negativity once model errors are corrected."
+        limit="Corrected shares carry wide intervals (median width about 32 points for a video's negative share), and a few videos hit a boundary where the correction sets neutral to 0%."
+        next={[{ to: "/controversy", label: "Controversy", why: "negativity vs mixed sentiment" },
+               { to: "/narratives", label: "Narratives", why: "what the comments are about" },
+               { to: "/models", label: "Models", why: "why correction is needed" }]} />
     </div>
   );
 }

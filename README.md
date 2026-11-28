@@ -54,6 +54,7 @@ python -m models.infer_targets                     # score every (comment, drive
 python -m analysis.drivers.storylines              # -> research/results/drivers_by_race.json
 python -m analysis.events.event_study              # -> research/results/event_study.json
 python -m analysis.coverage                        # -> research/results/coverage.json
+python -m analysis.manifest                        # -> research/results/research_manifest.json (all counts)
 ```
 
 Raw data lives in `data/restricted/` (gitignored). Only

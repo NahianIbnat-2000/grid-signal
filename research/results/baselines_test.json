@@ -1,6 +1,6 @@
 {
   "split": "test",
-  "generated_at": "2026-11-28T08:49:23.045177+00:00",
+  "generated_at": "2026-11-28T18:36:52.964216+00:00",
   "counts": {
     "labelled": 792,
     "annotator": [
@@ -16,6 +16,173 @@
     "text_no_longer_available": 0,
     "scored_3class": 737
   },
+  "agreement": [
+    {
+      "a": "roberta_twitter",
+      "b": "vader",
+      "group": "all",
+      "n": 737,
+      "disagree": 337,
+      "disagree_share": 0.45725915875169604,
+      "a_right": 200,
+      "b_right": 70,
+      "neither_right": 67
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "vader",
+      "group": "sarcasm",
+      "n": 33,
+      "disagree": 13,
+      "disagree_share": 0.3939393939393939,
+      "a_right": 4,
+      "b_right": 2,
+      "neither_right": 7
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "vader",
+      "group": "mentions driver/team",
+      "n": 326,
+      "disagree": 170,
+      "disagree_share": 0.5214723926380368,
+      "a_right": 100,
+      "b_right": 33,
+      "neither_right": 37
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "vader",
+      "group": "short (<8 words)",
+      "n": 260,
+      "disagree": 95,
+      "disagree_share": 0.36538461538461536,
+      "a_right": 61,
+      "b_right": 20,
+      "neither_right": 14
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "vader",
+      "group": "annotator unsure",
+      "n": 213,
+      "disagree": 98,
+      "disagree_share": 0.460093896713615,
+      "a_right": 50,
+      "b_right": 23,
+      "neither_right": 25
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "tfidf_svm",
+      "group": "all",
+      "n": 737,
+      "disagree": 327,
+      "disagree_share": 0.44369063772048845,
+      "a_right": 208,
+      "b_right": 70,
+      "neither_right": 49
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "tfidf_svm",
+      "group": "sarcasm",
+      "n": 33,
+      "disagree": 17,
+      "disagree_share": 0.5151515151515151,
+      "a_right": 4,
+      "b_right": 5,
+      "neither_right": 8
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "tfidf_svm",
+      "group": "mentions driver/team",
+      "n": 326,
+      "disagree": 140,
+      "disagree_share": 0.4294478527607362,
+      "a_right": 87,
+      "b_right": 28,
+      "neither_right": 25
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "tfidf_svm",
+      "group": "short (<8 words)",
+      "n": 260,
+      "disagree": 109,
+      "disagree_share": 0.41923076923076924,
+      "a_right": 72,
+      "b_right": 19,
+      "neither_right": 18
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "tfidf_svm",
+      "group": "annotator unsure",
+      "n": 213,
+      "disagree": 94,
+      "disagree_share": 0.4413145539906103,
+      "a_right": 46,
+      "b_right": 26,
+      "neither_right": 22
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "distilbert_sst2",
+      "group": "all",
+      "n": 737,
+      "disagree": 326,
+      "disagree_share": 0.4423337856173677,
+      "a_right": 160,
+      "b_right": 94,
+      "neither_right": 72
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "distilbert_sst2",
+      "group": "sarcasm",
+      "n": 33,
+      "disagree": 15,
+      "disagree_share": 0.45454545454545453,
+      "a_right": 4,
+      "b_right": 5,
+      "neither_right": 6
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "distilbert_sst2",
+      "group": "mentions driver/team",
+      "n": 326,
+      "disagree": 151,
+      "disagree_share": 0.46319018404907975,
+      "a_right": 67,
+      "b_right": 41,
+      "neither_right": 43
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "distilbert_sst2",
+      "group": "short (<8 words)",
+      "n": 260,
+      "disagree": 121,
+      "disagree_share": 0.4653846153846154,
+      "a_right": 57,
+      "b_right": 37,
+      "neither_right": 27
+    },
+    {
+      "a": "roberta_twitter",
+      "b": "distilbert_sst2",
+      "group": "annotator unsure",
+      "n": 213,
+      "disagree": 104,
+      "disagree_share": 0.48826291079812206,
+      "a_right": 48,
+      "b_right": 31,
+      "neither_right": 25
+    }
+  ],
   "races": 18,
   "bootstrap": "cluster by race, 2000 reps",
   "note": "Sentiment estimated by GRID SIGNAL models; not YouTube data.",
@@ -31,7 +198,7 @@
         0.05
       ],
       "licence": "MIT",
-      "ms_per_comment": 0.22253025783759162,
+      "ms_per_comment": 0.05412469472700737,
       "sample": {
         "n": 737,
         "accuracy": 0.44640434192673,
@@ -200,7 +367,7 @@
         0.25
       ],
       "licence": "MIT",
-      "ms_per_comment": 0.12916553587990143,
+      "ms_per_comment": 0.04930637718091139,
       "sample": {
         "n": 737,
         "accuracy": 0.4233378561736771,
@@ -365,8 +532,8 @@
       "family": "classical_ml",
       "training": "DynaSent rounds (2,) (13065 sentences)",
       "licence": "data CC BY 4.0",
-      "fit_seconds": 10.168313500005752,
-      "ms_per_comment": 0.13461926720753373,
+      "fit_seconds": 9.091059600003064,
+      "ms_per_comment": 0.24981411133502363,
       "dynasent_test_macro_f1": 0.5970610735472159,
       "sample": {
         "n": 737,
@@ -533,8 +700,8 @@
       "family": "classical_ml",
       "training": "DynaSent rounds (2,) (13065 sentences)",
       "licence": "data CC BY 4.0",
-      "fit_seconds": 2.730961999972351,
-      "ms_per_comment": 0.12191099047109868,
+      "fit_seconds": 2.9395442999666557,
+      "ms_per_comment": 0.0909213025661203,
       "dynasent_test_macro_f1": 0.5987312582052992,
       "sample": {
         "n": 737,
@@ -705,7 +872,7 @@
       "revision": null,
       "n_params": 124647939,
       "max_length": 128,
-      "ms_per_comment": 89.79423609221028,
+      "ms_per_comment": 106.86821913159625,
       "sample": {
         "n": 737,
         "accuracy": 0.6227951153324288,
@@ -876,7 +1043,7 @@
       "revision": null,
       "n_params": 66955010,
       "max_length": 128,
-      "ms_per_comment": 42.34981221169628,
+      "ms_per_comment": 43.77620597022461,
       "neutral_band": 0.425,
       "sample": {
         "n": 737,

@@ -142,3 +142,18 @@ def test_run_with_transformers_uses_same_items(tmp_path, monkeypatch):
     assert res["models"]["roberta_twitter"]["sample"]["macro_f1"] == pytest.approx(1.0)
     assert res["models"]["roberta_twitter"]["licence"] == "CC BY 4.0"
     assert "roberta_twitter - vader" in res["comparisons"]
+
+
+def test_model_agreement_counts():
+    import numpy as np
+    import pandas as pd
+    from models.run_baselines import model_agreement
+    n = 40
+    gold = pd.DataFrame({"text_len_words": [5] * 20 + [12] * 20, "has_entity": [True] * n, "sarcasm": ["no"] * n, "unsure": ["no"] * n})
+    y = np.array(["positive"] * n)
+    a = np.array(["positive"] * 30 + ["negative"] * 10)
+    b = np.array(["positive"] * 20 + ["negative"] * 20)
+    rows = model_agreement(gold, y, {"roberta_twitter": a, "vader": b})
+    r = next(x for x in rows if x["group"] == "all")
+    assert r["disagree"] == 10 and r["a_right"] == 10 and r["b_right"] == 0 and r["neither_right"] == 0
+    assert all(x["group"] != "sarcasm" for x in rows)        # fewer than 10: suppressed

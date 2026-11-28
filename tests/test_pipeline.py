@@ -278,3 +278,29 @@ def test_stale_ids_cover_deleted_and_edited_comments():
     after = pd.DataFrame({"record_id": ["a", "b"], "text_hash": ["h1", "h2-edited"]})
     deleted = pd.DataFrame({"record_id": ["c"]})
     assert stale_ids(before, after, deleted) == {"b", "c"}
+
+
+def test_purge_titles_clears_old_titles_only():
+    import pandas as pd
+    from datetime import datetime, timezone
+    from pipelines.retention import purge_titles
+    now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+    src = pd.DataFrame({"video_id": ["a", "b"], "title": ["Old title", "New title"],
+                        "collected_at": ["2026-11-25T00:00:00Z", "2026-12-20T00:00:00Z"]})
+    out, n = purge_titles(src, now)
+    assert n == 1 and out["title"].isna().tolist() == [True, False]
+
+
+def test_manifest_separates_counts():
+    import pandas as pd
+    from analysis.manifest import build
+    texts = pd.DataFrame({"record_id": ["a", "b", "c"], "text": ["x", "x", None], "text_hash": ["h", "h", "k"],
+                          "published_at": ["2025-03-01", "2025-03-02", "2025-03-03"], "collected_at": ["2026-11-25"] * 3})
+    sources = pd.DataFrame({"video_id": ["v"], "source_id": ["ch"], "gp_key": ["g"], "video_type": ["race_highlights"],
+                            "published_at": ["2025-03-01"]})
+    analysis = pd.DataFrame({"record_id": ["a"], "model": ["roberta_twitter"]})
+    m = build(texts, sources, analysis, pd.DataFrame(), pd.DataFrame({"record_id": ["a"], "annotator": ["ai:x"]}),
+              pd.DataFrame({"record_id": ["a"], "split": ["dev"]}), pd.DataFrame())
+    assert m["collected"]["comments"] == 3 and m["eligible"] == {"text_held": 2, "repeated_texts": 1, "eligible": 2}
+    assert m["collected"]["channels"] == 1 and m["labelled"]["by_split"] == {"dev": 1}
+    assert m["inferred"]["coverage_of_eligible"] == 0.5

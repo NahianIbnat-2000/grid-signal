@@ -23,6 +23,7 @@ export default function FAQ({ data }: { data: AllData }) {
         {r.parts.map(([, , to, label], i) => <span key={to}>{i > 0 && " · "}<Link to={to}>{label}</Link></span>)}</li>)}</ol>],
       ["Where should I start?", <>
         <p><strong>Two minutes:</strong> the <Link to="/">home page</Link>, which gives one finding per question.</p>
+        <p><strong>Five minutes:</strong> <Link to="/inside">Inside the Signal</Link>, a guided case study of one race weekend.</p>
         <p><strong>Ten minutes:</strong> the <Link to="/monitor">Signal Monitor</Link> (the whole season on one screen; click any race), then the
           {" "}<Link to="/controversy">Controversy</Link> and <Link to="/drivers">Drivers</Link> pages.</p>
         <p><strong>Checking the work:</strong> <Link to="/models">Models</Link> (how accurate the measurement is) and <Link to="/methods">Research</Link> (every
@@ -90,7 +91,7 @@ export default function FAQ({ data }: { data: AllData }) {
     ] },
     { id: "project", title: "About the project", items: [
       ["Who made it?", <p>Nahian Ibnat. See <Link to="/about">About</Link>.</p>],
-      ["How far can I trust each result?", <p>See <Link to="/status">Status &amp; coverage</Link>: every component is marked run, experimental, pending or
+      ["How far can I trust each result?", <p>See <Link to="/status">Data coverage &amp; reliability</Link>: every component is marked run, experimental, pending or
         unavailable, with what limits it, plus how the sample is spread across races and formats.</p>],
       ["How do I cite it?", <p className="mono small">{CITATION}</p>],
       ["Is it affiliated with Formula 1?", <p>No. It is independent and not endorsed by Formula 1, the FIA, any team, YouTube or Google.</p>],
